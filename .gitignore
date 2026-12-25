@@ -5,3 +5,7 @@
 *.fls
 *.log
 *.pdf
+*.gz
+*.dvi
+*.DS_Store
+*.out
