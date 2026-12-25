@@ -1,0 +1,160 @@
+\documentclass[12pt]{article}
+
+%basic support packages
+\usepackage{graphicx}
+\usepackage[margin=1in]{geometry}
+
+%ams packages, required, obviously
+\usepackage{amsfonts,amsmath,amssymb,amsthm}
+
+%utility packages
+\usepackage{enumerate}
+\usepackage{float}
+\usepackage{titlesec}
+\usepackage{polynom}
+
+%rendering and graphics options
+\usepackage[T1]{fontenc}
+\usepackage{MnSymbol}
+\usepackage{mathrsfs}
+\usepackage{xcolor}
+
+%fonts:     (indented to avoid confusion; often most will be commented out)
+    \usepackage[nomath,]{kpfonts}
+
+%set color for use in VScode. Comment out for export
+    \definecolor{bg}{HTML}{1e1e2d}
+    \definecolor{txt}{HTML}{FFFFFF}
+
+%_______________________________________
+%                                       |
+%     comment out for black & white     | 
+%                   |                   |
+%                   V                   |
+%_______________________________________|
+
+%    \pagecolor{bg} \color{txt}
+
+
+
+%simple set symbol shortcuts
+    \newcommand{\N}{\mathbb{N}}
+    \newcommand{\Z}{\mathbb{Z}}
+    \newcommand{\Q}{\mathbb{Q}}
+    \newcommand{\R}{\mathbb{R}}
+    \newcommand{\C}{\mathbb{C}}
+
+%quick shortcuts for certain common but annoying to typeset things
+    \newcommand{\gen}[1]{\langle #1 \rangle}
+    \newcommand{\setbuilder}[2]{\lbrace \ #1 \ \mid \ #2 \ \rbrace}
+    \newcommand{\set}[1]{\lbrace #1 \rbrace}
+    \newcommand{\st}{\text{ s.t. }}
+
+%not so simple to typeset things
+    \newcommand{\polynomial}[4]
+    {
+        #1 + #2 x + #3 x^2 + ... + #4 x^n
+    }
+    \newcommand{\indexedpolynomial}[2]
+    {
+        #1_0 + #1_1 #2 + #1_2 #2^2 + ... + #1_n #2^n
+    }
+    \newcommand{\definefunc}[3]
+    {
+        #1 \ : \ #2 \ \longrightarrow \ #3 
+    }
+    \newcommand{\definefuncspec}[5]
+    {
+        \begin{align*}
+            #1 \ : \ &#2 \ \longrightarrow \ #3 \\
+            &#4 \longmapsto #5
+        \end{align*}
+    }
+    \newcommand{\matrixtwo}[4]
+    {
+        \begin{pmatrix}
+            #1 & #2 \\
+            #3 & #4
+        \end{pmatrix}
+    }
+
+
+% REMEMBER TO CHANGE THESE!!%
+%           |               %
+%           |               %
+%           V               %
+\title{Week 6 Homework}    %
+\author{Lilly Yael More Imboden}
+\date{May 16, 2024}      %
+%           ^               %
+%           |               %
+%           |               %
+% REMEMBER TO CHANGE THESE!!%
+
+\begin{document}
+
+\maketitle
+
+%Homework numbering formatting
+\titleformat{\section}
+  {\centering\Large\bfseries} % format
+  {}% label
+  {0pt} % sep
+  {\Large}  
+
+%chapter section
+\section*{Chapter 25}
+
+%Individual problem section (useful for navigating)
+\subsection*{(A1)}
+Factor \(  x^4 - 4 \) into irreducible factors over \( \Q  \), over \( \R  \), and over \( \C  \).
+
+\begin{proof}
+  In \( \Q \), \( x^4+4 = (x^2+2)(x^2-2) \). in \( \R \), \( x^4+4 = (x^2+2)(x+\sqrt{2})(x-\sqrt{2}). \) \\ 
+  In \( \C \), \( x^4 - 4 = (x+\sqrt{2})(x-\sqrt{2})(x+i\sqrt{2})(x-i\sqrt{2})\)   
+\end{proof}
+
+
+\subsection*{(A3)}
+Find all the irreducible polynomials of degree \( \leq 4 \) in \( \Z_2[x]. \) 
+\begin{proof}
+  \[ \set{ x, (x+1), (x^2 + x + 1), (x^3 + x + 1), (x^3+x^2+1) } \]
+\end{proof}
+
+
+\subsection*{(A4)}
+Show that \( x^2 + 2 \)  is irreducible in \( \Z_5[x]. \)  Then factor \( x^4 - 4 \)  into irreducible factors in \( \Z_5[x]. \)  (By
+Theorem 3, it is sufficient to search for monic factors.)
+\begin{proof}
+  suppose \( x^2 + 2 \) was reducable in \( \Z_5[x] \). Thus it must be able to be written as the product of two
+  polynomials of the form \( (x+a)(x+b) \) for some \( a,b \in \Z_5 \). notice that the only pairs of \( a,b \) that
+  yield a constant term of \( 2 \) are \( (1 \cdot 2), (3 \cdot 4) \). Note that \( (x+1)(x+2) \neq x^2 + 2 \). 
+  likewise \( (x+3)(x+4) \neq x^2 + 2 \). \\ 
+  For \( x^4 - 4 \), we can notice that this factors into \( (x^2 + 2)(x^2 + 3) \),
+  which are both irreducible.
+\end{proof}
+
+
+\subsection*{(A5)}
+Factor \( 2x^3 + 4x + 1 \)  in \( \Z_5[x]. \)  (Factor it as in Theorem 3.)
+\begin{proof}
+  we can rewrite this polynomial as \( 2(x^3 + 2x + 3) \). Notice that \( 2 \) is a root.  
+  \[ \polylongdiv{x^3 + 2x + 3}{x-2} \]
+  Rewriting this in \( \Z_5[x] \), (noting that \( (x-2) = (x+3) \) ), \( 2x^3 + 4x + 1 = 2(x+3)(x^2+2x+1) \). Further
+  note that \( (x^2+2x+1) = (x+1)^2 \), so we find that our full polynomial can be factored as 
+  \[  2x^3 + 4x + 1 = 2(x+3)(x+1)(x+1) \]
+\end{proof}
+
+
+\subsection*{(D4)}	
+If \( p(x) \)  is irreducible, then \( \gen{p(x)} \) is a maximal ideal of \( F[x] \) .
+\begin{proof}
+  Suppose there exists some \( J \) such that
+  \[  \gen{p(x)} \subseteq J. \]
+  Since all ideals in polynomial rings over fields are principle, \( J \) must have a monic generator, say 
+  \(  j(x) \). We know that since \( p(x) \in J \), \( p(x) = j(x)a(x) \) where \( a(x) \in F[x] \) is any polynomial
+  (possibly a constant). In fact, since \( p(x) \) is irreducible and monic, \( a(x) \) must be one.
+  Thus \( p(x) = j(x) \), so \( \gen{p(x)} = \gen{j(x)} = J \). I.e. \( \gen{p(x)} \)  is maximal. 
+\end{proof}
+\end{document}
+

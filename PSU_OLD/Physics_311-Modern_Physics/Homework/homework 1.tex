@@ -1,0 +1,352 @@
+\documentclass[12pt]{article}
+
+%basic support packages
+\usepackage{tikz}
+\usepackage{graphicx}
+\usepackage[margin=1in]{geometry}
+
+%ams packages, required, obviously
+\usepackage{amsfonts,amsmath,amssymb,amsthm}
+
+%utility packages
+\usepackage{enumerate}
+\usepackage{float}
+\usepackage{titlesec}
+\usepackage{polynom}
+
+%rendering and graphics options
+\usepackage[T1]{fontenc}
+\usepackage{MnSymbol}
+\usepackage{mathrsfs}
+\usepackage{xcolor}
+
+%fonts:     (indented to avoid confusion; often most will be commented out)
+    %\usepackage[nomath,]{kpfonts}
+
+%set color for use in VScode. Comment out for export
+\definecolor{bg}{RGB}{39,39,57}
+\definecolor{txt}{RGB}{251,246,254}
+
+
+%       ╔═════════════════════╗
+%       ║                     ║
+%       ║ Comment out for B&W ║
+%       ║          |          ║
+%       ║          V          ║
+%       ╚═════════════════════╝
+
+
+%    \pagecolor{bg} \color{txt}
+
+
+
+%simple set symbol shortcuts
+    \newcommand{\N}{\mathbb{N}}
+    \newcommand{\Z}{\mathbb{Z}}
+    \newcommand{\Q}{\mathbb{Q}}
+    \newcommand{\R}{\mathbb{R}}
+    \newcommand{\C}{\mathbb{C}}
+
+%quick shortcuts for certain common but annoying to typeset things
+    \newcommand{\gen}[1]{\langle #1 \rangle}
+    \newcommand{\setbuilder}[2]{\lbrace \ #1 \ \mid \ #2 \ \rbrace}
+    \newcommand{\set}[1]{\lbrace #1 \rbrace}
+    \newcommand{\st}{\text{ s.t. }}
+
+%not so simple to typeset things
+    \newcommand{\polynomial}[4]
+    {
+        #1 + #2 x + #3 x^2 + ... + #4 x^n
+    }
+    \newcommand{\indexedpolynomial}[2]
+    {
+        #1_0 + #1_1 #2 + #1_2 #2^2 + ... + #1_n #2^n
+    }
+    \newcommand{\definefunc}[3]
+    {
+        #1 \ : \ #2 \ \longrightarrow \ #3 
+    }
+    \newcommand{\definefuncspec}[5]
+    {
+        \begin{align*}
+            #1 \ : \ &#2 \ \longrightarrow \ #3 \\
+            &#4 \longmapsto #5
+        \end{align*}
+    }
+    \newcommand{\matrixtwo}[4]
+    {
+        \begin{pmatrix}
+            #1 & #2 \\
+            #3 & #4
+        \end{pmatrix}
+    }
+% Notation tools
+    \newcommand{\note}[2]
+    {
+        \underset{\text{#2}}{\underbrace{#1}}
+    }
+    \newcommand{\overnote}[2]
+    {
+        \overset{\text{#2}}{\overbrace{#1}}
+    }
+
+%    ╔════════════════════════════╗
+%    ║                            ║
+%    ║ REMEMBER TO CHANGE THESE!! ║
+%    ║             |              ║
+%    ║             V              ║
+%    ╚════════════════════════════╝
+
+\title{Modern Physics: Week 1 Homework}    
+\author{Lilly}
+\date{October 9th, 2024}      
+
+%    ╔════════════════════════════╗
+%    ║             Ʌ              ║
+%    ║             |              ║
+%    ║ REMEMBER TO CHANGE THESE!! ║
+%    ║                            ║
+%    ╚════════════════════════════╝
+
+
+
+%                        ██▓▓                    ███▓▓░         
+%                     █████▓▓▓                  █████▓▓▓▓       
+%                   ░██████▓▓▒                 ███████▓▓▓▓      
+%                  ████████▓▓                  ████████▓▓▓      
+%                  ██████████                 █████████▓▓▓▒     
+%                 ██████████  ▒▓████████▓▒▒   ████████▓▓▓█      
+%                 █████████████████████████████████████▓▓█      
+%                 ████▓   ███████████████████████████████       
+%                 ██░      █████████        ▓████████████       
+%                 █        ████████          ▒██████████        
+%                █▒       ████████           ░███▓▓▓▓██         
+%              ▒██        ███████            ░█▓▓▓▓▓▓██         
+%             ███▒       ████████            ▒▓▓▓▓▓▓▓▓█         
+%            ███░     ██████████           ▓▓▓▓▓▓▓▓▓▓▓█        
+%             ██████████▒   ▒▓███▓        ░▓▓▓▓▓▓▓▓▓▓▒▒█        
+%             █████▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▒▒▒▒▒▓       
+%              ███▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▒▒▒▒▒█       
+%                ██▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▒▒▒▒▒▒▒▒▓       
+%                 ███▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▒▒▒▒▒▒▒▒▒▒▒▒▒▒▓       
+%                  ████▓▓▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▓       
+%                 ████▓▓▓▓▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▓       
+%               ██████▓▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒       
+%               ▓███████▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒       
+%              ▒██████▓▓▓▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒       
+%             ▒▓▓▓▓▓▓▓▓▓▓▓▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒░░░░░░▒        
+%            ▒▓▓▓▓▓▓▓▓▓▓▓▓▓▒▒▒▒▒▒▒▒▒▒▒▒▒▒░░░░░░░░░░░░▒▒        
+%           ▒▓▓▓▓▓▓▓▓▓▓▓▓▒▒▒▒▒▒▒▒▒▒▒▒░░░░░░░░░░░░░░░░▒▒         
+%         ░▓▓▓▓▓▓▓▓▓▓▓▒▒▒▒▒▒▒▒▒▒▒░░░░░░░░░░░░░░░░░░░▒▒             
+%	┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+%	┃  ███████╗██╗     ██╗   ██╗ ██████╗  ██████╗ █████╗ ████████╗ ┃
+%	┃  ██╔════╝██║     ██║   ██║██╔════╝ ██╔════╝██╔══██╗╚══██╔══╝ ┃
+%	┃  ███████╗██║     ██║   ██║██║  ███╗██║     ███████║   ██║    ┃
+%	┃  ╚════██║██║     ██║   ██║██║   ██║██║     ██╔══██║   ██║    ┃
+%	┃  ███████║███████╗╚██████╔╝╚██████╔╝╚██████╗██║  ██║   ██║    ┃
+%	┃  ╚══════╝╚══════╝ ╚═════╝  ╚═════╝  ╚═════╝╚═╝  ╚═╝   ╚═╝    ┃
+%	┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛
+%               .  . .-. .-. . .   .-. .-. .  . .-.
+%               |\/| |-|  |  |-|    |   |  |\/| |- 
+%               '  ` ` '  '  ' `    '  `-' '  ` `-' 
+
+
+\begin{document}
+
+\maketitle
+
+\begin{enumerate}
+\item Two identically constructed clocks are synchronized. One is put in an eastward orbitaround Earth while the other remains on Earth. Which clock runs slower? When the moving clock returns to Earth, will the two clocks still be synchronized? 
+\vspace{.25cm}
+
+The clock orbiting around earth will run slower. When the clock is brought back to earth, the two clocks will not be synchronized. 
+
+\item  When we say that a moving clock runs slower than a stationary one, does this imply that there is something physically unusual about the moving clock?  
+\vspace{.25cm}
+
+No, nothing would be physically unusual about the clock.
+
+\item  When we speak of time dilation, do we mean that time passes more slowly in moving systems or that it simply appears to do so? 
+\vspace{.25cm}
+
+We mean that it does actually pass literally more slowly in the moving system.
+
+\item  A spaceship in the shape of a sphere moves past an observer on Earth with a speed of c. What shape will the observer see as the spaceship moves past? 
+\vspace{.25cm}
+
+The observer on earth would see a squished ellipse.
+
+\item  A meter stick moving in a direction parallel to its length appears to be only \( 75 \)
+cm long to an observer. What is the speed of the meter stick relative to the observer? 
+    \begin{enumerate}
+        \item Identify the proper length of the stick.
+        \vspace{.25cm}
+
+        the proper length of the meter stick, is one meter, since from its perspective, it is one meter long. 
+        \item Identify the physics concepts applicable here.
+        \vspace{.25cm}
+
+        The concepts applicable here are length contraction and proper length
+        \item Set up the problem and show all steps.
+        \vspace{.25cm}
+
+        The proper length \( l_p  = 1m\). We know that the observed length is \( 0.75m \), so we can use the length contraction formula
+        \( l = l_p \left( 1 - \frac{v^2}{c^2} \right)^{\frac{1}{2}} \). Plugging our values, we get:
+        \begin{align*}
+            0.75m = 1m \left( 1 - \frac{v^2}{c^2} \right)^{\frac{1}{2}} &\implies 0.75 = \left( 1 - \frac{v^2}{c^2} \right)^{\frac{1}{2}} \\
+            &\implies (0.75)^2 = 1 - \frac{v^2}{c^2} \\
+            &\implies \frac{9}{16} = 1 - \frac{v^2}{c^2} \\
+            &\implies \frac{9}{16} -1 = - \frac{v^2}{c^2} \\
+            &\implies 1 - \frac{9}{16} = \frac{v^2}{c^2} \\
+            &\implies \frac{7c^2}{16} = v^2 \\
+            &\implies v = \frac{\sqrt{7}}{4}c 
+        \end{align*}
+        Thus we can conclude that the speed of the meter stick relative to the observer is \( \frac{\sqrt{7}}{4}c  \).
+        \item What is a constraint on the velocity? Does your answer agree with the constraint?
+        \vspace{.25cm}
+        
+        The velocity must be less than \( c \), and since \( \frac{\sqrt{7}}{4} \) is less than one, \( v \) is less than \( c \).
+    \end{enumerate}
+\item  A spacecraft moves at a speed of \( 0.900c \). If its length is \( L \) as measured by an observer on
+the spacecraft, what is the length measured by a ground observer?
+    \begin{enumerate}
+    \item Identify the proper length of the stick.
+    \vspace{.25cm}
+    
+    the proper length of the [rocket ship] is simply the length observed by someone on the ship, which is \( L \).
+    \item Identify the physics concepts applicable here.
+    \vspace{.25cm}
+    
+    the concepts applicable here are length contraction and proper length. 
+    \item Predict if the length measured by the ground observer is less then or equal to, or greater than \( L \).
+    \vspace{.25cm}
+    
+    the length observed by a ground observer will be less than \( L \), since from their perspective the ship is moving and moving objects appear shorter than stationary ones.
+    \item Set up the problem and show all steps.
+    I will notate the length observed by the ground observer as \( L_E \) (\( E \) for earth.). 
+    We can again use the length contraction formula, and substituting in our known quantities we get 
+    \begin{align*}
+         L_E    &= L \left( 1 - \frac{(0.900c)^2}{c^2} \right)^{\frac{1}{2}} \\
+                &= L \left( 1 - 0.810 \right)^{\frac{1}{2}} \\
+                &= L \left( 0.190 \right)^{\frac{1}{2}} \\
+                &\approx 0.436 L
+    \end{align*}
+    \item Does your answer agree with your predictions?
+    \vspace{.25cm}
+    Yes. The length observed by a ground observer is over half as short as that observed by a passenger on the ship!
+    \end{enumerate} 
+
+\item The muon is an unstable particle that spontaneously decays into an electron and two neutrinos. If the number of muons at \( t = 0 \) is \( N_0 \), the number at time \( t \) is given by \( N = N_0 e^{\frac{-t}{\tau}} \), where \( \tau \) is the mean lifetime, equal to \( 2.2 \mu \)s. Suppose the muons move at a speed of \( 0.95 c \) and there are \( 5.0 \times 10^4 \) muons at \( t = 0 \).
+    \begin{enumerate}
+        \item What is the observed lifetime of the muons?
+            We can use the time dilation formula ot see that the observed lifetime, \( t_E \), is
+            \begin{align*}
+                t_E &= \frac{2.2 \, \mu s}{\sqrt{1-\frac{(0.95c)^2}{c^2}}} \\
+                    &= \frac{2.2\mu s}{\sqrt{1- 0.9025}} \\
+                    &= \frac{2.2\mu s}{\sqrt{0.0975}} \\
+                    &\approx 7.0 \, \mu s
+            \end{align*}
+            so the observed lifetime of the muon from the perspective of a ground observer is
+            \( \frac{2.2\mu s}{\sqrt{0.0975}} \), or about \( 7 \) microseconds. 
+        \item How many muons remain after descending an elevation of \( 3.0 \) km through the atmosphere?
+        \vspace{.25cm}
+
+        we can find the time the muons will take (from the perspective of a ground observer) by using the distance and the fact the muon is traveling at 0.95c to calculate
+        \( t = \frac{3km}{.95c} = \frac{3000m}{.95c} = 0.0000105263157895 s \approx 11 \mu s \)
+        \item Now calculate the number of muons remaining from the muons point of view for the same journey.
+        \vspace{.25cm}
+        
+        The Number of muons \( (M) \) will be equal to \( N_0 e^{\frac{-11}{7.0}} \approx 1.04 \times 10^4 \)
+    \end{enumerate} 
+blah 
+
+\item Police radar detects the speed of a car (Fig. to the
+right) as follows: Microwaves of a precisely known
+frequency are broadcast toward the car. The
+moving car reflects the microwaves with a
+Doppler shift. The reflected waves are received
+and combined with an attenuated version of the
+transmitted wave. Beats occur between the two
+microwave signals. The beat frequency is
+measured.
+    \begin{enumerate}
+        \item For an electromagnetic wave reflected to its
+        source from a mirror approaching at speed \( v \),
+        show that the reflected wave has frequency
+        \[ f = f_{\rm source}\frac{c + v}{c-v} \]
+        where \( f_{\rm source} \) is the source frequency
+        \vspace{.25cm}
+
+        First, from the mirror's perspective, the light will be doppler shifted by 
+        \[ \frac{\sqrt{1 + \frac{c}{v}}}{\sqrt{1 - \frac{c}{v}}}f_{\rm source} \]
+        Then the light, now with a new frequency, will be reflected by the mirror and travel towards us. From the our perspective, the light will be doppler shifted
+        \[ \frac{\sqrt{1 + \frac{v}{c}}}{\sqrt{1 - \frac{v}{c}}} \cdot \frac{\sqrt{1 + \frac{v}{c}}}{\sqrt{1 - \frac{v}{c}}}f_{\rm source} = \frac{1 + \frac{v}{c}}{1 - \frac{v}{c}}f_{\rm source} = \frac{c + v}{c - v}f_{\rm source}\]
+        as desired.
+        \item When \( v \) is much less than \( c \), the beat frequency is much smaller than the transmitted
+        frequency. In this case use the approximation
+        \[ f + f_{\rm source} \approx 2f_{\rm source}\]
+        and show that the beat frequency can be written as \( f_{\rm beat} \)
+        \[ f_{\rm beat} = \frac{2v}{\lambda} \]
+        \vspace{.25cm}
+
+        First, we can rewrite the difference of the two waves (to find the beat frequency) \( f - f_{\rm source} \) as 
+        \begin{align*}
+            \frac{c + v}{c - v}f_{\rm source} - f_{\rm source}  &= f_{\rm source}\left(\frac{c + v}{c - v} - 1\right) \\
+            &= \frac{f_{\rm source}}{c - v}((c + v) - (c - v)) \\
+            &= \frac{f_{\rm source}}{c - v}(2v) \\
+            &\approx \frac{f_{\rm source}}{c}(2v) &&\text{Since v} \ll c \\
+            &= \frac{\frac{c}{\lambda}}{c}(2v) \\
+            &= \frac{2v}{\lambda}
+        \end{align*}
+        as desired.
+        \item What beat frequency is measured for a car speed of \( 30.0 \frac{\rm m}{\rm s} \) if the microwaves have
+        frequency \( 10.0 \, {\rm GHz} \)?
+        \vspace{.25cm} 
+
+        First we need to find the wavelength, which is \( \frac{c}{f} = \frac{3.00 \times 10^8 m/s}{10 \times 10^9 s^{-1}} = 0.0300 m\). Now we can calculate the beat frequency by \( f_{\rm beat} = \frac{ 60.0 m/s}{0.0300} = 2.00 \times 10^3 {\rm Hz}\)
+        \item If the beat frequency measurement is accurate to \( \pm 5 \, {\rm Hz} \), how accurate is the velocity
+        measurement?
+        \vspace{.25cm}
+
+        we would need to know the velocity to \( \pm 5/2000 \cdot 100\% = 0.25\%\). Thus we would need to know the velocity to \(\pm 30.0 {\rm m/s} \cdot 0.0025 \) = \( \pm 0.075 {\rm m/s}\)
+    \end{enumerate}
+
+\item An observer in frame \( S \) sees lightning simultaneously strike two points \( 100 {\rm m} \) apart. The first strike occurs
+\( x_1 = y_1 = z_1 = t_1 = 0 \) and the second at \( x_2 = 100\, {\rm m}; \ y_2 = z_2 = t_2 = 0 \)
+    \begin{enumerate}
+        \item What are the coordinates of these two events in a frame \( S' \) moving in the standard  configuration at \( 0.70c \) relative to \( S \)?
+        \vspace{.25cm}
+
+        First, let us calculate \( \gamma \): \( \gamma = \frac{1}{\sqrt{1 - \frac{v^2}{c^2}}} \). Plugging in our known quantities, we get \( \gamma = \frac{1}{\sqrt{1 - (.7)^2}} = \frac{1}{\sqrt{0.51}} \). 
+        Now we can use the lorentz transformation formulas to find that 
+         \begin{align*}
+            x'_1 &= y'_1 = z'_1 = t'_1 = 0 \\
+            x'_2 &= \gamma(x - vt) = \gamma(x - .7c \cdot 0) = \frac{x}{\sqrt{0.51}} = \frac{100m}{\sqrt{0.51}} \approx 140m\\
+            y'_2 &= y \\
+            z'_2 &= z \\
+            t'_2 &= \gamma \left( t - v \frac{x}{c^2} \right) = \gamma \left(0 - \frac{.70(100m)}{c}\right) = \frac{70}{3 \times 10^8 \cdot \sqrt{0.51}} \, s \approx 3.3 \times 10^{-7} \, s
+         \end{align*}
+
+
+        \item How far apart are the events in \( S' \)?
+        \vspace{.25cm}
+
+        The events are \( x'_2 - x'_1 = 140m - 0m = 140m \) apart
+         
+        \item Are the events simultaneous in \( S' \)? If not, what is the difference in time between the events, and which event occurs first?
+        \vspace{.25cm}
+
+        The events not simultaneous in \( S' \). They occur approximately \( 3.3 \times 10^{-7} \, s \) apart in \( S' \).  
+    \end{enumerate}
+\item An electron moves to the right with a speed of \( 0.90 c \) relative to the laboratory frame. A proton moves to the right with a speed o \( 0.70c \) relative to the electron. Find the speed of the proton relative to the laboratory frame.
+
+We can use the Lorentz velocity transformation to find the speed of the proton. Plugging in our known quantities, we get
+\begin{align*}
+    u' &= \frac{.9c + .7c}{1 + \frac{(0.9c)(0.7c)}{c^2}} \\
+    &= \frac{1.6c}{1 + 0.63} \\
+    &= \frac{1.6}{1.63}c \\
+    & \approx 0.98c
+\end{align*} 
+Thus we can see that the proton is moving at about \( 0.98c \) relative to the laboratory frame.     
+\end{enumerate}
+\end{document}

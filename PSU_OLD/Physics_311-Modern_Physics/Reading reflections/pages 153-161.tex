@@ -1,0 +1,129 @@
+\documentclass[12pt]{article}
+
+%basic support packages
+\usepackage{tikz}
+\usepackage{graphicx}
+\usepackage[margin=1in]{geometry}
+
+%ams packages, required, obviously
+\usepackage{amsfonts,amsmath,amssymb,amsthm}
+
+%utility packages
+\usepackage{enumerate}
+\usepackage{float}
+\usepackage{titlesec}
+\usepackage{polynom}
+\usepackage{siunitx}
+
+%rendering and graphics options
+\usepackage[T1]{fontenc}
+\usepackage{MnSymbol}
+\usepackage{mathrsfs}
+\usepackage{xcolor}
+
+%       ╔═══════╗
+%       ║ fonts ║
+%       ╚═══════╝
+%       \usepackage[nomath,]{kpfonts}
+
+%set color for use in VScode. Comment out for export
+\definecolor{bg}{RGB}{39,39,57}
+\definecolor{txt}{RGB}{251,246,254}
+
+%       ╔═════════════════════╗
+%       ║                     ║
+%       ║ Comment out for B&W ║
+%       ║          |          ║
+%       ║          V          ║
+%       ╚═════════════════════╝
+
+%       \pagecolor{bg} \color{txt}
+
+
+%simple set symbol shortcuts
+    \newcommand{\N}{\mathbb{N}}
+    \newcommand{\Z}{\mathbb{Z}}
+    \newcommand{\Q}{\mathbb{Q}}
+    \newcommand{\R}{\mathbb{R}}
+    \newcommand{\C}{\mathbb{C}}
+
+%quick shortcuts for certain common but annoying to typeset things
+    \newcommand{\gen}[1]{\langle #1 \rangle}
+    \newcommand{\setbuilder}[2]{\lbrace \ #1 \ \mid \ #2 \ \rbrace}
+    \newcommand{\set}[1]{\lbrace #1 \rbrace}
+    \newcommand{\st}{\text{ s.t. }}
+
+%not so simple to typeset things
+    \newcommand{\matrixtwo}[4]
+    {
+        \begin{pmatrix}
+            #1 & #2 \\
+            #3 & #4
+        \end{pmatrix}
+    }
+% Notation tools
+    \newcommand{\note}[2]
+    {
+        \underset{\text{#2}}{\underbrace{#1}}
+    }
+    \newcommand{\overnote}[2]
+    {
+        \overset{\text{#2}}{\overbrace{#1}}
+    }
+    \newcommand{\gap}{\vspace{.25cm} \\}
+
+
+
+\begin{document} 
+
+\noindent{\huge{Name: Lilly}} 
+\vspace{.5cm} \\
+\noindent{\Large{Modern Physics: Relativity 1 Guided Reading Pages 153-161}}
+
+\begin{enumerate}[1.]
+    \item What was De Broglie's postulate about the properties of matter waves?
+    \gap
+    He postulted that all forms of matter have wave and particle properties
+
+    \item According to De Broglie, the wavelength and frequency of the matter wave is related to its
+    relativistic momentum and relativistic energy as follows:
+    \[ \lambda = \frac{h}{p} \text{ and } f = \frac{E}{h} \]
+    The velocity of this matter wave is \( v_w = \lambda f\) . Is this velocity the same as the particle velocity?
+    \gap
+    No, they are different things
+
+    \item How does De Broglie's explanation explain stationary orbits and the quantization of angular
+    momentum? You may need to revise your concepts about standing waves.
+    \gap
+    The quantized angular momentum is explained through standing waves, since standing waves must have an integer frequency. 
+    
+    \item From Example 5.1 why is it not possible to detect wave properties of macroscopic objects?
+    \gap
+    The object must have size around equal to its de Broglie wavelength, and for macroscopic objects their size is much, much bigger.
+
+    \item What did the Davidson-Germer experiment demonstrate? For low energy electrons (that
+    cannot penetrate deeper), scattering is considered only through which layers of the nickel
+    crystal? Which scattering formula will you consider? What about high energy electrons? What
+    scattering formula will you consider for high energy electrons?
+    \gap
+    They demonstrated that electrons behaved like waves when interacting with a monocrystalline structure. For low energy electrons, scattering is considered only for the surface layer. 
+    
+    \item Resolution of a microscope is directly proportional to the wavelength according to \\ Rayleigh's criterion \( \theta_{\rm min} \approx \frac{\lambda}{D} \), where \( \theta_{\rm min} \) is the minimum angle between two just resolvable objects, \( \lambda \) the
+    wavelength of the illuminating wave and D is the aperture of the microscopic device. Explain
+    how an electron microscope will improve resolution compared to a light microscope by
+    estimating the order of the wavelengths for each.
+    \gap
+    According to the book, the best light microscopes use ultraviolet light, which is around 100-400 \unit{nm}. However, for electron microscopes they use voltages of around 100kV, meaning the electron wavelength must be  \\
+    \( \frac{\lambda = 6.63 \times 10^{-34}}{\sqrt{2(100000)(1.60 \times 10^{-19})(9.11 \times 10^{-31})}} = 3.88 \times10^{-12} m = 3.88 \unit{pm}\), which is about 5 orders of magnitude smaller. However, issues with the magnetic lenses do limit the resolution to around 0.2 \unit{nm}
+    \item What are some distinguishing features of the tunneling electron microscope (TEM), the
+    scanning electron microscope (SEM), the scanning tunneling microscope (STM) and the
+    atomic force microscope?
+    \gap
+    TEMs have high resolution and magnification, but only produce two dimentional looking images, while a SEM can produce more three dimensional looking images at the cost of resolution. STMs and atomic force microscopes have much higher resolution and can image even single atoms.
+    \item What did you find confusing/frustrating/counter-intuitive in this section? If nothing fits those
+    categories, what did you find interesting?
+    \gap
+    I found the fact that all matter has wave like properties very interesting!
+\end{enumerate}
+
+\end{document}

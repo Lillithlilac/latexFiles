@@ -1,0 +1,172 @@
+\documentclass[12pt]{article}
+
+%basic support packages
+\usepackage{tikz}
+\usepackage{graphicx}
+\usepackage[margin=1in]{geometry}
+
+%ams packages, required, obviously
+\usepackage{amsfonts,amsmath,amssymb,amsthm}
+
+%utility packages
+\usepackage{enumerate}
+\usepackage{float}
+\usepackage{titlesec}
+\usepackage{polynom}
+
+%rendering and graphics options
+\usepackage[T1]{fontenc}
+\usepackage{MnSymbol}
+\usepackage{mathrsfs}
+\usepackage{xcolor}
+
+%       ╔═══════╗
+%       ║ fonts ║
+%       ╚═══════╝
+%       \usepackage[nomath,]{kpfonts}
+
+%set color for use in VScode. Comment out for export
+\definecolor{bg}{RGB}{39,39,57}
+\definecolor{txt}{RGB}{251,246,254}
+
+%       ╔═════════════════════╗
+%       ║                     ║
+%       ║ Comment out for B&W ║
+%       ║          |          ║
+%       ║          V          ║
+%       ╚═════════════════════╝
+
+        % \pagecolor{bg} \color{txt}
+
+
+%                        ██▓▓                    ███▓▓░         
+%                     █████▓▓▓                  █████▓▓▓▓       
+%                   ░██████▓▓▒                 ███████▓▓▓▓      
+%                  ████████▓▓                  ████████▓▓▓      
+%                  ██████████                 █████████▓▓▓▒     
+%                 ██████████  ▒▓████████▓▒▒   ████████▓▓▓█      
+%                 █████████████████████████████████████▓▓█      
+%                 ████▓   ███████████████████████████████       
+%                 ██░      █████████        ▓████████████       
+%                 █        ████████          ▒██████████        
+%                █▒       ████████           ░███▓▓▓▓██         
+%              ▒██        ███████            ░█▓▓▓▓▓▓██         
+%             ███▒       ████████            ▒▓▓▓▓▓▓▓▓█         
+%            ███░     ██████████           ▓▓▓▓▓▓▓▓▓▓▓█        
+%             ██████████▒   ▒▓███▓        ░▓▓▓▓▓▓▓▓▓▓▒▒█        
+%             █████▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▒▒▒▒▒▓       
+%              ███▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▒▒▒▒▒█       
+%                ██▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▒▒▒▒▒▒▒▒▓       
+%                 ███▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▒▒▒▒▒▒▒▒▒▒▒▒▒▒▓       
+%                  ████▓▓▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▓       
+%                 ████▓▓▓▓▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▓       
+%               ██████▓▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒       
+%               ▓███████▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒       
+%              ▒██████▓▓▓▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒       
+%             ▒▓▓▓▓▓▓▓▓▓▓▓▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒░░░░░░▒        
+%            ▒▓▓▓▓▓▓▓▓▓▓▓▓▓▒▒▒▒▒▒▒▒▒▒▒▒▒▒░░░░░░░░░░░░▒▒        
+%           ▒▓▓▓▓▓▓▓▓▓▓▓▓▒▒▒▒▒▒▒▒▒▒▒▒░░░░░░░░░░░░░░░░▒▒         
+%         ░▓▓▓▓▓▓▓▓▓▓▓▒▒▒▒▒▒▒▒▒▒▒░░░░░░░░░░░░░░░░░░░▒▒         
+%	┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+%	┃  ███████╗██╗     ██╗   ██╗ ██████╗  ██████╗ █████╗ ████████╗ ┃
+%	┃  ██╔════╝██║     ██║   ██║██╔════╝ ██╔════╝██╔══██╗╚══██╔══╝ ┃
+%	┃  ███████╗██║     ██║   ██║██║  ███╗██║     ███████║   ██║    ┃
+%	┃  ╚════██║██║     ██║   ██║██║   ██║██║     ██╔══██║   ██║    ┃
+%	┃  ███████║███████╗╚██████╔╝╚██████╔╝╚██████╗██║  ██║   ██║    ┃
+%	┃  ╚══════╝╚══════╝ ╚═════╝  ╚═════╝  ╚═════╝╚═╝  ╚═╝   ╚═╝    ┃
+%	┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛
+%               .  . .-. .-. . .   .-. .-. .  . .-.
+%               |\/| |-|  |  |-|    |   |  |\/| |- 
+%               '  ` ` '  '  ' `    '  `-' '  ` `-' 
+
+
+%simple set symbol shortcuts
+    \newcommand{\N}{\mathbb{N}}
+    \newcommand{\Z}{\mathbb{Z}}
+    \newcommand{\Q}{\mathbb{Q}}
+    \newcommand{\R}{\mathbb{R}}
+    \newcommand{\C}{\mathbb{C}}
+
+%quick shortcuts for certain common but annoying to typeset things
+    \newcommand{\gen}[1]{\langle #1 \rangle}
+    \newcommand{\setbuilder}[2]{\lbrace \ #1 \ \mid \ #2 \ \rbrace}
+    \newcommand{\set}[1]{\lbrace #1 \rbrace}
+    \newcommand{\st}{\text{ s.t. }}
+
+%not so simple to typeset things
+    \newcommand{\matrixtwo}[4]
+    {
+        \begin{pmatrix}
+            #1 & #2 \\
+            #3 & #4
+        \end{pmatrix}
+    }
+% Notation tools
+    \newcommand{\note}[2]
+    {
+        \underset{\text{#2}}{\underbrace{#1}}
+    }
+    \newcommand{\overnote}[2]
+    {
+        \overset{\text{#2}}{\overbrace{#1}}
+    }
+
+
+
+\begin{document} 
+ 
+\noindent{\huge{Name: Lilly}} 
+\vspace{.5cm} \\
+\noindent{\Large{Modern Physics: Relativity 1 Guided Reading Pages 13-35}}
+
+\begin{enumerate}[1.]
+\item \emph{Observations in any reference frame are made by using coordinate grids and clocks attached to these grids. What is one way to synchronize the clocks? Can you think of another way?} 
+
+One way would to be to shoot out a light signal and calibrate the clocks based on how far away they are from the source of light and how fast light travels. Since light travels at a constant speed, we only need to know the distance, \( r \), from the signal and we can add \( \frac{r}{c} \) seconds to the clock. Another way we might be able to synchronize the clocks is to synchronize them all at the same starting position and then move them to the locations, and then calibrate the clocks based off the speed and distance they moved as to counteract the time dilation.
+
+\item \emph{Are events simultaneous in one frame necessarily simultaneous in another frame?} 
+
+No! Which is weird, but cool.
+
+\item \emph{Define proper time interval.} 
+
+A proper time interval is a time interval between two events that an observer sees occur at the same point in space.
+
+\item \emph{Time intervals between two events is longer measured by which observer? An observer moving with respect to a clock or at rest with respect to the clock?} 
+
+The time interval between two events as observed by an observer for which the clock is moving will appear longer than for the observer whos clock is stationary.
+
+\item \emph{Define proper length.} 
+
+Proper length is the length measured by an observer for whom the object measured is at rest.
+
+\item \emph{What happens to the length measurement of an object made by an observer moving relative to the object?} 
+
+The object will appear to contract in length, becoming shorter.
+
+\item\emph{A galaxy is approaching the Earth. The light received from the galaxy is red-shifted or blue-shifted? Explain.} 
+
+The galaxy will be blue shifted, since light waves will contract, thus making the frequency higher, and blue light is higher frequency than red light.
+
+\item \emph{Can the gamma factor in a Lorentz transformation be less than 1? Explain?} 
+
+No, because the denominator of \( \gamma \) would have to be less than one, meaning \( 1 - \frac{v^2}{c^2} \) would be less than one, which would mean \( \frac{v^2}{c^2} \) would have to be negative, which is impossible since both \( v^2 \) and \( c^2 \) are positive (because they are squared). Thus we can conclude that no, the gamma factor must be greater than 1.
+
+\item \emph{In the Lorentz velocity transformation, consider the S' frame moving with a velocity v with respect to S. Will an object moving only along the x-axis in S have y and z components in S'?} 
+
+No, because the velocity transformation would only affect the x component. The \( y \) and \( z \) components will stay the same in both reference frames.
+
+
+\item \emph{When is a quantity said to be invariant? What are two invariant quantities in special relativity?} \\
+A quantity is said to be invariant when it is the same across different reference frames.
+Firstly, the most obvious invariant quantity is the speed of light. The second invariant quantity is the spacetime interval between two events.
+
+\item \emph{Two identically constructed clocks are synchronized. One is put in an eastward orbit around Earth while the other remains on Earth. Which clock runs slower? When the moving clock returns to Earth, will the two clocks still be synchronized?} \\
+Since we return both clocks to earth, it is safe to assume we're assuming the observer is on earth. Thus from their point of view, the clock on earth was at rest, while the one in orbit was in motion. We can thus say that because of time dilation, the clock that went to space would have run slower. When they return to earth, they will not be synchronized. 
+
+\item \emph{What did you find confusing/frustrating/counter-intuitive in this section? If nothing fits those categories, what did you find interesting?} \\
+I found the lorentz transformation and minkowski diagrams very hard to understand from the textbook. While the math itself makes sense, I need more time to pour over it and understand what implies. The minkowski diagrams are also very hard for me to read, so I hope I can get more practice at reading them.
+
+\end{enumerate}
+
+\end{document}

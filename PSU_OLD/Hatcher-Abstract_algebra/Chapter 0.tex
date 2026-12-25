@@ -1,0 +1,163 @@
+\documentclass[12pt]{article}
+
+%basic support packages
+\usepackage{tikz}
+\usepackage{quiver}
+\usepackage{graphicx}
+\usepackage[margin=1in]{geometry}
+
+%ams packages, required, obviously
+\usepackage{amsfonts,amsmath,amssymb,amsthm}
+
+%utility packages
+\usepackage{enumerate}
+\usepackage{float}
+\usepackage{titlesec}
+\usepackage{polynom}
+\usepackage{siunitx}
+
+%rendering and graphics options
+\usepackage[T1]{fontenc}
+\usepackage{tcolorbox}
+% \usepackage{MnSymbol}
+\usepackage{mathrsfs}
+\usepackage{adjustbox}
+\usepackage{xcolor}
+
+%fonts:     (indented to avoid confusion; often most will be commented out)
+    %\usepackage[nomath,]{kpfonts}
+
+
+%simple set symbol shortcuts
+    \newcommand{\N}{\mathbb{N}}
+    \newcommand{\Z}{\mathbb{Z}}
+    \newcommand{\Q}{\mathbb{Q}}
+    \newcommand{\R}{\mathbb{R}}
+    \newcommand{\C}{\mathbb{C}}
+
+%quick shortcuts for certain common but annoying to typeset things
+    \newcommand{\gen}[1]{\langle #1 \rangle}
+    \newcommand{\id}{\mathrm{id}}
+    \newcommand{\setbuilder}[2]{\lbrace \ #1 \ \mid \ #2 \ \rbrace}
+    \newcommand{\set}[1]{\lbrace #1 \rbrace}
+    \newcommand{\st}{\text{ s.t. }}
+
+%not so simple to typeset things
+    \newcommand{\polynomial}[4]
+    {
+        #1 + #2 x + #3 x^2 + ... + #4 x^n
+    }
+    \newcommand{\indexedpolynomial}[2]
+    {
+        #1_0 + #1_1 #2 + #1_2 #2^2 + ... + #1_n #2^n
+    }
+    \newcommand{\definefunc}[3]
+    {
+        #1  :  #2 \, \longrightarrow \, #3 
+    }
+    \newcommand{\definefuncspec}[5]
+    {
+        \begin{align*}
+            #1 \, : \, &#2 \, \longrightarrow \, #3 \\
+            &#4 \longmapsto #5
+        \end{align*}
+    }
+    \newcommand{\matrixtwo}[4]
+    {
+        \begin{pmatrix}
+            #1 & #2 \\
+            #3 & #4
+        \end{pmatrix}
+    }
+% Notation tools
+    \newcommand{\note}[2]
+    {
+        \underset{\text{#2}}{\underbrace{#1}}
+    }
+    \newcommand{\overnote}[2]
+    {
+        \overset{\text{#2}}{\overbrace{#1}}
+    }
+    \newcommand{\gap}{\vspace{.5cm} \\}
+
+
+%set color for use in VScode. Comment out for export
+\definecolor{bg}{RGB}{39,39,57}
+\definecolor{txt}{RGB}{251,246,254}
+
+%       ╔═════════════════════╗
+%       ║                     ║
+%       ║ Comment out for B&W ║
+%       ║          |          ║
+%       ║          V          ║
+%       ╚═════════════════════╝
+
+   \pagecolor{bg} \color{txt}
+
+
+
+
+%    ╔════════════════════════════╗
+%    ║                            ║
+%    ║ REMEMBER TO CHANGE THESE!! ║
+%    ║             |              ║
+%    ║             V              ║
+%    ╚════════════════════════════╝
+
+\title{Intro to Analysis: week \# homework}    
+\author{Lilly More Imboden}
+\date{}      
+
+%    ╔════════════════════════════╗
+%    ║             Ʌ              ║
+%    ║             |              ║
+%    ║ REMEMBER TO CHANGE THESE!! ║
+%    ║                            ║
+%    ╚════════════════════════════╝
+
+\newtcolorbox{boxthm}{colback=green!5!bg, coltext = white,
+colframe=green!75!black,fonttitle=\bfseries,
+title={Theorem},attach title to upper={: \ },coltitle=white}
+\newtcolorbox{boxdef}{colback=blue!5!bg,
+colframe=blue!75!black, coltext=white, fonttitle=\bfseries,
+title={Definition},attach title to upper={: \ },coltitle=white}
+\newtcolorbox{boxlem}{colback=violet!10!bg,
+colframe=violet!80!white, coltext=white, fonttitle=\bfseries,
+title={Lemma},attach title to upper={: \ },coltitle=white}
+\newtcolorbox{boxexample}{colback=orange!5!bg,
+colframe=orange!75!black, coltext=white, fonttitle=\bfseries,
+title={Example},attach title to upper={: \ },coltitle=white}
+\newtheorem{lem}{Lemma}
+\begin{document}
+%Homework numbering formatting
+\titleformat{\section}
+  {\centering\Large\bfseries} % format
+  {}% label
+  {0pt} % sep
+  {\Large}  
+\section{Chapter 0 exercises}
+% Show that if a space \( X \) deformation retracts to a point \( x \in X \), then for each neighborhood \( U \) of \( x \) in \( X \) there exists a neighborhood \( V \subset U \) of \( x \) such that the
+% inclusion map \( V \hookrightarrow U \) is nullhomotopic.
+% \gap 
+% Clearly when \( U = X \), we simply have \( X \hookrightarrow X \) is nullhomotopic by definition of deformation retracts and the fact it retracts to a single point. What if \( U \) is simply a neighborhood of \( X \)? Well if we restrict \( f \) to \( U \) viewed as a subspace, doesn't that mean \( U \) is also nullhomotopic? Cause clearly \( f_0|U \) is the identity map. Lets try to prove this. Given any open set \( W \) of \( X \), \( f^{-1}(W) \) is open in \( X \times I\). Further, if \( x \in W \) it also is a neighborhood of \( x \) since \( x = f^{-1}(x) \in f^{-1}(W) \). Clearly given any \( t \), \( f_t|U \) is continuous by... restriction of functions to subspaces, this is just a theorem. We must consider the family of functions and show that \( \definefunc{f|U}{U\times I}{X} \) is continuous. The preimage of \( W \) is open in \( X \times I \), which means \( X \times I \) contains a basis element containing all elements with \( x \) in them, call it \( V \times T \). since \( x \in V, U \), then \( V \cap U \) is open (since \( V \)) is, and it is nonempty, although I don't think that matters? Then \( V \cap U \subset U \times T \) is an open in \( X \times I \), so this family is continuous. I think. QED? Ask on sunday Oh I'm fucking dumb LMAO \( U \times I  \) is a subspace of \( X \times I \). welp. 
+% hahahaha okay. 
+% \gap
+% Given a subset \( U \ni x\) of \( X \), restrict \( f \) to \( U \times I \subset X \times I \). We need to show that \( f(U) \subset U \) for all \( t \). Actually, we just need to find an open subset of \( U \) that is a subset of \( U \) for all \( t \). I think we can do this? Anyway, if we can, Then this is a homotopy from that subset of \( U \) to \( x \), in other words, \( V \hookrightarrow U \) is nullhomotopic. 
+% Can we look at the preimage of \( U \) for all time values? somehow? Can we use the fact \( I \) is compact to just look at a finite list of sets. Maybe not. but \( f_t^{-1}(U) \) is open and in \( U \) for all \( t \). Can't we just union all those. I think that works! 
+% then \( V = \bigcup_{t \in I} f_t^{-1}(U) \) is an open subset of \( U \) such that \( f_t(V) \subset U \) for all \( t \).
+% \gap Proof time!
+%\gap
+
+\begin{lem}
+    Given a continuous function \( \definefunc{f}{A}{B} \), if \( C \subset B \) is open such that \( f(A) \subset C \) then \( \definefunc{f|^C}{A}{C} \) is continuous.
+\end{lem}   
+\begin{proof}
+    Given \( U \in C \), since \( C \) is open, \( U \) is open in \( B \). Therefore \( f^{-1}(U) \) is open in \( A \). Therefore \( (f|^C)^{-1}(U) \) is also open in \( A \). We conclude \( f|^C \) is continuous 
+\end{proof}
+\subsection*{5)}
+Show that if a space \( X \) deformation retracts to a point \( x \in X \), then for each neighborhood \( U \) of \( x \) in \( X \) there exists a neighborhood \( V \subset U \) of \( x \) such that the
+inclusion map \( V \hookrightarrow U \) is nullhomotopic.
+\begin{proof}
+    Let \( U \) be a neighborhood of \( x \). Then \( U \times I \) is an open subset of \( X \times I \) and thus can be viewed as a subspace of \( X \times I \). That means \( \definefunc{f \, |_{ U\times I}}{U \times I}{X} \) is continuous. Consider the preimage of \( U \) by \( f \, |_ {U\times I}\) for each \( t \in I\). This is a collection of sets open in, and subsets of, \( U \). This means their union, that is \( V = \bigcup_{t \in I} f_t|_{U}^{-1}(U) \) is an open subset of \( U \) with the property that \( f_t \, |_{U}(V) \subset U \) for all \( t \). Since \( V \) is open in \( X \), we can restrict \( f \) again to the subspace \( V \times I \), resulting in the continuous function \( \definefunc{f \, |_{V\times I}}{V \times I}{X} \). Now I can't guarentee that \( f(V) \) is in \( U \) for all \( t \). I really want to, but I'm not sure where to go from here. \gap which can further be restricted (this time restricting the codomain, via lemma 1) to \( \definefunc{f \, |_{V\times I}^{U}}{V \times I}{U} \), where \( f_0 \) is the identity function, or to rephrase since the domain and codomain are different, it is the inclusion function. Thus this is a homotopy from the inclusion map \( V \hookrightarrow U \) to a single point \( x \), showing that \( V \hookrightarrow U \) is nullhomotopic.
+\end{proof}
+\end{document}xx

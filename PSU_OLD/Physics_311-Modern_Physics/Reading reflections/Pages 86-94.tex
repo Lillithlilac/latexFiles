@@ -1,0 +1,160 @@
+\documentclass[12pt]{article}
+
+%basic support packages
+\usepackage{tikz}
+\usepackage{graphicx}
+\usepackage[margin=1in]{geometry}
+
+%ams packages, required, obviously
+\usepackage{amsfonts,amsmath,amssymb,amsthm}
+
+%utility packages
+\usepackage{enumerate}
+\usepackage{float}
+\usepackage{titlesec}
+\usepackage{polynom}
+
+%rendering and graphics options
+\usepackage[T1]{fontenc}
+\usepackage{MnSymbol}
+\usepackage{mathrsfs}
+\usepackage{xcolor}
+
+%       ╔═══════╗
+%       ║ fonts ║
+%       ╚═══════╝
+%       \usepackage[nomath,]{kpfonts}
+
+%set color for use in VScode. Comment out for export
+\definecolor{bg}{RGB}{39,39,57}
+\definecolor{txt}{RGB}{251,246,254}
+
+%       ╔═════════════════════╗
+%       ║                     ║
+%       ║ Comment out for B&W ║
+%       ║          |          ║
+%       ║          V          ║
+%       ╚═════════════════════╝
+
+        % \pagecolor{bg} \color{txt}
+
+
+%simple set symbol shortcuts
+    \newcommand{\N}{\mathbb{N}}
+    \newcommand{\Z}{\mathbb{Z}}
+    \newcommand{\Q}{\mathbb{Q}}
+    \newcommand{\R}{\mathbb{R}}
+    \newcommand{\C}{\mathbb{C}}
+
+%quick shortcuts for certain common but annoying to typeset things
+    \newcommand{\gen}[1]{\langle #1 \rangle}
+    \newcommand{\setbuilder}[2]{\lbrace \ #1 \ \mid \ #2 \ \rbrace}
+    \newcommand{\set}[1]{\lbrace #1 \rbrace}
+    \newcommand{\st}{\text{ s.t. }}
+
+%not so simple to typeset things
+    \newcommand{\matrixtwo}[4]
+    {
+        \begin{pmatrix}
+            #1 & #2 \\
+            #3 & #4
+        \end{pmatrix}
+    }
+% Notation tools
+    \newcommand{\note}[2]
+    {
+        \underset{\text{#2}}{\underbrace{#1}}
+    }
+    \newcommand{\overnote}[2]
+    {
+        \overset{\text{#2}}{\overbrace{#1}}
+    }
+    \newcommand{\gap}{\vspace{.25zcm} \\}
+
+
+
+\begin{document} 
+
+\noindent{\huge{Name: Lilly}} 
+\vspace{.5cm} \\
+\noindent{\Large{Modern Physics: Relativity 1 Guided Reading Pages 86-94}}
+
+\begin{enumerate}[1.]
+    \item 
+        What is the order of magnitude of the wavelength of X-rays. To observe a diffraction pattern, what should the slit width be? What system can act as a diffraction grating for X-rays?
+        \gap
+        The wavelength ison the order of \( 10^{-10} \)m. The slit width should be around the same size, so they used atomic spacing in crystals as the slits
+    \item 
+        In Bragg scattering of X-rays, x-rays are scattered off planes of atoms in crystals
+        \begin{figure}[H]
+            \includegraphics[scale=.5]{pg86fig2.png}
+        \end{figure}
+        \begin{enumerate}
+            \item 
+                What is the condition that adjacent atoms in a single plane A (see figure above) will scatter
+                constructively?
+                \gap
+                they will scatter constructively if the angle of incidence equals the angle of reflection.
+            \item 
+                What is the condition that atoms adjacent planes, A and B, (see figure above) will scatter
+                constructively?
+                \gap 
+                in adjcent planes, x-rays will scatter constructively if the path length difference for the two rays isa whole number oh wavelengths
+            \item 
+                What was Bragg scattering used for?
+                \gap
+                It was used for determining the atomic position in crystals
+        \end{enumerate}
+    \item 
+        If the crystal spacing d is known, then using the set-up below and the Bragg's equation, an
+        intensity vs wavelength graph (emission spectrum) can be obtained. The actual x-ray emission
+        when a target is bombarded by electrons is shown below.
+        \begin{figure}[H]
+            \includegraphics[scale=.5]{pg86fig3.png}
+        \end{figure}
+        \begin{enumerate}
+            \item
+                What is the origin of the broad continuous spectrum?
+                \gap
+                The origin of the continuous spectrum is because light may glance off the side of the metal, causing electrons to be emitted but have only part of their energy converted into radiation
+            \item 
+                What is the interpretation of the minimum wavelength of spectrum?
+                \gap
+                it can be explained by head on collisions between electrons and atoms in which all the kinetic energy of the electron is converted into electromagnetic energy. Since the electron has a quantized energy, the minimum frequency would be \( \frac{hf}{eV} \)
+            \item  
+                What is the origin of the sharp lines in the spectrum?
+                \gap
+                They come descrete atomic energy levels.
+        \end{enumerate}
+    \item 
+        Describe the Compton Effect. How did it contradict the classical theory of radiation?
+        \gap 
+        the compton effect is that the wavelength shift of x-rays scattered at a given angle is independent of the intensity of radiation and the length of the exposure and only depends on the scattering angle. This coontradicts theclassical theory of radiation because classically, the frequency of would accelerate an electron in the direction of propagation of the incident radiation and would force oscilations of the electron. Also, the frequency/wavelength of the scattered radiation would depend on the length of time the electron was exposed as well as the intensity of incident radiation. 
+    \item 
+        When a photon of frequency \( f_0 \) and wavelength \( \lambda_0 \) scatter with an electron, how does the scattered photon's wavelength compare to the original photon?
+        \gap
+        the scattered photon will have less energy than the original and thus a longer wavelength.
+    \item 
+        The figure below shows the scattering of X-rays off a crystal at different scattering angles 0. If the crystal spacing is known an emission spectrum of intensity vs wavelength can be measured for each scattering angle.
+        \begin{enumerate}
+        \item  
+            In the emission spectrum, why do you see a peak at the incident wavelength \( \lambda_0 \)?
+            \gap 
+            When the photon scatters off the nucleas, very little of its energy goes into the nucleas, so the energy, and thus the wavelength of the light is mostly unaffected
+        \item
+            What was the predicted wavelength shift treating x-rays as particles? At what scattering
+            angle is the shift maximum and at what angle is it minimum?
+            \gap 
+            the shift is equal to \( \frac{h}{m_ec}(1 - \cos\theta) \). The shift is greatest when cos is smallest, so at \( 90^{\circ} \), we get the biggest shift.
+        \end{enumerate}
+        \begin{figure}[H]
+            \includegraphics[scale=.5]{"pg86fig6.png"}
+        \end{figure}
+    \item 
+        What did you find confusing/frustrating/counter-intuitive in this section? If nothing fits those categories, what did you find interesting?
+        \gap
+        I found it difficult to understand the experiment that proved the compton effect. I hope it will be more clear once explained in class
+
+\end{enumerate}
+
+\end{document}

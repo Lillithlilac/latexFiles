@@ -1,0 +1,149 @@
+\documentclass[12pt]{article}
+\usepackage{graphicx} % Required for inserting images
+\usepackage{amsfonts,amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage{enumerate}
+\usepackage{float}
+\usepackage{MnSymbol}
+\usepackage{xcolor}
+\usepackage{multicol}
+\usepackage{mathrsfs}
+
+\pagecolor[rgb]{0.152941176470588,0.152941176470588,0.223529411764706} \color[rgb]{1,1,1}
+
+\title{Lecture 4}
+\author{Julie Bracken}
+\date{April 11, 2024}
+
+\newcommand{\gen}[1]{\langle #1 \rangle}
+\newcommand{\setbuilder}[2]{\lbrace \ #1 \ \mid \ #2 \ \rbrace}
+\newcommand{\definefunc}[3]
+{
+     #1 \ : \ #2 \ \longrightarrow \ #3 
+}
+\newcommand{\definefuncspec}[5]
+{
+    \begin{align*}
+        #1 \ : \ &#2 \ \longrightarrow \ #3 \\
+        &#4 \longmapsto #5
+    \end{align*}
+}
+\newcommand{\set}[1]{\lbrace #1 \rbrace}
+\newcommand{\st}{\text{ s.t. }}
+\newcommand{\matrixtwo}[4]
+{
+    \left( 
+    \begin{matrix}
+        #1 & #2 \\
+        #3 & #4
+    \end{matrix}
+    \right)
+}
+
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\R}{\mathbb{R}}
+
+\newtheorem{thm}{Theorem}
+
+\begin{document}
+
+\maketitle
+
+
+\section*{Lecture Notes}
+The letter they were looking for is \( \mathscr{Q} \) and is from the mathrsfs package
+    \subsection*{General Chapter Notes}
+        \begin{thm}
+            Let \(A\) be a ring and \(B\) be a subset of \(A\). We call \(B\) an ideal if:
+            \begin{enumerate}[i.]
+                \item B is nonempty
+                \item B is closed under subtraction
+                \item B absorbs products: 
+                \(\forall b \in B, \forall x \in A, xb, bx \in B\)
+            \end{enumerate}
+        \end{thm} 
+        \begin{thm}
+            Let \(A\) Be a commutative ring. 
+            \begin{enumerate}[i.]
+                \item 
+                    We call an ideal \(J \subsetneq A\) a \underline{prime ideal} of \(A\) if \( \forall a,b \in A\)
+                    \[ab \in J \implies a \in J \text{ or } b \in J\]
+                \item
+                    we call an ideal \(J \subsetneq A\) a \underline{maximal ideal} of \(A\) if the only other ideals containing \(J\) are \(J\) and \(A\). Formally, if \(K\) is an ideal of \(A\) such that
+                    \[J \subseteq K \subseteq A,\]
+                    then \(K = J\) or \(K = A\)
+            \end{enumerate}
+        \end{thm}
+        \begin{thm} (theorems about ideals that we'll prove later)
+            \begin{enumerate}[i.]
+                \item The prime ideals in \( \Z \) are \( \set{0} and \gen{p}\), where \(p \in \Z \) is a prime number
+                \item The maximal ideals in \( \Z \) are \( \gen{p} \) where p is a prime
+            \end{enumerate}
+        \end{thm}
+        \begin{thm}
+            Every maximal ideal is a prime ideal
+            \begin{proof}
+                See chapter 19
+            \end{proof}
+        \end{thm}
+        \subsubsection*{Chapter 19 - Quotient Rings}
+        \begin{thm}
+            Let \(J\) be an ideal of \(A\) where \(A\) is any ring. \(A\) coset of \(J\) in \( A\) is a set of the form
+            \[ J + a = \setbuilder{j + a}{j \in J}\]
+            where \( a \in A\). We can write \( \bar{a} \) for \( J + a \)
+        \end{thm}
+        Facts from MTH 344 (proved in CH 15, stated again in the book at the top of page 191)
+        \begin{enumerate}[i.]
+            \item \(J+a = J+b \iff a  \in J + b\)
+            \item \( J + a = J + b \iff a - b \in J\)
+            \item \(J + a = J \iff a \in J\)
+        \end{enumerate}
+        We'll define coset addition and multiplication as follows:
+        \[(J + a) + (J + b) = J + (a + b)\]
+        \[(J + a)(J + b) = J + (ab)\]
+    \subsection*{Definitions}
+        
+    \subsection*{Examples}
+        Let \(B = \setbuilder{\matrixtwo{a}{b}{0}{0}}{a,b \in \R} \subseteq M_2(\R)\)
+        Let's show \(b \neq \varnothing\) and \(B\) is closed under subtraction, but does not absorb on the right AND left:
+        \begin{enumerate}[i.]
+            \item \(\matrixtwo{0}{0}{0}{0} \in B, B \neq \varnothing \)
+            \item Take \( \matrixtwo{a}{b}{0}{0},\matrixtwo{c}{d}{0}{0} \in B\). Then
+            \[ \matrixtwo{a}{b}{0}{0}-\matrixtwo{c}{d}{0}{0} = \matrixtwo{a-c}{b-d}{0}{0} \in B\]
+            \item Let's show \(B\) absorbs products on the right but not the left.
+            \[ \matrixtwo{a}{b}{0}{0} \matrixtwo{c}{d}{e}{f} = 
+            \matrixtwo{ac + be}{ad + bf}{0}{0} \in B\]
+            \[  \matrixtwo{1}{1}{1}{1}\matrixtwo{1}{1}{0}{0} = 
+            \matrixtwo{1}{1}{1}{1} \notin B\]
+
+        \end{enumerate}
+        Show \( \gen{15} \) isn't a prime ideal of \( \Z \).
+        Find \(a,b \in \Z \) such that\(ab \in \gen{15} \) but neither \(a\) or\(b\)
+        is in \( \gen{15}\). 
+        \[3 \cdot 5 = 15, 3,5 \notin \gen{15}\]
+        (We're using that the integer 15 is not prime)
+        \vspace{.5cm} \\
+        Let \(A\) be a commutative ring with unity. What can we say about \(A\) if \(J = \set{0}\) is prime? \\
+        Since \( \set{0}\) is prime, \( \set{0} \neq A\). So \(A\) is nontrivial. \((1 \neq 0) \) \\
+        Furthermore, since \( \set{0} \) is prme, \( \forall a,b \in A,\)
+        \[ab \in \set{0} \implies a \in \set{0} \text{ or } b \in \set{0}\]
+        \[ \text{ or } ab = 0 \implies a = 0 \text{ or } b = 0\]
+        in other words, \(A\) has no zero divisors. So we can conclude \(A\) is an integral domain.
+        \vspace{.5 cm} \\
+        Consider \( \gen{15} \subseteq \Z \). Show \( \gen{15}\) is not a maximal ideal.
+        \[ \gen{15} \subsetneq \gen{5} \subsetneq \Z \]
+        Every multiple of 15 is a multiple of 5 but not vice-versa.
+        \pagebreak
+        
+        Show \( \gen{2} \) is a maximal ideal in \( \Z \).
+        \begin{proof}
+            Suppose \(K \subseteq \Z \) is an ideal such that
+            \[ \gen{2} \subsetneq K \subseteq \Z \]
+            Since \(\gen{2} \subsetneq K\), \(K\) contains all even integers and at least one odd integer. Say \(2n + 1 \in K \ : \ n \in Z\), then:
+            \[(2n + 1) - 2n = 1 \in K\]
+            Recall that \(K\) absorbs products, so for any \(m \in \Z\), \(1(m) = m \in K\). Thus \(\Z \subseteq K \implies K = \Z\)
+            Hence \(\gen{2}\) is maximal.
+        \end{proof}
+\section*{Homework Questions}
+\[ \overline{\int \limits_a^b x dx = F(b) - (F(a) } \]
+\end{document}

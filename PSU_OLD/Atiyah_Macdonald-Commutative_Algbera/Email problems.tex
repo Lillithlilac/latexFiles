@@ -1,0 +1,154 @@
+\documentclass[12pt]{article}
+
+%basic support packages
+\usepackage{tikz}
+\usepackage{quiver}
+\usepackage{graphicx}
+\usepackage[margin=1in]{geometry}
+
+%ams packages, required, obviously
+\usepackage{amsfonts,amsmath,amssymb,amsthm}
+
+%utility packages
+\usepackage{enumerate}
+\usepackage{float}
+\usepackage{titlesec}
+\usepackage{polynom}
+\usepackage{siunitx}
+
+%rendering and graphics options
+\usepackage[T1]{fontenc}
+\usepackage{tcolorbox}
+% \usepackage{MnSymbol}
+\usepackage{mathrsfs}
+\usepackage{xcolor}
+
+%fonts:     (indented to avoid confusion; often most will be commented out)
+    %\usepackage[nomath,]{kpfonts}
+
+
+%simple set symbol shortcuts
+    \newcommand{\N}{\mathbb{N}}
+    \newcommand{\Z}{\mathbb{Z}}
+    \newcommand{\Q}{\mathbb{Q}}
+    \newcommand{\R}{\mathbb{R}}
+    \newcommand{\C}{\mathbb{C}}
+    \newcommand{\m}{\mathfrak{m}}
+    \newcommand{\p}{\mathfrak{p}}
+    \newcommand{\f}[1]{\mathfrak{#1}}
+    \newcommand{\spec}{\mathrm{Spec} \, }
+
+%quick shortcuts for certain common but annoying to typeset things
+    \newcommand{\gen}[1]{\langle #1 \rangle}
+    \newcommand{\id}{\mathrm{id}}
+    \newcommand{\setbuilder}[2]{\lbrace \ #1 \ \mid \ #2 \ \rbrace}
+    \newcommand{\set}[1]{\lbrace #1 \rbrace}
+    \newcommand{\st}{\text{ s.t. }}
+
+%not so simple to typeset things
+    \newcommand{\polynomial}[4]
+    {
+        #1 + #2 x + #3 x^2 + ... + #4 x^n
+    }
+    \newcommand{\indexedpolynomial}[2]
+    {
+        #1_0 + #1_1 #2 + #1_2 #2^2 + ... + #1_n #2^n
+    }
+    \newcommand{\definefunc}[3]
+    {
+        #1 \ : \ #2 \ \longrightarrow \ #3 
+    }
+    \newcommand{\definefuncspec}[5]
+    {
+        \begin{align*}
+            #1 \ : \ &#2 \ \longrightarrow \ #3 \\
+            &#4 \longmapsto #5
+        \end{align*}
+    }
+    \newcommand{\matrixtwo}[4]
+    {
+        \begin{pmatrix}
+            #1 & #2 \\
+            #3 & #4
+        \end{pmatrix}
+    }
+% Notation tools
+    \newcommand{\note}[2]
+    {
+        \underset{\text{#2}}{\underbrace{#1}}
+    }
+    \newcommand{\overnote}[2]
+    {
+        \overset{\text{#2}}{\overbrace{#1}}
+    }
+    \newcommand{\gap}{\vspace{.5cm} \\}
+
+
+%set color for use in VScode. Comment out for export
+\definecolor{bg}{RGB}{39,39,57}
+\definecolor{txt}{RGB}{251,246,254}
+
+%       ╔═════════════════════╗
+%       ║                     ║
+%       ║ Comment out for B&W ║
+%       ║          |          ║
+%       ║          V          ║
+%       ╚═════════════════════╝
+
+%   \pagecolor{bg} \color{txt}
+
+
+
+
+%    ╔════════════════════════════╗
+%    ║                            ║
+%    ║ REMEMBER TO CHANGE THESE!! ║
+%    ║             |              ║
+%    ║             V              ║
+%    ╚════════════════════════════╝
+
+\title{Intro to Analysis: week \# homework}    
+\author{Lilly More Imboden}
+\date{}      
+
+%    ╔════════════════════════════╗
+%    ║             Ʌ              ║
+%    ║             |              ║
+%    ║ REMEMBER TO CHANGE THESE!! ║
+%    ║                            ║
+%    ╚════════════════════════════╝
+
+\newtcolorbox{boxthm}{colback=green!5!bg, coltext = white,
+colframe=green!75!black,fonttitle=\bfseries,
+title={Theorem},attach title to upper={: \ },coltitle=white}
+\newtcolorbox{boxdef}{colback=blue!5!bg,
+colframe=blue!75!black, coltext=white, fonttitle=\bfseries,
+title={Definition},attach title to upper={: \ },coltitle=white}
+\newtcolorbox{boxlem}{colback=violet!10!bg,
+colframe=violet!80!white, coltext=white, fonttitle=\bfseries,
+title={Lemma},attach title to upper={: \ },coltitle=white}
+\newtcolorbox{boxexample}{colback=orange!5!bg,
+colframe=orange!75!black, coltext=white, fonttitle=\bfseries,
+title={Example},attach title to upper={: \ },coltitle=white}
+
+\begin{document}
+%Homework numbering formatting
+\titleformat{\section}
+  {\centering\Large\bfseries} % format
+  {}% label
+  {0pt} % sep
+  {\Large}  
+
+\subsection*{21}
+\begin{enumerate}[i)]
+    \item Let \( A \) be a ring, \( S \) a multiplicatively closed subset of \( A \), and \( \definefunc{\varphi}{A}{S^{-1}A} \) the canonical homomorphism. Show that \( \definefunc{\varphi^*}{\spec(S^{-1}A)}{\spec(A)} \) is a homeomorphism of \( \spec(S^{-1}A) \) onto its image in \( X = \spec(A) \). Let this image be denoted by \( S^{-1}X \). In particular, if \( f \in A \), the image of \( \spec(A_f) \) in \( X \) is \( X_f \)
+    \begin{proof}
+        We know the induced map is continuous, and clearly the restriction to the image is surjective. First we show it is injective, and then an open map. To show the former, let \( \p_1,\p_2 \in \spec{A} \), with \( \p_1=\p_2, \) and \( \p_1 = \varphi^*(\f{q}_1) = \varphi^{-1}(\f{q}_1)\), and \( \p_2 = \varphi^*(\f{q}_2) = \varphi^{-1}(\f{q}_2)\). Let \( q_1 \in \f{q}_1 \) and \( q_2 \in \f{q}_2 \). Then \( q_1 = \frac{p_1}{1} \) for some \( p \in \p_1 \), and so since \( p \in \p_2 \), \( \frac{p}{1} = q_2 \) for some \( q_2 \in \f{q}_2 \), so \( \f{q}_1 \subseteq \f{q}_2 \). The same argument works the other way around, so \( \f{q}_1 = \f{q}_2 \), meaning that \( \varphi^* \) is bijective. To show it is an open map, let \( X_{\frac{f}{s}} \subset \spec(S^{-1}A) \) be a basic open set. Then \( X_{\frac{f}{s}} = \setbuilder{\p \in S^{-1}A}{\frac{f}{s} \notin \p} \). Notice that if \( \frac{f}{s} \in \p \), then \( \frac{s}{1}\cdot \frac{f}{s} = \frac{f}{1} = \varphi(f) \in \p \), and vice versa, so \( X_\frac{f}{s} = X_{\varphi(f)} \). Clearly if \( \varphi(f) \notin \p \), then \( f \notin \varphi^{-1}(\p) \), so \(\varphi^*(X_{\varphi(f)}) \subseteq X_f\). Let \( \f{q} \in X_f \). Then \( f \notin \f{q} \). Then \( \frac{f}{1} \notin \varphi^{*-1}(\f{q}) \) because it is bijective, and so \( \varphi^{*-1}(\f{q}) \in X_{\varphi(f)} \), that is, \( \f{q} \in \varphi^*(X_{\varphi(f)})\) so \( \varphi^*(X_{\varphi(f)}) = X_f \), thus \( \varphi^* \) is an bijective open map, and thus a homeomorphism. \\
+        If \( f \in A \), We already showed \( X_f = \varphi^*(X_{\varphi(f)}) \), and \( \varphi(f) \) is a unit in \( A_f \), so \( X_{\varphi(f)} = A_f \). Thus \( \varphi^*(A_f) = X_f \) and so \( \spec(A_f) \cong X_f \).
+    \end{proof}
+    \item Let \( \definefunc{f  }{A}{B} \) Be a ring homomorphism. Let \( X = \spec(A) \) and \( Y = \spec(B) \), and let \( \definefunc{f^*}{\spec(B)}{\spec(A)} \) be the mapping associated with \( f \). Identifying \( \spec(S^{-1}A) \) with its canonical image \( S^{-1}X \) in \( X \), and \( \spec(S^{-1}B) = \spec(f(S)^{-1}B) \) with its canonical image \( S^{-1}Y \) in \( Y \), show that \( \definefunc{S^{-1}f^*}{\spec(S^{-1}B)}{\spec(S^{-1}A)} \) is the restriction of \( f^* \) to \( S^{-1}Y \), and that \( S^{-1}Y = f^{*-1}(S^{-1}X) \)
+    \item Let \( \f{a} \) be an ideal of \( A \) and \( \f{b} = \f{a}^e \) be its extension in \( B \). Let \( \definefunc{\overline{f}}{A/\f{a}}{B/\f{b}} \) be the homomorphism induced by \( f \). If \( \spec(A/\f{a}) \) is identified with its canonical image \( V(\f{a}) \) in \( X \), and \( \spec(B/\f{b}) \) with its image \( V(\f{b}) \) in \( Y \), show that \( \overline{f^*} \) is the restriction of \( f^* \) to \( V(\f{b}) \). 
+    \item Let \( \p \) be a primie ideal of \( A \). Take \( S = A - \p \) in ii) and then reduce mod \( S^{-1}\p \) as in iii). Deduce that the subspace \( f^{*-1}(\p) \) of \( Y \) is naturally homeomorphic to \( \spec(B_\p/\p B_\p) = \spec(k(\p) \otimes_A B)\), where \( k(\p) \) is the reisue field of the local ring \( A_\p \)
+\end{enumerate}
+
+\end{document}

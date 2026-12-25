@@ -1,0 +1,147 @@
+\documentclass[12pt]{article}
+
+%basic support packages
+\usepackage{graphicx}
+\usepackage[margin=1in]{geometry}
+
+%ams packages, required, obviously
+\usepackage{amsfonts,amsmath,amssymb,amsthm}
+
+%utility packages
+\usepackage{enumerate}
+\usepackage{float}
+\usepackage{titlesec}
+\usepackage{polynom}
+
+%rendering and graphics options
+\usepackage[T1]{fontenc}
+\usepackage{MnSymbol}
+\usepackage{mathrsfs}
+\usepackage{xcolor}
+%fonts:     (indented to avoid confusion; often most will be commented out)
+    %\usepackage[nomath,]{kpfonts}
+
+%set color for use in VScode. Comment out for export
+\definecolor{bg}{HTML}{272739}
+\definecolor{txt}{HTML}{FFFFFF}
+
+\pagecolor{bg} \color{txt}
+
+\newcommand{\gen}[1]{\langle #1 \rangle}
+\newcommand{\setbuilder}[2]{\lbrace \ #1 \ \mid \ #2 \ \rbrace}
+\newcommand{\definefunc}[3]
+{
+     #1 \ : \ #2 \ \longrightarrow \ #3 
+}
+\newcommand{\definefuncspec}[5]
+{
+    \begin{align*}
+        #1 \ : \ &#2 \ \longrightarrow \ #3 \\
+        &#4 \longmapsto #5
+    \end{align*}
+}
+\newcommand{\set}[1]{\lbrace #1 \rbrace}
+\newcommand{\st}{\text{ s.t. }}
+\newcommand{\matrixtwo}[4]
+{
+    \begin{pmatrix}
+        #1 & #2 \\
+        #3 & #4
+    \end{pmatrix}
+}
+%simple shortcuts
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+
+\title{MTH 345-001 SPring 2023 Midterm Practice Problems}
+\author{Lilly Yael More Imboden}
+\date{Month Day, Year}
+
+\begin{document}
+
+\maketitle
+
+%Homework numbering formatting
+\titleformat{\section}
+  {\centering\Large\bfseries} % format
+  {}% label
+  {0pt} % sep
+  {\Large}  
+
+\section*{Problems}
+\subsection*{(1)}
+    \begin{enumerate}[(a)] 
+        \item Let \( J = \setbuilder{ (m,0) }{ m \in \Z } \). Show that \(J\) is a prime ideal of \( \Z \times \Z \) 
+        \begin{proof}
+            Note that \((0,0) \in J \implies J \neq \varnothing\), so \(J\) is nonemtpy. Let \((a,0),(b,0) \in J\). Notice that \((a,0) - (b,0) = (a-b,0) \in J\) and  \((a,0)(b,0) = (ab,0) \in J\), so \(J\) is a subring. \\
+            suppose \((x,y) \in \Z \times \Z\). Notice that \((a,0)(x,y) = (ax,0y) = (ax,0) \in J\), so \(J\) is an ideal. Suppose \((x,0) \in J\) such that \((x,0) = (a,b)(c,d)\). Note since \(\Z \times \Z\) is an integral domain, \(bd = 0 \implies b = 0 \text{ or } d = 0\). Thus either \((a,b) = (a,0) \in J \) or \((c,d) = (c,0) \in J\). Thus \(J\) is a prime ideal.
+        \end{proof}
+        \item Show that \(J\) is not a maximal ideal of \( \Z \times \Z \)
+        \begin{proof}
+            Consider \(K = \setbuilder{(m,2n)}{m,n \in Z}\). Notice that \((0,0) \in K\) so K is nonempty. Let \((a,2b),(c,2d) \in K\). We can see that \((a,2b) + (c,2d) = (a + b, 2c + 2d) = (a+b,2(c+d)) \in K\), \((a,2b)(c,2d) = (ab, 2c2d) = (a+b,2(2(c+d))) \in K\), so \(K\) is a subring. In addition, supposing \((x,y) \in \Z \times \Z\), \((a,2b)(x,y) = (ax + 2by) \in K\), so \(K\) is not an ideal. Finally, we can see that \(J \subseteq K\), \((0,2) \in K\) but \((0,2) \notin J\), and \((1,1) \in \Z \times Z\), \((1,1) \notin K\). We can conclude that
+            \[J \subsetneq K \subsetneq \Z \times \Z\]
+            so \(J\) is not a maximal ideal.
+        \end{proof} 
+        \item Show that \(I = \setbuilder{ (4m,0) }{ m \in Z }\) is not a prime ideal of \( \Z \times \Z \)
+        \begin{proof}
+            Simply note that \((4,0) \in I\), \((4,0) = (2,0)(2,0)\), \((2,0) \notin I\)
+        \end{proof}
+    \end{enumerate}
+
+\subsection*{(2)}
+    Let \(A\) be the set of matricies of the form 
+    \( \begin{bmatrix}
+        a & b \\
+        b & a
+    \end{bmatrix} \)
+    Where \(a,b \in \Z\). Prove that \(A\) is a subring of \(M_2(\R)\)
+    \begin{proof}
+        notice that \(a,b = 0\) yields \(\matrixtwo{0}{0}{0}{0}\), so this set is nonempty. 
+        Take some \(\matrixtwo{a}{b}{b}{a}, \matrixtwo{c}{d}{d}{c}\) in this set and notice that
+        \[\matrixtwo{a}{b}{b}{a} - \matrixtwo{c}{d}{d}{c} = \matrixtwo{a-c}{b-d}{b-d}{a-c}\]
+        and 
+         \[\matrixtwo{a}{b}{b}{a} \matrixtwo{c}{d}{d}{c} = \matrixtwo{ac+bd}{ad+bc}{bc+ad}{ac+bd} = \matrixtwo{ac+bd}{ad+bc}{ad+bc}{bd+ac}\]
+        so this set is also closed under subtraction and multiplication, thus it is a subring.
+    \end{proof}
+\subsection*{(3)}
+    Let \(A\) be a commutative ring, \(B\) an integral domain, and \(\definefunc{f}{A}{B}\) an onto homomorphism. Prove that \(\ker(f)\) is a prime ideal of \(A\). (Note: we already proved that it's an ideal.)
+    \begin{proof}
+        Suppose \(x \in \ker(f)\) such that \(x = ab\) for some \(a,b \in A\). Notice that 
+        \begin{align*}
+            0 &= f(x) \\
+            &= f(ab) \\
+            &= f(a)f(b)
+        \end{align*} 
+        Since \(B\) is an integral domain, this implies either \(f(a) = 0\) or \(f(b) = 0\). In other words, either \(a\) is in \(\ker(f)\) or \(b\) is in \(\ker(f)\). Thus \(\ker(f)\) is a prime ideal (given that it is an ideal, which we are).
+    \end{proof} 
+\subsection*{(4))}
+    Let \(A\) be a nontrivial commutative ring with unity. Prove that if \(\set{0}\) is a maximal ideal of \(A\) then \(A\) is a field. (Hint: let \(a \in A\) be nonzero and consider the ideal \(\gen{a}\))
+    \begin{proof}
+        
+    \end{proof}
+\subsection*{(5)}
+    Let \(A\) be a commutative ring with unity and let \(J \subsetneq A\) be an ideal of \(A\). Prove that \(A/J\) is a field if and only if for every \(a \in A/J\) there exists \(b \in A\) such that \(ab - 1 \in J\)
+    \begin{proof}
+        
+    \end{proof}
+\subsection*{(6)}
+    Let \(A\) b an integral domian with nonzero characteristic. Let \(a,b \in A\) be such that \(7 \cdot ab = 0\) and \(3ab = 0\). Prove that \(a =0\) or \(b = 0\).
+    \begin{proof}
+        
+    \end{proof}
+\subsection*{(7)}
+    Let \(A\) be an integral domain. Suppose that fo rall \(a \in A, \ a^2 = a\). Prove that the characteristic of \(A\) is 2. (Hint: consider the element \(a = 1 + 1\))
+\subsection*{(8)}
+    Find a nonconstant polynomial \(a(x) \in \Z_8[x]\) such that \(a(x)^2 = 1\).
+    \begin{proof}
+        
+    \end{proof}
+\subsection*{(9)}
+    Show that \(a(x) = 4x^2 + 6x + 3\) is invertible in \(\Z_8[x]\). (Hint: the inverse of \(a(x)\) has degree 1, so is of the form \(b(x) = cx + d\) for some \(c,d \in \Z_8\).)
+    \begin{proof}
+        
+    \end{proof}
+\end{document}

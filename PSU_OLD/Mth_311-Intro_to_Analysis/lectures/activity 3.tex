@@ -1,0 +1,169 @@
+\documentclass[12pt]{article}
+
+%basic support packages
+\usepackage{tikz}
+\usepackage{graphicx}
+\usepackage[margin=1in]{geometry}
+
+%ams packages, required, obviously
+\usepackage{amsfonts,amsmath,amssymb,amsthm}
+
+%utility packages
+\usepackage{enumerate}
+\usepackage{float}
+\usepackage{titlesec}
+\usepackage{polynom}
+\usepackage{siunitx}
+
+%rendering and graphics options
+\usepackage[T1]{fontenc}
+\usepackage{MnSymbol}
+\usepackage{mathrsfs}
+\usepackage{xcolor}
+
+%fonts:     (indented to avoid confusion; often most will be commented out)
+    %\usepackage[nomath,]{kpfonts}
+
+
+%simple set symbol shortcuts
+    \newcommand{\N}{\mathbb{N}}
+    \newcommand{\Z}{\mathbb{Z}}
+    \newcommand{\Q}{\mathbb{Q}}
+    \newcommand{\R}{\mathbb{R}}
+    \newcommand{\C}{\mathbb{C}}
+
+%quick shortcuts for certain common but annoying to typeset things
+    \newcommand{\gen}[1]{\langle #1 \rangle}
+    \newcommand{\setbuilder}[2]{\lbrace \ #1 \ \mid \ #2 \ \rbrace}
+    \newcommand{\set}[1]{\lbrace #1 \rbrace}
+    \newcommand{\st}{\text{ s.t. }}
+
+%not so simple to typeset things
+    \newcommand{\polynomial}[4]
+    {
+        #1 + #2 x + #3 x^2 + ... + #4 x^n
+    }
+    \newcommand{\indexedpolynomial}[2]
+    {
+        #1_0 + #1_1 #2 + #1_2 #2^2 + ... + #1_n #2^n
+    }
+    \newcommand{\definefunc}[3]
+    {
+        #1 \ : \ #2 \ \longrightarrow \ #3 
+    }
+    \newcommand{\definefuncspec}[5]
+    {
+        \begin{align*}
+            #1 \ : \ &#2 \ \longrightarrow \ #3 \\
+            &#4 \longmapsto #5
+        \end{align*}
+    }
+    \newcommand{\matrixtwo}[4]
+    {
+        \begin{pmatrix}
+            #1 & #2 \\
+            #3 & #4
+        \end{pmatrix}
+    }
+% Notation tools
+    \newcommand{\note}[2]
+    {
+        \underset{\text{#2}}{\underbrace{#1}}
+    }
+    \newcommand{\overnote}[2]
+    {
+        \overset{\text{#2}}{\overbrace{#1}}
+    }
+    \newcommand{\gap}{\vspace{.5cm} \\}
+
+
+%set color for use in VScode. Comment out for export
+\definecolor{bg}{RGB}{39,39,57}
+\definecolor{txt}{RGB}{251,246,254}
+
+%       ╔═════════════════════╗
+%       ║                     ║
+%       ║ Comment out for B&W ║
+%       ║          |          ║
+%       ║          V          ║
+%       ╚═════════════════════╝
+
+%   \pagecolor{bg} \color{txt}
+
+
+
+
+%    ╔════════════════════════════╗
+%    ║                            ║
+%    ║ REMEMBER TO CHANGE THESE!! ║
+%    ║             |              ║
+%    ║             V              ║
+%    ╚════════════════════════════╝
+
+\title{Activity 3}    
+\author{Lilly More Imboden}
+\date{Jan 14, 2025}      
+
+%    ╔════════════════════════════╗
+%    ║             Ʌ              ║
+%    ║             |              ║
+%    ║ REMEMBER TO CHANGE THESE!! ║
+%    ║                            ║
+%    ╚════════════════════════════╝
+
+
+\begin{document}
+
+\maketitle
+\maketitle
+\titleformat{\section}
+  {\centering\Large\bfseries} % format
+  {}% label
+  {0pt} % sep
+  {\Large}  
+
+\subsection*{(1)}
+Suppose that \( |x - 2 | < 0.01 \) and  \( |y - 3| < 0.04 \). Use the triangle inequality to show that \( |(x+y) - 5| < 0.05 \).
+\begin{proof}
+    Using the triangle inequality, we know that 
+    \[ | x - 2 | + | y - 3 | > | (x - 2) + (y - 3) | \]
+    which means 
+    \[ | x - 2 | + | y - 3 | < 0.01 + 0.04 \implies | (x - 2) + (y - 3) | < 0.05 \implies |(x+y) - 5| < 0.05 \]
+    as desired.
+\end{proof} 
+
+\subsection*{(2)}
+Show that if \( |x+3| < \frac{1}{2} \), then \( |4x+13| < 3 \)
+\begin{proof}
+    We can directly show this as follows:
+    \begin{align*}
+        |x+3| < \frac{1}{2} \implies 4|x+3|&< 4\frac{1}{2} \\
+        \implies |4||x+3| &< 2 \\
+        \implies |4(x+3)| &< 2 \\
+        \implies |4x + 12| &< 2 \\
+        \implies |4x + 12| + |1| &< 2 + |1| \\
+        \implies |4x + 12 + 1| \leq |4x + 12| + |1| &< 3 \\
+        \implies |4x + 3| &< 3 \\
+    \end{align*}
+    as desired.
+\end{proof}
+
+\subsection*{(3)}
+Show that if \( |x| \leq 2 \), then \( |x^2 - 4| \leq 4|x-2| \)
+\begin{proof}
+    We can again show this directly:
+    \begin{align*}
+        |x| \leq 2 &\implies |x| + |2| \leq 2 + |2|\\
+        &\implies |x + 2| \leq |x| + |2| \leq 4\\
+        &\implies |x + 2||x-2| \leq 4|x-2| \\
+        &\implies |x^2 - 4| \leq 4|x-2|
+    \end{align*}
+    as desired
+\end{proof}
+
+\subsection*{(4)}
+Show that if \( a < b \), \( a,b \in \R \), then \( a < \frac{a+b}{2} < b \).
+\begin{proof}
+    We have \( a = \frac{2a}{2} = \frac{a}{2} + \frac{a}{2} \). Since \( b > a \), we have \( \frac{b}{2} > \frac{a}{2} \), which means \( \frac{a}{2} + \frac{a}{2} < \frac{a}{2} + \frac{b}{2} \ \implies a < \frac{a+b}{2} \). We can do a similar process to show that  \( b = \frac{2b}{2} = \frac{b}{2} + \frac{b}{2} \). Since \( b > a \), we have \( \frac{b}{2} > \frac{a}{2} \), which means \( \frac{b}{2} + \frac{b}{2} > \frac{b}{2} + \frac{a}{2} \ \implies b > \frac{a+b}{2} \). Finally we put this together to show that \( a < \frac{a+b}{2} < b  \), which completes the proof.
+\end{proof}
+\end{document}

@@ -1,0 +1,181 @@
+\documentclass[12pt]{article}
+
+%basic support packages
+\usepackage{tikz}
+\usepackage{graphicx}
+\usepackage[margin=1in]{geometry}
+
+%ams packages, required, obviously
+\usepackage{amsfonts,amsmath,amssymb,amsthm}
+
+%utility packages
+\usepackage{enumerate}
+\usepackage{float}
+\usepackage{titlesec}
+\usepackage{polynom}
+\usepackage[rightcaption]{sidecap}
+\usepackage{hyperref}
+\hypersetup{
+    colorlinks=true,
+    linkcolor=blue,
+    filecolor=magenta,      
+    urlcolor=cyan,
+    pdftitle={Overleaf Example},
+    pdfpagemode=FullScreen,
+    }
+
+%rendering and graphics options
+\usepackage[T1]{fontenc}
+\usepackage{MnSymbol}
+\usepackage{mathrsfs}
+\usepackage{xcolor}
+
+%       ╔═══════╗
+%       ║ fonts ║
+%       ╚═══════╝
+%       \usepackage[nomath,]{kpfonts}
+
+%set color for use in VScode. Comment out for export
+\definecolor{bg}{RGB}{39,39,57}
+\definecolor{txt}{RGB}{251,246,254}
+
+%       ╔═════════════════════╗
+%       ║                     ║
+%       ║ Comment out for B&W ║
+%       ║          |          ║
+%       ║          V          ║
+%       ╚═════════════════════╝
+
+        % \pagecolor{bg} \color{txt}
+
+
+%simple set symbol shortcuts
+    \newcommand{\N}{\mathbb{N}}
+    \newcommand{\Z}{\mathbb{Z}}
+    \newcommand{\Q}{\mathbb{Q}}
+    \newcommand{\R}{\mathbb{R}}
+    \newcommand{\C}{\mathbb{C}}
+
+%quick shortcuts for certain common but annoying to typeset things
+    \newcommand{\gen}[1]{\langle #1 \rangle}
+    \newcommand{\setbuilder}[2]{\lbrace \ #1 \ \mid \ #2 \ \rbrace}
+    \newcommand{\set}[1]{\lbrace #1 \rbrace}
+    \newcommand{\st}{\text{ s.t. }}
+
+%not so simple to typeset things
+    \newcommand{\matrixtwo}[4]
+    {
+        \begin{pmatrix}
+            #1 & #2 \\
+            #3 & #4
+        \end{pmatrix}
+    }
+% Notation tools
+    \newcommand{\note}[2]
+    {
+        \underset{\text{#2}}{\underbrace{#1}}
+    }
+    \newcommand{\overnote}[2]
+    {
+        \overset{\text{#2}}{\overbrace{#1}}
+    }
+    \newcommand{\gap}{\vspace{.5cm} \\}
+
+
+\begin{document} 
+
+\noindent{\huge{Name: Lilly}} 
+\vspace{.5cm} \\
+\noindent{\Large{Modern Physics: Relativity 1 Guided Reading Pages 65-85}}
+\section*{X-rays and Compton Effect}
+\begin{enumerate}[1.]
+\item
+    Look at the You-tube video below to see the set up of Hertz experiment that demonstrated that oscillating electric current produces EM waves with the same properties of light except its
+    wavelength. \\
+    \href{https://youtu.be/9gDFll6Ge7g}{link to video}
+    \begin{enumerate}
+        \item 
+            In the video, why does the neon bulb not connected to battery light up?
+            \gap
+            It lit up because the electromagnetic waves induced a current in the wire connected to it.
+        \item 
+            Does the distance of the detector from the airgap affect the detection of the EM waves? 
+            \gap
+            We might detect less waves, since more could miss the detector the farther out it is.
+    \end{enumerate}
+
+\item 
+    What was Thomas Wedgewood's observation of heated objects?
+    \gap
+    His observation was that they became red at the same temperature.
+\item 
+    Kirchhoff's theorem relates the emitted power to the absorbed power for any body in thermal equilibrium with radiation.
+    \[ e_f = J(f,T)A_f \]
+    \begin{enumerate}
+        \item  
+            What does \( e_f \) stand for? What are its SI units? What is another term for power per unit area? Hint: Look at the y-axis of Figure 3.3.
+            \gap 
+            it stands for emitted power. It is in units of \( \frac{W
+            }{m^2Hz} \)
+        \item What does \( A_f \) stand for? What are its SI units? Hint: A(f) is a fraction.
+        \gap
+        \( A_f \) is the absorbed power. It is a unitless fraction. 
+        \item 
+            What is \( J(f,T) \)? What are the SI units of \( J(f,T) \)? What are the only things it depends on? Does it depend on the shape and chemical composition of the object?
+            \gap
+            \( J(f,T) \) is a function. It has units \( \frac{W}{m^2Hz} \). It only depends on the frequency of light and the absolute temperature of the body. It does not depend on shape or chemical composition.
+        \item 
+            What is a blackbody? What are its properties?
+            \gap 
+            A blackbody is a body that absorbs all incoming radiation and thus appears black. It has a \( A_f \) of 0.
+    \end{enumerate}
+
+\item 
+    What does Stefan-Boltzmann's Law tell us?
+    \gap
+    The law tells us that to total power per unit area is equa to the temperature raised to the fourth power times a constant. In other words, the total power (per unit area) is simply a function of \( T \).
+
+\item 
+    What does Figure 3.3 plot? The shape of the functions gives us \( J(f,T) \). What happens to the peak of the curves with absolute temperature? How does Wein's displacement Law relates the wavelength at which peak emission occurs and the absolute temperature of the object.
+    \begin{figure}[H]
+        \caption{Emission from a glowing solid. Note that the amount of radiation emitted (the area under the curve) increases rapidly with increasing temperature.}
+        \includegraphics[scale=.7]{"week 3 monday image.png"}
+    \end{figure}
+    Figure 3.3 plots wavelength vs power per unit area, also known as intensity, for an ideal blackbody at a given temperature (in units \( K \)). The peak of the curves (the wavelength that has the greatest intensity) moves back (wavelength gets shorter) as temperature increases.
+    Wein's law tells us that the peak emission is proportional to the inverse of the absolute temperature of an object.
+    \pagebreak
+\item 
+    Historically, attempts were made to find the nature of the function \( J(f,T) \) or \( u(f,T) \) (energy per unit volume per unit frequency), where \(J(f,T) = u(f,T) \frac{c}{4} \).
+    List the attempts in the textbook. List \( u(f,T) \) deduced by Max Plank.
+    \gap
+    The first attempt was by wein, who proposed his attempt in 1893. Paschen confirmed that this function matched well within a year. More experiments were done later that showed that the law did not fair well for lower frequencies. in 1900, plank proposed a formula as follows:
+    \[ u(f,T) = \frac{8 \pi h f^3}{c^3} \left( \frac{1}{e^{hf/k_BT} - 1}\right)) \]
+\item 
+    State the assumption made by Plank regarding the energy of resonators of frequency f.
+    \gap
+    planck assumed that a resonator of frequency \( f \) must have total energy equal to an integer multiple of \( hf \)
+\item 
+
+    What is plotted in Figure 3.10? What is the difference between the (a) and (b) panels of Figure 3.10?
+    \gap
+    Figure 3.10 shows the differences of quantum versus classical in terms of the total energy of a pendulum. In (a), there is a smooth, continuous drop of energy over time, while in (b), while sill continuous (otherwise would be very strange), it is not smooth and makes jumps equal to \( hf \).
+\section*{Photoelectric Effect}
+\item
+     What is the photelectric effect? List three experimental observations of the photoelectric effect that could not be explained by the classical theory of EM radiation. See example 3.4 for classical explanations.
+     \gap 
+     The photo electric effect is that metas will emit electrons when exposed to light. Three things about the effect that cannot be explained classically are that \( K_{\rm max} \) does not depend on the intensity of the light, the linear dependace of \( K_{\rm max} \) on light frequency, and that there is no time lag between the start of the illumination and of the photocurrent. 
+\item 
+    According to Einstein, how is energy in a wave distributed and absorbed by an electron? 
+    \vspace{.25 mm} \\
+    Einstein said that it is absorbed all at once in packets called quanta
+\item 
+    How can Figure 3.17 be used to measure the value of the Pank constant h?
+    \gap
+    Since the equasion of the line is \( v_s e = hf - \phi\), and the axes are \( v_s e \) and \( f \), the slope of the line is simply \( h \), so we can simply measure the slope to find it. 
+\item 
+    What did you find confusing/frustrating/counter-intuitive in this section? If nothing fits those categories, what did you find interesting?
+    \gap
+    I found understanding exactly what \( e_f, A_f, and J(f,T) \) represented difficult and I am not confident on my answers for their units.
+\end{enumerate}
+
+\end{document}

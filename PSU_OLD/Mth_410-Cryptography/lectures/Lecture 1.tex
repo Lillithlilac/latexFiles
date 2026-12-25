@@ -1,0 +1,195 @@
+\documentclass[12pt]{article}
+
+%basic support packages
+\usepackage{tikz}
+\usepackage{graphicx}
+\usepackage[margin=1in]{geometry}
+
+%ams packages, required, obviously
+\usepackage{amsfonts,amsmath,amssymb,amsthm}
+
+%utility packages
+\usepackage{enumerate}
+\usepackage{float}
+\usepackage{titlesec}
+\usepackage{polynom}
+
+%rendering and graphics options
+\usepackage[T1]{fontenc}
+\usepackage{MnSymbol}
+\usepackage{mathrsfs}
+\usepackage{xcolor}
+
+%       ╔═══════╗
+%       ║ fonts ║
+%       ╚═══════╝
+%       \usepackage[nomath,]{kpfonts}
+
+%set color for use in VScode. Comment out for export
+\definecolor{bg}{RGB}{39,39,57}
+\definecolor{txt}{RGB}{251,246,254}
+
+%       ╔═════════════════════╗
+%       ║                     ║
+%       ║ Comment out for B&W ║
+%       ║          |          ║
+%       ║          V          ║
+%       ╚═════════════════════╝
+
+        \pagecolor{bg} \color{txt}
+
+
+%                        ██▓▓                    ███▓▓░         
+%                     █████▓▓▓                  █████▓▓▓▓       
+%                   ░██████▓▓▒                 ███████▓▓▓▓      
+%                  ████████▓▓                  ████████▓▓▓      
+%                  ██████████                 █████████▓▓▓▒     
+%                 ██████████  ▒▓████████▓▒▒   ████████▓▓▓█      
+%                 █████████████████████████████████████▓▓█      
+%                 ████▓   ███████████████████████████████       
+%                 ██░      █████████        ▓████████████       
+%                 █        ████████          ▒██████████        
+%                █▒       ████████           ░███▓▓▓▓██         
+%              ▒██        ███████            ░█▓▓▓▓▓▓██         
+%             ███▒       ████████            ▒▓▓▓▓▓▓▓▓█         
+%            ███░     ██████████           ▓▓▓▓▓▓▓▓▓▓▓█        
+%             ██████████▒   ▒▓███▓        ░▓▓▓▓▓▓▓▓▓▓▒▒█        
+%             █████▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▒▒▒▒▒▓       
+%              ███▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▒▒▒▒▒█       
+%                ██▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▒▒▒▒▒▒▒▒▓       
+%                 ███▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▒▒▒▒▒▒▒▒▒▒▒▒▒▒▓       
+%                  ████▓▓▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▓       
+%                 ████▓▓▓▓▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▓       
+%               ██████▓▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒       
+%               ▓███████▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒       
+%              ▒██████▓▓▓▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒       
+%             ▒▓▓▓▓▓▓▓▓▓▓▓▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒░░░░░░▒        
+%            ▒▓▓▓▓▓▓▓▓▓▓▓▓▓▒▒▒▒▒▒▒▒▒▒▒▒▒▒░░░░░░░░░░░░▒▒        
+%           ▒▓▓▓▓▓▓▓▓▓▓▓▓▒▒▒▒▒▒▒▒▒▒▒▒░░░░░░░░░░░░░░░░▒▒         
+%         ░▓▓▓▓▓▓▓▓▓▓▓▒▒▒▒▒▒▒▒▒▒▒░░░░░░░░░░░░░░░░░░░▒▒         
+%	┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+%	┃  ███████╗██╗     ██╗   ██╗ ██████╗  ██████╗ █████╗ ████████╗ ┃
+%	┃  ██╔════╝██║     ██║   ██║██╔════╝ ██╔════╝██╔══██╗╚══██╔══╝ ┃
+%	┃  ███████╗██║     ██║   ██║██║  ███╗██║     ███████║   ██║    ┃
+%	┃  ╚════██║██║     ██║   ██║██║   ██║██║     ██╔══██║   ██║    ┃
+%	┃  ███████║███████╗╚██████╔╝╚██████╔╝╚██████╗██║  ██║   ██║    ┃
+%	┃  ╚══════╝╚══════╝ ╚═════╝  ╚═════╝  ╚═════╝╚═╝  ╚═╝   ╚═╝    ┃
+%	┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛
+%               .  . .-. .-. . .   .-. .-. .  . .-.
+%               |\/| |-|  |  |-|    |   |  |\/| |- 
+%               '  ` ` '  '  ' `    '  `-' '  ` `-' 
+
+
+%simple set symbol shortcuts
+    \newcommand{\N}{\mathbb{N}}
+    \newcommand{\Z}{\mathbb{Z}}
+    \newcommand{\Q}{\mathbb{Q}}
+    \newcommand{\R}{\mathbb{R}}
+    \newcommand{\C}{\mathbb{C}}
+
+%quick shortcuts for certain common but annoying to typeset things
+    \newcommand{\gen}[1]{\langle #1 \rangle}
+    \newcommand{\setbuilder}[2]{\lbrace \ #1 \ \mid \ #2 \ \rbrace}
+    \newcommand{\set}[1]{\lbrace #1 \rbrace}
+    \newcommand{\st}{\text{ s.t. }}
+
+%not so simple to typeset things
+    \newcommand{\matrixtwo}[4]
+    {
+        \begin{pmatrix}
+            #1 & #2 \\
+            #3 & #4
+        \end{pmatrix}
+    }
+% Notation tools
+    \newcommand{\note}[2]
+    {
+        \underset{\text{#2}}{\underbrace{#1}}
+    }
+    \newcommand{\overnote}[2]
+    {
+        \overset{\text{#2}}{\overbrace{#1}}
+    }
+%    ╔════════════════════════════╗
+%    ║                            ║
+%    ║ REMEMBER TO CHANGE THESE!! ║
+%    ║             |              ║
+%    ║             V              ║
+%    ╚════════════════════════════╝
+
+\title{Lecture 1}    
+\author{Dr. Chiriac}
+\date{Jan 6, 2025}      
+
+%    ╔════════════════════════════╗
+%    ║             Ʌ              ║
+%    ║             |              ║
+%    ║ REMEMBER TO CHANGE THESE!! ║
+%    ║                            ║
+%    ╚════════════════════════════╝
+
+\newtheorem{thm}{Theorem}
+\newtheorem{rem}{Remark}
+\newtheorem{lem}{Lemma}
+\begin{document} 
+
+\maketitle
+
+
+\section*{Lecture Notes}
+    \subsection*{General Chapter Notes}
+        Review of elemetary Number theory: 
+        \begin{thm}[Division theorem]
+            let \( a, b \in \Z \) with \( b \neq 0 \). Then there are unique integers \( q, r \) such that \( a = bq + r \), and \( 0 \leq r < |b| \)
+        \end{thm}
+        \begin{rem}
+            you will give a formal proof of theorem 1 in homework 1
+        \end{rem}
+        The idea behind this is as follows: \\
+        for convienence, assume \( b \) is positive and \( b \) is nonnegative (\( \geq 0 \)). Consider the partition \( [0,\infty) = [0,b) \cup [b,2b) \cup [2b,3b) \cup \dots \)
+        where each interval has length \( b \). Since \( a \geq 0 \), then \( a \) lies exactly in one of these intervals, lets say \( [qb,(q+1)b) \), so \( a = qb + r \) for some \( 0 \leq r < b \) 
+        \vspace{.5cm} \\
+        recall that the greatest common divisor (\( \gcd \)) of two integers \( a,b \) is the largest positive integer \( d \) such that \( d \ \vert \ a \) and \( d \ \vert \ b \)
+        we can write \( a = bq + r \) with \( 0 \leq r < |b| \). \\
+         Note that \( e \ | \ a\) and \( e \ | \ b \) then \( e \ | \ r \). \\
+         if \( f \ | \ b \) and \( f \ | \ r  \) then \( f \ | \ a \). this shows that \( \gcd(a,b) = \gcd(b,r) \). Now we can divide \( b \) by \( r \): \\
+         \( b = r q' + r' \) with \( 0 \leq r' < r \). By the same showing, 
+         \( \gcd(b,r) = \gcd(r,r') \). Continuing this process, the remainders become smaller and smaller, until they go to 0.
+         \vspace{.5cm} \\
+         Euclidian algorithm: \\
+         let \( a,b \in \Z \) where \( a \geq b \). The following alogrithm computes \( \gcd(a,b) \) in a finite number of steps:
+         \begin{enumerate}
+            \item let \( r_0 = a \) and \( r_1 = b \) 
+            \item set \( i = 1 \)
+            \item divide \( r_{i-1} \) by \( r_i \) to get a quotient \( q_i \) and a remainder \( r_{i+1} \): \ \( r_{i-1} = r_iq_i + r_{i+1} \) with \( 0 \leq r_{i+1} < r_i \).
+            \item if \( r_{i+1} = 0 \) then \( r_i = gcd(a,b) \), and we can stop. 
+            \item otherwise, \( r_{i+1} > 0 \), so we can increase \( i \) by 1 and we can go back to step 3.
+         \end{enumerate}
+        We claim that the divison in step 3 is executed at most \( 2\log_2b + 2 \) times. 
+        \begin{proof}
+            Note that \( r_1 = b > r_2 > r_3 > \dots\) is a strictly decreasing sequence of nonnegative integers. As soon as 0 is reached, the alogrithm terminates. (apparently this uses the well ordering principle, check this later). Thus must finish in at most \( b \) steps. Now, we'll improve this bound.
+            \begin{lem}
+                For all \( i \geq 0 \) we have \( r_{i+2} \leq \frac{1}{2}r_i \)
+                \begin{proof}
+                    If \( r_{i+1} \leq \frac{1}{2}r_i \), then this is obvious. Lets look at the case where this doesn't hold. Lets assume \( r_{i + 1} > \frac{1}{2}r_i \). Lets look at the quotient when we divide \( r_i \) by \( r_{i + 1} \). we know \( q_i \) must be 1, otherwise the quotient \( q_i \) is at least two, and thus \( r_{i} \geq 2r_{i+1} + 1 \) which is a contradiction. it cannot be 0 since that implies \( r_{i} < r_{i+1}  \). Hence 
+                    \[ r_{i}  \]
+                    he moved the board over
+                \end{proof}
+    
+            \end{lem}
+            Using the lemma repeatedly, we obtain that for efvery pos int \( k \), \\
+            \( r_{2k + 1} < \frac{1}{2}r_{2k-1} < \frac{1}{2^2}r_{2k-3} < \frac{1}{2^k}r_1 = \frac{b}{2^k}\). Hence if \( b < 2^k \), then \( r_{2k+1} < 1\) and so \( r_{2k+1} = 0 \) now choose the smallest \( k \) such that \( 2^{k-1} < b \leq 2^k\), or equivolently, \( k-1 < \log_2 b \leq k \). By the above, \( r_{2k+1} = 0 \), so the number of iterations doesn't exceed \( 2k = 2(k-1) + 2 < 2\log_2b + 2 \). 
+            \vspace{.5cm} \\
+            Bezout's identity: \\
+            let \( a,b \in Z \), not both 0, then there exists \( y,z \in Z \) such that \( \gcd(a,b) = ax + by \)
+        \end{proof}
+    \subsection*{Definitions}
+
+    \subsection*{Examples}
+        lets compute the \( \gcd(252,198) \), we proceed as follows: \\
+        \( 252 = 198 \cdot 1 + 54 \). Thus we know the \( \gcd(252,198) = \gcd(198,54) \). Then
+        \( 198 = 3 \cdot 54 + 36 \implies \gcd(198,54) = \gcd(54,36)\). \\
+        \( 54 = 36 + 18 \), \( 36 = 18 \cdot 2 + 0 \), so the \( \gcd(18,0) = 18 \implies \gcd(252,198) = 18 \)
+\section*{Homework Questions}
+
+\end{document}

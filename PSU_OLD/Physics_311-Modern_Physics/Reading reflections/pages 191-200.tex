@@ -1,0 +1,166 @@
+\documentclass[12pt]{article}
+
+%basic support packages
+\usepackage{tikz}
+\usepackage{graphicx}
+\usepackage[margin=1in]{geometry}
+
+%ams packages, required, obviously
+\usepackage{amsfonts,amsmath,amssymb,amsthm}
+
+%utility packages
+\usepackage{enumerate}
+\usepackage{float}
+\usepackage{titlesec}
+\usepackage{polynom}
+\usepackage{siunitx}
+\usepackage{hyperref}
+
+%rendering and graphics options
+\usepackage[T1]{fontenc}
+\usepackage{MnSymbol}
+\usepackage{mathrsfs}
+\usepackage{xcolor}
+
+%       ╔═══════╗
+%       ║ fonts ║
+%       ╚═══════╝
+%       \usepackage[nomath,]{kpfonts}
+
+%set color for use in VScode. Comment out for export
+\definecolor{bg}{RGB}{39,39,57}
+\definecolor{txt}{RGB}{251,246,254}
+
+%       ╔═════════════════════╗
+%       ║                     ║
+%       ║ Comment out for B&W ║
+%       ║          |          ║
+%       ║          V          ║
+%       ╚═════════════════════╝
+
+        % \pagecolor{bg} \color{txt}
+
+
+%simple set symbol shortcuts
+    \newcommand{\N}{\mathbb{N}}
+    \newcommand{\Z}{\mathbb{Z}}
+    \newcommand{\Q}{\mathbb{Q}}
+    \newcommand{\R}{\mathbb{R}}
+    \newcommand{\C}{\mathbb{C}}
+
+%quick shortcuts for certain common but annoying to typeset things
+    \newcommand{\gen}[1]{\langle #1 \rangle}
+    \newcommand{\setbuilder}[2]{\lbrace \ #1 \ \mid \ #2 \ \rbrace}
+    \newcommand{\set}[1]{\lbrace #1 \rbrace}
+    \newcommand{\st}{\text{ s.t. }}
+
+%not so simple to typeset things
+    \newcommand{\matrixtwo}[4]
+    {
+        \begin{pmatrix}
+            #1 & #2 \\
+            #3 & #4
+        \end{pmatrix}
+    }
+% Notation tools
+    \newcommand{\note}[2]
+    {
+        \underset{\text{#2}}{\underbrace{#1}}
+    }
+    \newcommand{\overnote}[2]
+    {
+        \overset{\text{#2}}{\overbrace{#1}}
+    }
+    \newcommand{\gap}{\vspace{.5cm} \\}
+
+
+
+\begin{document} 
+
+\noindent{\huge{Name: Lilly}} 
+\vspace{.5cm} \\
+\noindent{\Large{Modern Physics: Quantum Mechanics in 1-D Reading Worksheet Pages 191 - 200}}
+
+\begin{enumerate}[1.]
+\item 
+    Associated with any particle is a matter wave called the wavefunction. How this wavefunction affects our description of a particle and its behavior is the subject of quantum mechanics, or wave mechanics.
+    \begin{enumerate}
+    \item 
+        What is the physical interpretation of \( \Psi \)? How is the description of a particle in Quantum mechanics different from classical mechanics.
+        \gap 
+        \( \Psi \) is just the wavefunction, it doesn't really have a physical interpretatin. \( |\Psi|^2 \)
+    \item
+        What is the difference between probability and probability density?
+        \gap
+        Probablity refers to the chances of a single event occuring, while probability density refers to the chance an event occurs per some quantity, usually time or space
+    \item
+        Why should \( \Psi \) be a continuous, smooth, and single-valued function of \( x \) and \( t \)?
+    \item Review: \( \Psi \) is a complex number. If \( \Psi = a + bi \), where \( a \) and \( b \) are real and \( i = \sqrt{-1} \), what is the complex conjugate of \( \Psi \), \( \Psi^* \) in term of \( a \) and \( b \). Calculate \( |\Psi|^2 \). Interpret \( |\Psi|^2 \) in the context of complex numbers?
+    \gap
+    \( \Psi^* = a - bi \), and \( |\Psi|^2 = (a + bi)(a - bi) = a^2 + b^2 \). It can be thought about as the square of the distance function from the origin for complex numbers, akin to how \( |\cdot|^2 \) functions for the real numbers. 
+    \item
+        What is the physical interpretation of mathematical statement
+        \[ \int_{-\infty}^{\infty} |\Psi|^2 \, dx = 1\]
+        \gap
+        The particle must be found \emph{somewhere} on the x axis, so the sum of probablities across the entire x axis must be one.
+    \item
+        What is a normalized wavefunction?
+        \gap
+        it is a wave function that satisfies the equasion given in (e)
+    \item 
+        Review: What is the graphical interpretation of \( \int_a^b f(x) \, dx \)
+        \gap
+        it is the volume under the curve \( f(x) \) from \( x = a \) to \( x = b \)
+    \end{enumerate}
+\item
+    \begin{enumerate}
+    \item Which particle does the following wave function represent: \\
+    \( \Psi_k(x,t) = Ae^{i(kx - \omega)} = A[\cos (kx - \omega t) - i\sin (kx - \omega t)] \).
+    \gap
+    it represents a free particle.
+    \item What is the probability of finding this particle in space?
+    \gap
+    I honestly don't understand this question. It is.. in space, so 1. It's uniform so you can't say it might be more likely in one location than another. It exists \emph{somewhere} in space. For any interval of length \( \ell  \) it is \( A\cdot \ell \)
+    \end{enumerate} 
+\item 
+    Explore Figure 6.3. In your own words explain what each figure means.
+    \gap
+    in figure (a) we have a particle that has a peak probablity to be found at \( x_0 \). in (b) time progressed and the peak probability has moved over. figure (c) shows a distrobution of wavenumbers and their amplitudes. There is a peak amplitude. 
+\item 
+Exploring Schrodinger's equation. 
+\vspace{.25cm} \\
+For a particle acted by a force, \( F \), the wavefunction \( \Psi(x,t) \) must be found using the Schrodinger's equation.
+\[ -\frac{h^2}{2m}\frac{\partial^2\Psi(x,t)}{\partial x^2} + U(x) \Psi(x,t) = i\hbar \frac{\partial\Psi(x,t)}{\partial t} \]
+\begin{enumerate}
+    \item
+        In this equation, what is \( U(x) \) and how is it related to the force \( F \)?
+        \gap
+        \( U(x) \) is the potential energy function and is related to \( F \) by \( F = -\frac{dU}{dx} \)
+    \item 
+        Briefly explain how to find solutions to Schrodinger’s equation if we knew the wavefunction at \( t=0 \)?
+        \gap
+        \gap
+        if we know \( \Psi(x,0) \), we can solve the left handed side, allowing us to find \( \frac{\partial \Psi}{\partial t} \). Using this we can approximate a small time step later and evaluate the left hand side again, etc. 
+    \item
+        What is meant by solution to Schrodinger's equation “separable form”? What are the solutions for the only time-dependent part of the wavefunctions? What is the time independent Schrodinger equation?
+        \gap
+        the seperable form means \( \Psi(x,t) = \psi (x)\phi(t) \). \\
+        the solution for the time dependant function is \( \phi(t) = e^{-i\omega t} \)\\
+        The time independant Schrodinger equasion is \( -\frac{h^2}{2m}\frac{\partial^2\psi}{\partial x^2} + U(x) \psi(x) = E\psi(x) \)
+    \item
+        Do separable solutions exist for all physical scenarios? When is it not possible to find separable solutions?
+        \gap
+        I don't know
+    \item
+        Why are separable solutions of the Schrodinger's equation called stationary states?
+        \gap
+        I don't know
+\end{enumerate}
+\item
+    What did you find confusing/frustrating/counter-intuitive in this section? If nothing fits those categories, what did you find interesting?
+    \gap
+    Nothing makes sense. 
+    
+\end{enumerate}
+
+\end{document}

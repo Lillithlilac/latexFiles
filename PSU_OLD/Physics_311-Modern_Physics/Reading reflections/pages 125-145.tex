@@ -1,0 +1,136 @@
+\documentclass[12pt]{article}
+
+%basic support packages
+\usepackage{tikz}
+\usepackage{graphicx}
+\usepackage[margin=1in]{geometry}
+
+%ams packages, required, obviously
+\usepackage{amsfonts,amsmath,amssymb,amsthm}
+
+%utility packages
+\usepackage{enumerate}
+\usepackage{float}
+\usepackage{titlesec}
+\usepackage{polynom}
+
+%rendering and graphics options
+\usepackage[T1]{fontenc}
+\usepackage{MnSymbol}
+\usepackage{mathrsfs}
+\usepackage{xcolor}
+
+%       ╔═══════╗
+%       ║ fonts ║
+%       ╚═══════╝
+%       \usepackage[nomath,]{kpfonts}
+
+%set color for use in VScode. Comment out for export
+\definecolor{bg}{RGB}{39,39,57}
+\definecolor{txt}{RGB}{251,246,254}
+
+%       ╔═════════════════════╗
+%       ║                     ║
+%       ║ Comment out for B&W ║
+%       ║          |          ║
+%       ║          V          ║
+%       ╚═════════════════════╝
+
+        % \pagecolor{bg} \color{txt}
+
+
+%simple set symbol shortcuts
+    \newcommand{\N}{\mathbb{N}}
+    \newcommand{\Z}{\mathbb{Z}}
+    \newcommand{\Q}{\mathbb{Q}}
+    \newcommand{\R}{\mathbb{R}}
+    \newcommand{\C}{\mathbb{C}}
+
+%quick shortcuts for certain common but annoying to typeset things
+    \newcommand{\gen}[1]{\langle #1 \rangle}
+    \newcommand{\setbuilder}[2]{\lbrace \ #1 \ \mid \ #2 \ \rbrace}
+    \newcommand{\set}[1]{\lbrace #1 \rbrace}
+    \newcommand{\st}{\text{ s.t. }}
+
+%not so simple to typeset things
+    \newcommand{\matrixtwo}[4]
+    {
+        \begin{pmatrix}
+            #1 & #2 \\
+            #3 & #4
+        \end{pmatrix}
+    }
+% Notation tools
+    \newcommand{\note}[2]
+    {
+        \underset{\text{#2}}{\underbrace{#1}}
+    }
+    \newcommand{\overnote}[2]
+    {
+        \overset{\text{#2}}{\overbrace{#1}}
+    }
+    \newcommand{\gap}{\vspace{.5cm} \\}
+
+
+
+\begin{document} 
+
+\noindent{\huge{Name: Lilly}} 
+\vspace{.5cm} \\
+\noindent{\Large{Modern Physics: Relativity 1 Guided Reading Pages 125-145}}
+
+\begin{enumerate}[1.]
+    \item 
+    How do line spectra of elements differ from the continuous spectra of blackbodies? Are line spectra independent of the discharge gas or depend on the type of discharge gas?
+    \gap
+    Yes, the do differ. The line spectra of elements are discrete and form clear lines. The spectra are dependant on the discharge gas. 
+
+    \item What is absorption spectroscopy? Why do dark lines appear in a continuous spectrum
+    \gap
+    Absorption spectroscopy is a technique of passing light through a gas and measuring what wavelengths are absorbed to determine the composition of the gas. Dark lines appear because specific elements absorb specific wavelengths, resulting in clear lines in the spectra observered. 
+
+    \item Figure 4.20 shows the Balmer series of lines where Balmer predicted the wavelength through a fitted formula. In principle, how many lines are in a series and what is the convergence limit?
+    \gap
+    There are infinitely many lines in a series, and the convergance limit is the wavelength reached as \( n \) tends to infinity. 
+
+    \item List the postulates of the Bohr model of a hydrogen atom. What are stationary states?
+    \gap
+    He postulated that:
+    \begin{itemize}
+        \item the electron moves in a circular orbit around the proton under the influence of the coulomb force,
+        \item only certain orbits are stable, meaning there are fixed energy levels, and classical mechanics may be used to decribe the electrons in these states,
+        \item radiation is emitted when the electron jumps to a lower energy level
+        \item the size f the electron orbits is determined by a condition imposed on the electrons orbital momentum, specifically it is an integer multiple of \( \hbar \).
+    \end{itemize}
+
+    \item From Bohr postulates, can we have any value of radius and energy? If not, what does Bohr's model predict?
+    \gap 
+    we cannot have just any radius and energy. The bohr model predicts that the energy is dependant on the radius and the radius is fixed for different values of n, which must be integers, so we have discrete and fixed radii and thus energy levels for a given atom.
+
+    \item According to Bohr's model of the hydrogen atom, what is the origin of the Lyman,
+    Balmer, and Paschen series of spectral lines?
+    \gap
+    They are all the result of electrons from higher energy states dropping to energy states of \(n = 1,2,\) or \( 3 \), respectively
+
+    \item What is ionization energy?
+    \gap
+    it is the minimum amount of energy to remove an electron from the ground state
+
+    \item Bohr's model for hydrogen can be extended to which other elements?
+    \gap
+    they can be extended to elements which have all but one electron removed
+
+    \item How is an absorption spectrum explained by the Bohr's model?
+    \gap
+    it is explained because the electrons for atoms in gasses only really exist at the energy level corrosponding to \( n =1 \), so we only see the Lyman series lines. 
+
+    \item State Bohr's correspondence principle.
+    \gap
+    The correspondence principle states that the predicitins of quantum theory must correspond to the predictions of classical physics in the region of sizes where classical theory is known to hold. 
+
+    \item What does the Frank-Hertz experiment demonstrate?
+    \gap
+        it demonstrated that atoms have quantized energy levels
+\end{enumerate}
+
+\end{document}

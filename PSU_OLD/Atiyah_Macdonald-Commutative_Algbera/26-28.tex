@@ -1,0 +1,158 @@
+\documentclass[12pt]{article}
+
+%basic support packages
+\usepackage{tikz}
+% \usepackage{quiver}
+\usepackage{graphicx}
+\usepackage[margin=1in]{geometry}
+
+%ams packages, required, obviously
+\usepackage{amsfonts,amsmath,amssymb,amsthm}
+
+%utility packages
+\usepackage{enumerate}
+\usepackage{float}
+\usepackage{titlesec}
+% \usepackage{polynom}
+\usepackage{siunitx}
+
+%rendering and graphics options
+\usepackage[T1]{fontenc}
+\usepackage{tcolorbox}
+% \usepackage{MnSymbol}
+\usepackage{mathrsfs}
+\usepackage{xcolor}
+
+%fonts:     (indented to avoid confusion; often most will be commented out)
+    %\usepackage[nomath,]{kpfonts}
+
+
+%simple set symbol shortcuts
+    \newcommand{\N}{\mathbb{N}}
+    \newcommand{\Z}{\mathbb{Z}}
+    \newcommand{\Q}{\mathbb{Q}}
+    \newcommand{\R}{\mathbb{R}}
+    \newcommand{\C}{\mathbb{C}}
+    \newcommand{\m}{\mathfrak{m}}
+    \newcommand{\p}{\mathfrak{p}}
+
+%quick shortcuts for certain common but annoying to typeset things
+    \newcommand{\gen}[1]{\langle #1 \rangle}
+    \newcommand{\id}{\mathrm{id}}
+    \newcommand{\setbuilder}[2]{\lbrace \ #1 \ \mid \ #2 \ \rbrace}
+    \newcommand{\set}[1]{\lbrace #1 \rbrace}
+    \newcommand{\st}{\text{ s.t. }}
+
+%not so simple to typeset things
+    \newcommand{\polynomial}[4]
+    {
+        #1 + #2 x + #3 x^2 + ... + #4 x^n
+    }
+    \newcommand{\indexedpolynomial}[2]
+    {
+        #1_0 + #1_1 #2 + #1_2 #2^2 + ... + #1_n #2^n
+    }
+    \newcommand{\definefunc}[3]
+    {
+        #1 \ : \ #2 \ \longrightarrow \ #3 
+    }
+    \newcommand{\definefuncspec}[5]
+    {
+        \begin{align*}
+            #1 \ : \ &#2 \ \longrightarrow \ #3 \\
+            &#4 \longmapsto #5
+        \end{align*}
+    }
+    \newcommand{\matrixtwo}[4]
+    {
+        \begin{pmatrix}
+            #1 & #2 \\
+            #3 & #4
+        \end{pmatrix}
+    }
+% Notation tools
+    \newcommand{\note}[2]
+    {
+        \underset{\text{#2}}{\underbrace{#1}}
+    }
+    \newcommand{\overnote}[2]
+    {
+        \overset{\text{#2}}{\overbrace{#1}}
+    }
+    \newcommand{\gap}{\vspace{.5cm} \\}
+
+
+%set color for use in VScode. Comment out for export
+\definecolor{bg}{RGB}{39,39,57}
+\definecolor{txt}{RGB}{251,246,254}
+
+%       ╔═════════════════════╗
+%       ║                     ║
+%       ║ Comment out for B&W ║
+%       ║          |          ║
+%       ║          V          ║
+%       ╚═════════════════════╝
+
+%   \pagecolor{bg} \color{txt}
+
+
+
+
+%    ╔════════════════════════════╗
+%    ║                            ║
+%    ║ REMEMBER TO CHANGE THESE!! ║
+%    ║             |              ║
+%    ║             V              ║
+%    ╚════════════════════════════╝
+
+\title{Intro to Analysis: week \# homework}    
+\author{Lilly More Imboden}
+\date{}      
+
+%    ╔════════════════════════════╗
+%    ║             Ʌ              ║
+%    ║             |              ║
+%    ║ REMEMBER TO CHANGE THESE!! ║
+%    ║                            ║
+%    ╚════════════════════════════╝
+
+\newtcolorbox{boxthm}{colback=green!5!bg, coltext = white,
+colframe=green!75!black,fonttitle=\bfseries,
+title={Theorem},attach title to upper={: \ },coltitle=white}
+\newtcolorbox{boxdef}{colback=blue!5!bg,
+colframe=blue!75!black, coltext=white, fonttitle=\bfseries,
+title={Definition},attach title to upper={: \ },coltitle=white}
+\newtcolorbox{boxlem}{colback=violet!10!bg,
+colframe=violet!80!white, coltext=white, fonttitle=\bfseries,
+title={Lemma},attach title to upper={: \ },coltitle=white}
+\newtcolorbox{boxexample}{colback=orange!5!bg,
+colframe=orange!75!black, coltext=white, fonttitle=\bfseries,
+title={Example},attach title to upper={: \ },coltitle=white}
+
+\begin{document}
+%Homework numbering formatting
+\titleformat{\section}
+  {\centering\Large\bfseries} % format
+  {}% label
+  {0pt} % sep
+  {\Large}  
+
+\subsection*{26)}
+Testing
+    We have \( X \) is compact hausdorff and \( \tilde{X} = \max(C(x)) \). For any \( x \in X \) we write \( \mathfrak{m}_x  = \setbuilder{f \in C(X)}{f(x) = 0}\). We have 
+    \definefuncspec{\mu}{X}{\tilde{X}}{x}{\mathfrak{m}_x}Parts i) and ii) are given to us, showing that \( \mu \) is bijective. Part iii) asks us to do the following: \\
+    let \( f \in C(X)\); Let
+    \[ U_f = \setbuilder{x \in X}{f(x) \neq 0} \]
+    and 
+    \[ \tilde{U}_f  = \setbuilder{\m \in \tilde{X}}{f \notin \m}\]
+    Show that \( \mu(U_f) = \tilde{U}_f \). Also show that \( U_f \) forms a basis for \( X \) (and that \( \tilde{U_f} \) forms a basis for \( \tilde{X} \)) and thus that \( \mu \) is a homeomorphism.
+    \begin{proof}
+    We show \( \mu(U_f) = \tilde{U}_f \) via two way inclusion: \\
+    (\( \subseteq \)) Let \( \m \in \mu(U_f) \). Since \( \mu \) is bijective, \( \m = \mu(x) \) for some \( x \in U_f \). By definition then \( \m = \m_x \). Then \( f \notin \m \) since \( f \notin \m_x \) By definition of \( \m_x \). Since the ideal \( \m \) was chosen arbitrarily, and since \( \tilde{U}_f \) consists of all maximal ideals not containing \( f \), we have \( \mu(U_f) \subseteq \tilde{U}_f \)
+    \gap
+    (\( \supseteq \)) Let \( \m \in \tilde{U}_f \). Since \( \mu \) is bijective, \( \m = \mu(x) = \m_x\) for some \( x \in X \). Since \( f \notin \m \), \( f(x) \neq 0 \). Thus \( x \in U_f \). Therefore \( \m \in \mu(U_f) \). Since \( \m \) was chosen arbitrarily, \( \tilde{U}_f \subset{\mu(U_f)} \). Thus we conclude \( \mu(U_f) = \tilde{U}_f \). 
+    \gap Now we show the sets \( U_f \) form a basis for \( X \). Let \( f \) be constant on \( X \) and nonzero. Then \( U_f = X \). Next, let \( x \in U_{f_1} \cap U_{f_2} \) for some \( f_1,f_2 \). Let \( f = f_1 \cdot f_2 \). Since \( x \in f_1 \), \( f(x) \neq 0 \), and likewise for \( f_2 \). Thus \( f_1 \cdot f_2 \) is nonzero and so \( x \in U_f \). Let \( y \in U_f \). Then \( f_1(y)f_2(y) \neq 0 \). Therefore neither \( f_1(y) \) or \( f_2(y) \) can be zero, and so \( y \in U_{f_1} \cap U_{f_2} \). We conclude that \( x \in U_f \subset U_{f_1} \cap U_{f_2} \) and therefore that \( \set{U_f} \) is a basis for \( X \). 
+    \gap
+    To show \( \tilde{U}_f \) forms a basis for \( \tilde{X} \), we start by showing that for any \( \m \in \tilde{X} \), \( \m \in \tilde{U}_f \) for some \( f \). Since \( \mu \) is bijective, \( \m = \mu(x) \) for some \( x \). by the previous work, \( x \) is containted in some basis element \( U_f \), and so \( \m = \mu(x) \in \mu(U_f) = \tilde{U}_f \). Suppose \( \m \in \tilde{U}_{f_1} \cap \tilde{U}_{f_2}\). Then \( \mu^{-1}(\m)  \in  U_f \subset U_{f_1} \cap U_{f_2}  \) for some f since the sets \( U_f \) form a basis for \( X \). Thus \( \m \in \tilde{U}_f \subset \tilde{U}_{f_1} \cap \tilde{U}_{f_2} \). We conclude that \( \set{\tilde{U}_f} \) form a basis for \( \tilde{X} \) and that \( \mu \) is a homeomorphism. Test test
+\end{proof}
+\end{document}

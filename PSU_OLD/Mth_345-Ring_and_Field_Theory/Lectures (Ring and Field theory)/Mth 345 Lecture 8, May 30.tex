@@ -1,0 +1,256 @@
+\documentclass[12pt]{article}
+
+%basic support packages
+\usepackage{tikz}
+\usepackage{tikz-cd}
+\usepackage{circuitikz}
+\usepackage{graphicx}
+\usepackage[margin=1in]{geometry}
+
+%ams packages, required, obviously
+\usepackage{amsfonts,amsmath,amssymb,amsthm}
+
+%utility packages
+\usepackage{enumerate}
+\usepackage{float}
+\usepackage{titlesec}
+\usepackage{polynom}
+
+%rendering and graphics options
+\usepackage[T1]{fontenc}
+\usepackage{MnSymbol}
+\usepackage{mathrsfs}
+\usepackage{xcolor}
+
+%       ╔═══════╗
+%       ║ fonts ║
+%       ╚═══════╝
+       \usepackage[nomath,]{kpfonts}
+
+%set color for use in VScode. Comment out for export
+\definecolor{bg}{RGB}{39,39,57}
+\definecolor{txt}{RGB}{251,246,254}
+
+%       ╔═════════════════════╗
+%       ║                     ║
+%       ║ Comment out for B&W ║
+%       ║          |          ║
+%       ║          V          ║
+%       ╚═════════════════════╝
+
+%       \pagecolor{bg} \color{txt}
+
+
+%                        ██▓▓                    ███▓▓░         
+%                     █████▓▓▓                  █████▓▓▓▓       
+%                   ░██████▓▓▒                 ███████▓▓▓▓      
+%                  ████████▓▓                  ████████▓▓▓      
+%                  ██████████                 █████████▓▓▓▒     
+%                 ██████████  ▒▓████████▓▒▒   ████████▓▓▓█      
+%                 █████████████████████████████████████▓▓█      
+%                 ████▓   ███████████████████████████████       
+%                 ██░      █████████        ▓████████████       
+%                 █        ████████          ▒██████████        
+%                █▒       ████████           ░███▓▓▓▓██         
+%              ▒██        ███████            ░█▓▓▓▓▓▓██         
+%             ███▒       ████████            ▒▓▓▓▓▓▓▓▓█         
+%            ███░     ██████████           ▓▓▓▓▓▓▓▓▓▓▓█        
+%             ██████████▒   ▒▓███▓        ░▓▓▓▓▓▓▓▓▓▓▒▒█        
+%             █████▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▒▒▒▒▒▓       
+%              ███▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▒▒▒▒▒█       
+%                ██▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▒▒▒▒▒▒▒▒▓       
+%                 ███▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▒▒▒▒▒▒▒▒▒▒▒▒▒▒▓       
+%                  ████▓▓▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▓       
+%                 ████▓▓▓▓▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▓       
+%               ██████▓▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒       
+%               ▓███████▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒       
+%              ▒██████▓▓▓▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒       
+%             ▒▓▓▓▓▓▓▓▓▓▓▓▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒░░░░░░▒        
+%            ▒▓▓▓▓▓▓▓▓▓▓▓▓▓▒▒▒▒▒▒▒▒▒▒▒▒▒▒░░░░░░░░░░░░▒▒        
+%           ▒▓▓▓▓▓▓▓▓▓▓▓▓▒▒▒▒▒▒▒▒▒▒▒▒░░░░░░░░░░░░░░░░▒▒         
+%         ░▓▓▓▓▓▓▓▓▓▓▓▒▒▒▒▒▒▒▒▒▒▒░░░░░░░░░░░░░░░░░░░▒▒         
+%	┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+%	┃  ███████╗██╗     ██╗   ██╗ ██████╗  ██████╗ █████╗ ████████╗ ┃
+%	┃  ██╔════╝██║     ██║   ██║██╔════╝ ██╔════╝██╔══██╗╚══██╔══╝ ┃
+%	┃  ███████╗██║     ██║   ██║██║  ███╗██║     ███████║   ██║    ┃
+%	┃  ╚════██║██║     ██║   ██║██║   ██║██║     ██╔══██║   ██║    ┃
+%	┃  ███████║███████╗╚██████╔╝╚██████╔╝╚██████╗██║  ██║   ██║    ┃
+%	┃  ╚══════╝╚══════╝ ╚═════╝  ╚═════╝  ╚═════╝╚═╝  ╚═╝   ╚═╝    ┃
+%	┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛
+%               .  . .-. .-. . .   .-. .-. .  . .-.
+%               |\/| |-|  |  |-|    |   |  |\/| |- 
+%               '  ` ` '  '  ' `    '  `-' '  ` `-' 
+
+
+%simple set symbol shortcuts
+    \newcommand{\N}{\mathbb{N}}
+    \newcommand{\Z}{\mathbb{Z}}
+    \newcommand{\Q}{\mathbb{Q}}
+    \newcommand{\R}{\mathbb{R}}
+    \newcommand{\C}{\mathbb{C}}
+
+%quick shortcuts for certain common but annoying to typeset things
+    \newcommand{\gen}[1]{\langle #1 \rangle}
+    \newcommand{\setbuilder}[2]{\lbrace \ #1 \ \mid \ #2 \ \rbrace}
+    \newcommand{\set}[1]{\lbrace #1 \rbrace}
+    \newcommand{\st}{\text{ s.t. }}
+
+%not so simple to typeset things
+    \newcommand{\polynomial}[4]
+    {
+        #1 + #2 x + #3 x^2 + ... + #4 x^n
+    }
+    \newcommand{\indexedpolynomial}[2]
+    {
+        #1_0 + #1_1 #2 + #1_2 #2^2 + ... + #1_n #2^n
+    }
+    \newcommand{\definefunc}[3]
+    {
+        #1 \ : \ #2 \ \longrightarrow \ #3 
+    }
+    \newcommand{\definefuncspec}[5]
+    {
+        \begin{align*}
+            #1 \ : \ &#2 \ \longrightarrow \ #3 \\
+            &#4 \longmapsto #5
+        \end{align*}
+    }
+    \newcommand{\matrixtwo}[4]
+    {
+        \begin{pmatrix}
+            #1 & #2 \\
+            #3 & #4
+        \end{pmatrix}
+    }
+    \theoremstyle{definition}
+    \newtheorem{thm}{Theorem}
+    \newtheorem{lem}{Lemma}
+
+%    ╔════════════════════════════╗
+%    ║                            ║
+%    ║ REMEMBER TO CHANGE THESE!! ║
+%    ║             |              ║
+%    ║             V              ║
+%    ╚════════════════════════════╝
+
+\title{ Lecture 8 }    
+\author{Lilly}
+\date{May 30, 2024}      
+
+%    ╔════════════════════════════╗
+%    ║             Ʌ              ║
+%    ║             |              ║
+%    ║ REMEMBER TO CHANGE THESE!! ║
+%    ║                            ║
+%    ╚════════════════════════════╝
+
+
+\begin{document} 
+
+\maketitle
+
+
+\section*{Lecture Notes}
+    \subsection*{Chapter 29 - Degrees of field extensions}
+        Review from last week:
+        
+        If \( F \subseteq K \) are fields, we can view \( K \) as a vector space over the field \( F \). The degree of \( K \) over \( F \) is the dimension of the vector space of \( K \) and is denoted by:
+        \[ [ K : F ] \]
+        \begin{thm}
+            Let \( p(x) \in F[x] \) be the minimal polynomial of \( c \) over \( F \). Then the degree of the extension \( [F(c):F] \) is the as the degree of the minimal polynomial \( p(x) \)
+        \end{thm}
+        A basis of \( F(c) \) over \( F \) is \( \set{1,c,c^2,\ldots,c^n-1} \) where \( n = \deg(p(x)) \). 
+        \begin{lem}
+            Let \( F \subset K \subseteq E \) be fields. Let \( \set{a_1,a_2,\ldots,a_m} \) and \( \set{b_1,b_2,\ldots,b_m} \) be the bases of \( K \) over \( F \) and \( E  \) over \( K \), respectively. Then 
+            \[ \setbuilder{a_ib_j}{1 \leq i \leq m, \ 1 \leq j \leq n} \]
+            is a basis of \( E \) over \( F \), i.e. every element of \( E  \) is a linear combination of 
+            \( \setbuilder{a_ib_j}{1 \leq i \leq m, \ 1 \leq j \leq n} \).
+        \end{lem}
+        \begin{lem}
+            Let \( F \subseteq K \subseteq E \) be fields. Then 
+            \[ [E:F] = mn = [E:K] \cdot [K:F] \]
+        \end{lem}
+        If \( c_1,c_2,\ldots,c_k \) are algebraic over \( F \), then \( F(c_1,c_2,\ldots c_k) \) is called an iterated extension of \( F \). This is the same as first adjoining \( c_1 \) to \( F \), then \( c_2 \) to \( F(c_1) \), then continue until adjoining \( c_k \) to \( F(c_1,c_2,\ldots) \).
+        By the lemma above, every element of \( F(c_1,c_2,...c_k) \) is of the form \( c_1^{i_1} + c_2^{i_2} + \ldots + c_k^{i_k} \)
+        \vspace{.5cm} \\
+        Ex: Find a basis of \( \Q(\sqrt{2},\sqrt{3}) \) over \( \Q \). \\
+        Well, first we can find the basis of \( \Q(\sqrt{2}) \), then find \( \Q(\sqrt{3}) \), then find the linear combination of their bases. 
+        \[ \begin{tikzcd}
+        & {\mathbb{Q}(\sqrt{2} , \sqrt{3})} \arrow[rd, "1", no head] &                                                          \\
+        \mathbb{Q}(\sqrt{2}) \arrow[ru, "2", no head] \arrow[rd, "2"', no head] &                                                            & \mathbb{Q}(\sqrt{2} + \sqrt{3}) \arrow[ld, "4", no head] \\
+        & \mathbb{Q}                                                 &                                                         
+        \end{tikzcd}  \]                                                                                       
+        we know the minimal polynomial of \( c = \sqrt{2} + \sqrt{3} \) is \( p(x) = x^4 - 10x^2 + 1 \), so
+        \[ [\Q(\sqrt{2} + \sqrt{3}) : \Q] = 4 \]
+        The minimal polynomial of \( \sqrt{2} \) over \( \Q \) is \( x^2 - 2 \) and for \( \sqrt{3} \) it is \( x^2 + 3 \), so both \[ [\Q(\sqrt{2}) : \Q] = [\Q(\sqrt{3}) : \Q] = 2 \], so \( [\Q(\sqrt{3},
+        \sqrt{2}) : \Q] = 4 \). A basis of \( \Q(\sqrt{3}, \sqrt{2}) \) over \( \Q(\sqrt{2}) \) is \( \set{1,\sqrt{3}} \). \\
+        By theorem 2, 
+        \[ [\Q(\sqrt{3}, \sqrt{2}) : \Q(\sqrt{2} + \sqrt{3})] = 1\]
+        i.e. ever element of \( \Q(\sqrt{3}, \sqrt{2}) \) is a linear combination of \( 1 \), so it is the same as \( \Q(\sqrt{2} + \sqrt{3}) \). We can now construct a different lattice
+        % https://tikzcd.yichuanshen.de/#N4Igdg9gJgpgziAXAbVABwnAlgFyxMJZABgBoAmAXVJADcBDAGwFcYkQAdDgW3pwAsARoOABFAL4hxpdJlz5CKMgEZqdJq3ZdeA4WPEAKLnACOAJxzBy4gJRSZIDNjwEiZYmoYs2iEAAIAwIDtPiERCSMOUwsraT9jc0sAZls-AF54nlC9CISY6z8Aakzo5NspNRgoAHN4IlAAMzMIbiRyGhwIJGUafhh6KHZIMDYaL01fcntG5tbEHpBOpDIQPoGhglH1b3Yp8UpxIA
+        \[ \begin{tikzcd}
+            {        \mathbb{Q}(\sqrt{2}, \sqrt{3}) = \mathbb{Q}(\sqrt{2} + \sqrt{3})} \arrow[d, "2", no head] \\
+            \mathbb{Q}(\sqrt{2}) \arrow[d, "2", no head]                                                       \\
+            \mathbb{Q}                                                                                        
+        \end{tikzcd} \]
+        Thus we can conclude the basis of \( \Q(\sqrt{3}, \sqrt{2}) \) is \( \set{ 1, \sqrt{2}, \sqrt{3}, \sqrt{6}} \).
+    \subsection*{CH 30 - Ruler and Compass}
+    Let \( \mathscr{A} \subseteq \R^2\). We'll allow 2 operations:
+    \begin{enumerate}
+        \item Ruler operation: draw a straight line between any two points in the set \( \mathscr{A} \). 
+        \item Compass operation: Given any \( A,B,C \in \mathscr{A} \), draw a circle with its center at the point \( C \) and its radius \( \overline{AB} \)
+    \end{enumerate} 
+    Some things you can do: Find midpoints of line segments, you can bisect angles, you can make parallel lines, make right angles, make perpendicular lines, and you can construct some angles, but not all (\( 60^\circ \)). 
+    \vspace{.5cm} \\
+    Points of intersection of any two lines, 2 circles, or a circle and a line are call constructable in one step from the set of points \( \mathscr{A} \). \\
+    A point \( P \) is constructable from \( \mathscr{A} \) if there's a sequence of points \( P_1,P_2,\ldots,P_n = P \) such that each \( P_i \) is constructable in one step from \( \mathscr{A} \cup \set{P_1,P_2,\ldots,P_{i-1}} \)
+    \vspace{.5cm} \\
+    Start with \( \mathscr{A} = \set{(0,0),(1,0)} \). We'll show all of \( \Q \times \Q \) is constructable from \( \mathscr{A} \). \\
+    Let \( \mathscr{D} \) be the set of \( a \in \R \) such that we can construct the point \( (a,0) \) from \( \mathscr{A} \). We can think of \( \mathscr{D} \) as the set of all distances we can construct. Let \( a,b \in \mathscr{D} \)
+    \[ \begin{tikzcd}
+        {(0,0)} \arrow[rr, no head] &         & {(a,0)} \arrow[r, no head] \arrow[r, "b", no head, dotted, bend left=49] & {(a+b,0)} \\
+        {(0,0)} \arrow[r, no head]  & {(b,0)} &                                                                          &          
+        \end{tikzcd} \]
+    Also, if \( a,b \in \mathscr{D} \), then \( ab \in \mathscr{D} \) and \( \frac{a}{b} \in \mathscr{D} \).
+    \[ \begin{tikzcd}
+        &                                           &                                    & {} &              &    \\
+        &                                           & b \arrow[ru] \arrow[rrdd, no head] &    &              &    \\
+                & 1 \arrow[ru, no head] \arrow[rd, no head] &                                    &    &              &    \\
+        0 \arrow[rr, no head] \arrow[ru, no head] &                                           & a \arrow[rr, no head]              &    & ab \arrow[r] & {}
+        \end{tikzcd}\]
+        \[ \begin{tikzcd}
+            &                                           &                                          & {} &             &    \\
+            &                                           & \bullet \arrow[ru] \arrow[rrdd, no head] &    &             &    \\
+            & 1 \arrow[ru, no head] \arrow[rd, no head] &                                          &    &             &    \\
+            0 \arrow[rr, no head] \arrow[ru, no head] \arrow[rruu, "b", no head, dotted, bend left] &                                           & \frac{a}{b} \arrow[rr, no head]          &    & a \arrow[r] & {}
+            \end{tikzcd} \]
+        By properties of triangles. Thus we can see that all rational numbers are constructable, i.e. \( \mathscr{D} \) is closed under \( +,-,\times, \div \). \\
+        From now on, "constructable" means constructible from \( \Q \times \Q \). \\
+        Last, if \( a > 0 \) and \( a \in \mathscr{D} \), then \( \sqrt{a} \in \mathscr{D} \)
+        \begin{thm}
+            Let \( P - (a,b) \) be constructible. Then \( [\Q(a) : \Q] \) and \( [\Q(b) : \Q] \) must be a power of 2
+        \end{thm}
+        \begin{thm}
+            You can't double the cube.
+        \end{thm}
+        Start with cube of volume 1. Place it in the first octant with bottom vertices at the origin,\( (0,1),(1,0),(1,1) \). The cube of volume 2 would have coordinates \( 2^{\frac{1}{3}},0 \), etc. Notice that the minimal polynomial \( x^3 - 2 \) of \( \Q(2^{\frac{1}{3}}) \) has degree 3, so \( [\Q(2^{\frac{1}{3}}) : \Q] = 3\). By theorem 2, this can't be constructable!
+        \begin{thm}
+            There are some angles that we can't trisect.
+        \end{thm}
+        \begin{proof}
+            Suppose \( 60^\circ \) can be trisected. We must be able to construct the point \( (c,0) \) where c is the side length adjacent to the angle \( 20^\circ \). let \( b = 2\cos 20^\circ \). We can construct \( b \). Trig identity: \( \cos 3\theta = 4\cos^3 \theta - 3 \cos \theta \). Plugging in \( \theta = 20^\circ \)
+            \begin{align*}
+                \frac{1}{2} &= 4\cos^320^\circ - 3\cos20^\circ \\
+                \implies 1 &= 8\cos^320^\circ - 6\cos20^\circ \\
+                &= (2\cos20^\circ)^3 - 3(2\cos20^\circ) \\
+                &= b^3 - 3b
+            \end{align*}
+            so \( b = 2\cos 20^\circ \) satisfies \( b^3 - 3b - 1 \). This polynomial is irreducible and of order 3, so \( [\Q(b) : \Q] = 3 \) which contradicts theorem 2.
+        \end{proof}
+        \begin{thm}
+            You can't square the circle. 
+        \end{thm}
+        \begin{proof}
+            Start with a circle of radius 1. This has area equal to \( \pi \). If we could construct a square with area \( \sqrt{\pi} \). Then we could construct \( (\sqrt{\pi},0) \), and therefore \( (\pi,0) \). However, \([ \Q(\pi) : \Q] = \infty \), which is a contradiction via theorem 2.
+        \end{proof}
+\end{document}

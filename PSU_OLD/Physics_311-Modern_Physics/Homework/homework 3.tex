@@ -1,0 +1,347 @@
+\documentclass[12pt]{article}
+
+%basic support packages
+\usepackage{tikz}
+\usepackage{graphicx}
+\usepackage[margin=1in]{geometry}
+
+%ams packages, required, obviously
+\usepackage{amsfonts,amsmath,amssymb,amsthm}
+
+%utility packages
+\usepackage{enumerate}
+\usepackage{float}
+\usepackage{titlesec}
+\usepackage{polynom}
+\usepackage{siunitx}
+
+%rendering and graphics options
+\usepackage[T1]{fontenc}
+\usepackage{MnSymbol}
+\usepackage{mathrsfs}
+\usepackage{xcolor}
+
+%fonts:     (indented to avoid confusion; often most will be commented out)
+    %\usepackage[nomath,]{kpfonts}
+
+
+%simple set symbol shortcuts
+    \newcommand{\N}{\mathbb{N}}
+    \newcommand{\Z}{\mathbb{Z}}
+    \newcommand{\Q}{\mathbb{Q}}
+    \newcommand{\R}{\mathbb{R}}
+    \newcommand{\C}{\mathbb{C}}
+
+%quick shortcuts for certain common but annoying to typeset things
+    \newcommand{\gen}[1]{\langle #1 \rangle}
+    \newcommand{\setbuilder}[2]{\lbrace \ #1 \ \mid \ #2 \ \rbrace}
+    \newcommand{\set}[1]{\lbrace #1 \rbrace}
+    \newcommand{\st}{\text{ s.t. }}
+
+%not so simple to typeset things
+    \newcommand{\polynomial}[4]
+    {
+        #1 + #2 x + #3 x^2 + ... + #4 x^n
+    }
+    \newcommand{\indexedpolynomial}[2]
+    {
+        #1_0 + #1_1 #2 + #1_2 #2^2 + ... + #1_n #2^n
+    }
+    \newcommand{\definefunc}[3]
+    {
+        #1 \ : \ #2 \ \longrightarrow \ #3 
+    }
+    \newcommand{\definefuncspec}[5]
+    {
+        \begin{align*}
+            #1 \ : \ &#2 \ \longrightarrow \ #3 \\
+            &#4 \longmapsto #5
+        \end{align*}
+    }
+    \newcommand{\matrixtwo}[4]
+    {
+        \begin{pmatrix}
+            #1 & #2 \\
+            #3 & #4
+        \end{pmatrix}
+    }
+% Notation tools
+    \newcommand{\note}[2]
+    {
+        \underset{\text{#2}}{\underbrace{#1}}
+    }
+    \newcommand{\overnote}[2]
+    {
+        \overset{\text{#2}}{\overbrace{#1}}
+    }
+    \newcommand{\gap}{\vspace{.5cm} \\}
+
+
+%set color for use in VScode. Comment out for export
+\definecolor{bg}{RGB}{39,39,57}
+\definecolor{txt}{RGB}{251,246,254}
+
+%       ╔═════════════════════╗
+%       ║                     ║
+%       ║ Comment out for B&W ║
+%       ║          |          ║
+%       ║          V          ║
+%       ╚═════════════════════╝
+
+%    \pagecolor{bg} \color{txt}
+
+
+
+
+%    ╔════════════════════════════╗
+%    ║                            ║
+%    ║ REMEMBER TO CHANGE THESE!! ║
+%    ║             |              ║
+%    ║             V              ║
+%    ╚════════════════════════════╝
+
+\title{Modern Physics: Week 3 Homework}    
+\author{Lilly}
+\date{October 21, 2024}      
+
+%    ╔════════════════════════════╗
+%    ║             Ʌ              ║
+%    ║             |              ║
+%    ║ REMEMBER TO CHANGE THESE!! ║
+%    ║                            ║
+%    ╚════════════════════════════╝
+
+
+\begin{document}
+
+\maketitle
+
+\begin{enumerate}
+\item 
+    The temperature of your skin is approximately \( \ang{35} \unit{C}\). What is the wavelength at which the peak occurs in the radiation emitted from your skin?
+    \gap 
+    The peak wavelength will occur at 
+    \begin{align*}
+         \lambda_{\rm max}T &= 2.898 \times 10^{-3}\unit{m.K}
+    \end{align*}
+    We know the temperature is \( 35C = 308 K \). Substituting, we get
+    \begin{align*}
+        \lambda_{\rm max}308K &= 2.898 \times 10^{-3}\unit{m.K} \\
+        \lambda_{\rm max} &= \frac{2.898 \times 10^{-3}}{308}\unit{m} \\
+        \lambda_{\rm max} &= 9.41 \times 10^{-6} \unit{m} \\
+   \end{align*}
+   Thus the peak wavelength is at \( 9.41 \unit{\micro\meter} \)
+\item 
+    A \( 2.0 \unit{kg} \) mass is attached to a massless spring of force constant \( k=25 \unit{N \per m} \). The spring is stretched \( 0.40 \unit{m} \) from its equilibrium position and released.
+    \begin{enumerate}
+    \item 
+        Find the total energy and frequency of oscillation according to classical
+        calculations.
+        \gap
+        We can find \( U = \frac{1}{2}25\unit{N/m}(0.40\unit{m})^2 = 2.0 \unit{J} \) and the frequency \( f = \frac{\omega}{2 \pi} = \frac{\sqrt{\frac{k}{m}}}{2 \pi} = \frac{\sqrt{(25 \unit{N/m}) / 0.2 \unit{kg} }}{2 \pi}= 0.56 \unit{Hz}\)
+    \item
+        Assume that the energy is quantized and find the quantum number, n, for the system. \\
+        we can use
+        \( E = nhf \implies n = \frac{E}{hf} \). Plugging in our known, we get \( n = \frac{2 J}{6.626\times10^{-34}\unit{Js}\cdot 0.56Hz} = 5.39 \times10^{33}\). 
+    \item 
+        How much energy would be carried away in a 1-quantum change?
+        \gap
+        \( E = hf = 6.626\times10^{-34}\unit{Js}\cdot 0.56Hz = 3.71\times10^{-34} \unit{J}\)
+    \end{enumerate}
+\item 
+    \begin{enumerate}
+    \item 
+        Use Stefan's law to calculate the total power radiated per unit area by a tungsten filament at a temperature of 3000 K. (Assume that the filament is an ideal radiator.)
+        \gap 
+        we can find the total energy by \( e_{\rm total} = 5.67 \times 10^{-8} \unit{W.m^{-2}.K^{-4}}T^4 \). Plugging our known temp in, we get
+        \begin{align*}
+            e_{\rm total} &= 5.67 \times 10^{-8} \unit{W.m^{-2}.K^{-4}}(3000)^4 \\
+            &= 4.59 \times 10^6 \unit{W.m^{-2}}
+        \end{align*}
+    \item   
+        If the tungsten filament of a lightbulb is rated at 75 W, what is the surface area of the filament? (Assume that the main energy loss is due to radiation.)
+        \gap
+        the surface area \( A \) must be equal to \( 4.59 \times 10^6 \unit{W.m^{-2}}A = 75W \implies A = \frac{75\unit{W}}{4.59 \times 10^6 \unit{W.m^{-2}}} = 1.63 \times 10^{-6}\unit{m^2}\) 
+    \end{enumerate}
+\item
+    Consider the problem of the distribution of blackbody radiation described in Figure 3.3. Note that as \( T \) increases, the wavelength \( \lambda_{\rm max} \), at which \( u_{\lambda} = (\lambda,T) \) reaches a maximum, shifts toward shorter wavelengths.
+    \begin{enumerate}
+    \item
+        Show that there is a general relationship between temperature and \( \lambda_{\rm max} \) stating that \( \lambda_{\rm max}T = \) constant (Wien's displacement law).
+        Hint: Start from Plank's Law:
+        \[ u(f,T) = \frac{8 \pi h f^3}{c^3}\left(\frac{1}{e^{\frac{hf}{K_BT}}-1}\right) \]
+        Rewrite in terms of wavelength using \( c = \lambda f \). Use
+        How do you find the peak of the curve? What slope of the curve \( \frac{du}{d\lambda} \) at the peak? Solve for \( \lambda_{\rm max} \). You will get a relationship for \( \lambda_{\rm max} \) that can be solved numerically.
+        \gap 
+        We can start by using \( c = \lambda f \), giving
+        \[ u(f,T) = \frac{8 \pi h }{\lambda^3}\left(\frac{1}{e^{\frac{hc}{K_BT\lambda}}-1}\right). \]
+        Going forward, I will write \( U = e^{hc/k_BT\lambda} \).
+        Taking  \( \frac{du}{d\lambda} \), get 
+        \begin{align*}
+            \frac{du}{d\lambda} &= \frac{-24\pi h}{\lambda^4}\left(\frac{1}{U-1}\right) + \frac{8\pi h}{\lambda^3}\left(\frac{hcU}{k_BT\lambda^2(U-1)^2}\right)
+        \end{align*}
+        We wish to find \( \lambda_{\rm max} \), so we can set \( \frac{du}{d\lambda} \) to 0 to get 
+        \begin{align*}
+            0 &= \frac{-24\pi h}{\lambda^4}\left(\frac{1}{U-1}\right) + \frac{8\pi h}{\lambda^3}\left(\frac{hcU}{k_BT\lambda^2(U-1)^2}\right) \\
+            \implies 0 &= -3\lambda \left(\frac{1}{U-1}\right) + \left(\frac{hcU}{k_BT(U-1)^2}\right) \\
+            \implies 0 &= -3\lambda + \left(\frac{hcU}{k_BT(U-1)}\right) \\
+            \implies 0 &= -3\lambda T + \left(\frac{hcU}{k_B(U-1)}\right) \\
+            \implies 3\lambda T &= \frac{hcU}{k_B(U-1)} \\
+            \implies \lambda T &= \frac{hcU}{3k_B(U-1)} \\
+            \implies \lambda T &= \frac{hce^{\frac{hc}{k_B\lambda T}}}{3k_B(e^{\frac{hc}{k_B\lambda T}} - 1)}
+        \end{align*}
+
+    \item 
+        Obtain a numerical value for this constant in \( \lambda_{\rm max}T= \) constant.
+        Hint: Use \( x = \frac{hc}{\lambda_{{\rm max} K_B T} } \). You can plot the two functions obtained in (a) and see where they intersect to find the numerical solutions.
+        \gap 
+        Thus we have two equasions and one unknown, so we can solve it numerically. We will use the substitution \( x = \frac{hc}{k_B\lambda T} \), or \( \lambda T = \frac{hc}{k_B x} \). Thus we can plot the two equasions 
+        \begin{align*}
+            \frac{hc}{k_B x} &= \frac{hce^{x}}{3k_B(e^{x} - 1)} \\
+            \frac{1}{x} &= \frac{e^{x}}{3(e^{x} - 1)} \\
+            x &= \frac{3(e^{x} - 1)}{e^{x}} \\
+            x &= 3 - \frac{3}{e^x}
+        \end{align*}
+        which yields \( x = 2.82 \). Plugging back in, we get 
+        \[ \lambda T = \frac{hc}{2.82k_B } \]
+    \end{enumerate}
+\item 
+    Light of wavelength 500 nm is incident on a metallic surface. If the stopping potential for the photoelectric effect is 0.45 V, find
+    \begin{enumerate}
+    \item 
+        the maximum energy of the emitted electrons,
+        \gap
+        the maximum kinetic energy of the electron will be \( eVs = 0.45 eV \)
+    \item
+        the work function, and 
+        \gap 
+        we can find the frequency by \( f = \frac{c}{\lambda} = (2.998 \times 10^8\unit{m})/500 \times 10^{-9}\unit{m} = 5.996 \times 10^{14} \unit{Hz}\). We thus know that \( 0.45eV = 5.996 \times 10^{14}\unit{s^{-1}} \cdot h - \phi \), thus we can find that 
+        \begin{align*}
+            \phi &= 6 \times 10^{14}\unit{s^{-1}} \cdot h - 0.45\unit{eV} \\
+            &= 6 \times 10^{14}\unit{s^{-1}} \cdot 4.136 \times 10^{-15}\unit{eV.s} - 0.45\unit{eV} \\
+            &= 2.48 eV - 0.45 eV \\
+            &= 2.03 eV
+        \end{align*}
+    \item
+        the cutoff wavelength.
+        \gap 
+        we know the cutoff frequency is going to be \( 0 = hf - \phi \)
+        which means \( hf = \phi \implies 4.136 \times 10^{-15}\unit{eV.s}f = 2.03 eV \implies f = \frac{2.03}{4.136\times10^{-15}}\unit{Hz} = 4.91 \times10^{14}\unit{Hz}\). Then we can convert to wavelength by \( \lambda = \frac{c}{f} = \frac{2.998 \times 10^8}{4.91\times10^{14}} = 6.11 \times 10^7\unit{m}= 611 \unit{nm}\)
+        
+    \end{enumerate}
+\item 
+    Figure below shows the stopping potential versus incident photon frequency for the photoelectric effect for sodium. Use these data points to find
+   
+    \begin{enumerate}
+    \item
+        the work function,
+        the work function is going to be equal to \( hf - eV_s \). At \( V_s = 0, \) we can see that \( f = 4 \times 10^{14} \unit{Hz} \), so \( \phi =  4.136 \times 10^{-15}\unit{eV.s} \cdot 4 \times 10^{14} \unit{s^{-1}} = 1.6 \unit{eV}\)
+    \item
+        the ratio \( \frac{h}{e} \), and
+        \gap
+        We know that \( 0.4 \unit{eV} = h \cdot 4 \times 10^{14}\unit{Hz} \), so we can get that  
+        \begin{align*}
+            \frac{1.6 \unit{eV}}{4 \times 10^{14}\unit{Hz}} &= h \\
+             \implies \frac{1.6 \unit{V}}{4 \times 10^{14}\unit{Hz}} &= \frac{h}{e} \\
+             &= 4 \times 10^{-15} \unit{Vs} 
+        \end{align*}
+    \item 
+        the cutoff wavelength.
+        \gap 
+        the cutoff frequency is equal to \( 4 \times 10^{14}  \unit{Hz}\), which we can convert to wavelength with \( \lambda = \frac{c}{f} = \frac{ 3 \times 10^{8}\unit{m.Hz}}{4 \times 10^{14}\unit{Hz}} = 7.5\times10^{-7}\unit{m} = 750 \unit{\nano\meter}\)
+    \end{enumerate}
+    \begin{figure}[h]
+        \includegraphics[scale=1]{homework 3.png}
+    \end{figure}
+\pagebreak
+\item
+    X-radiation from a molybdenum targe (0.626 \r{A}) is incident on a crystal with adjacent atomic planes spaced \( 4.00 \times 10^{-10} \) m apart. Find the three smallest angles at which intensity maxima occur in the diffracted beam.
+    \gap
+    we can use the equasion \( n\lambda = 2d \sin \theta \). We know that \( \lambda = 0.0626 \unit{\nano\meter} \) and that d = \( 4.00 \times 10^{-10} \unit{m} \). Thus we have 
+    \( n \cdot 0.0626 \unit{\nano\meter} = 8.00 \times 10^{-10} \unit{m} \sin \theta\). The three smallest angles are when \( n = 1,2,3 \), so we can simply solve for 
+    \begin{enumerate}[n = 1:]
+        \item 
+             \begin{align*}
+                0.0626 \unit{\nano\meter} &= 8.00 \times 10^{-10} \unit{m} \sin \theta \\
+                \implies \frac{0.0626 \unit{\nano\meter}}{8.00 \times 10^{-10} \unit{m}} &= \sin \theta \\ 
+                \implies \frac{0.0626 \unit{\nano\meter}}{.800 \unit{nm}} &= \sin \theta \\
+                \implies 0.07825 &= \sin \theta \\
+                \implies \sin^{-1}( 0.07825 ) &= \theta \\
+                &= \ang{4.49}
+             \end{align*}
+        \item 
+            \begin{align*}
+                \implies \frac{0.0626 \cdot 2 \unit{\nano\meter}}{.800 \unit{nm}} &= \sin \theta \\
+                \implies \frac{0.1252 \unit{\nano\meter}}{.800 \unit{nm}} &= \sin \theta \\
+                \implies 0.1565 &= \sin \theta \\
+                \implies \sin^{-1}( 0.1565 ) &= \theta \\
+                &= \ang{9.00}
+            \end{align*}
+         \item 
+            \begin{align*}
+                \implies \frac{0.0626 \cdot 3 \unit{\nano\meter}}{.800 \unit{nm}} &= \sin \theta \\
+                \implies \frac{0.1878 \unit{\nano\meter}}{.800 \unit{nm}} &= \sin \theta \\
+                \implies 0.23475 &= \sin \theta \\
+                \implies \sin^{-1}( 0.23475 ) &= \theta \\
+                &= \ang{13.6}
+            \end{align*}
+    \end{enumerate}
+\item
+    X-rays with an energy of 300 keV undergo Compton scattering from a target. If the scattered rays are detected at 30° relative to the incident rays, find
+    \begin{enumerate}
+    \item
+        the Compton shift at this angle,
+        \gap
+        First, let us find the wavelength of this X-ray. We know that \( E = hf = \frac{hc}{\lambda} \implies \lambda = \frac{hc}{E}\). Thus 
+        \( \lambda = \frac{4.136 \times 10^{-15} \unit{eVs} \cdot 3 \times 10^8 \unit{m/s}}{300000 eV} = 4.13 \times10^{-12}\unit{m} \). Now we can know that
+        \[ \lambda' - 4.13 \times10^{-12}\unit{m} = 0.00243 \unit{nm}(1 - \cos \ang{30}) \]
+        rewriting in terms of meters,
+        \begin{align*}
+            \lambda' - 4.13 \times10^{-12}\unit{m} &= 2.43\times10^{-12}\unit{m}(1 - \cos \ang{30}) \\
+            \implies \lambda' - 4.13 \times10^{-12}\unit{m} &= 2.43\times10^{-12}\unit{m}(0.134) \\
+            \implies \lambda' - 4.13 \times10^{-12}\unit{m} &= 3.26\times10^{-13}\unit{m} \\
+            \implies \lambda' &= 3.26\times10^{-13}\unit{m} + 4.13 \times10^{-12}\unit{m} \\
+            \implies \lambda' &= 4.456\times10^{-12}\unit{m} \\
+        \end{align*}
+        Thus the wavelength is shifted by \( 3.26\times10^{-13}\unit{m} \) to a wavelength of \( 4.456\times10^{-12}\unit{m} \)
+    \item
+        the energy of the scattered x-ray, and
+        \gap
+        \( E = \frac{hc}{\lambda} = \frac{4.136 \times 10^{-15}eVs \cdot 3 \times 10^8 \unit{m}}{4.456\times10^{-12}\unit{m}} = 278 \times 10^3 eV = 278 \unit{keV}\)
+    \item
+        the energy of the recoiling electron.
+        \gap
+        The energy of the electron is going to be the total energy minus the energy of the scattered X-ray plus the rest energy of the electron, or \( 300 \unit{keV} - 278 \unit{keV} + 511 \unit{keV} = 533 \unit{keV} \)
+    \end{enumerate}
+\item
+    Show that a photon cannot transfer all of its energy to a free electron. (Hint: Note that energy and momentum must be conserved.)
+    \begin{proof}
+        Let the energy of the photon be \( E \). We then know that the momentum must be \( \frac{E}{c} \). The electron must also have this momentum. It must also have energy equal to \( E \). But note however that for the electron,
+        \[ E^2 = p^2c^2 +m^2c^4 = (\frac{E^2}{c^2}c^2 + m^2c^4) = E^2 m^2c^4 \implies m^2c^4 = 0 \implies m = 0, \]
+        Which can't be true. Thus we have a contradiction, and the photon cannot transfer all of its energy to the electron.
+    \end{proof}
+\item
+    A photon of initial energy 0.1 MeV undergoes Compton scattering at an angle of \( \ang{60} \). Find
+    \begin{enumerate}
+    \item
+        the energy of the scattered photon,
+        \gap
+        First let us find the wavelength of the photon. We have 
+        \( E = hf = \frac{hc}{\lambda} \implies \lambda = \frac{hc}{E}\). 
+        Thus \( \lambda = \frac{4.136 \times 10^{-15}\unit{eVs} \cdot 2.998 \times 10^8{m/s}}{0.1\unit{MeV}} = 1.24 \times10^{-11} \unit{m}\).
+        Using the wavelength shift formula, we can see that 
+        \( \lambda' = \frac{h}{m_ec}(1-\cos \theta) + \lambda_0 \implies \\
+            \lambda' = \frac{4.136 \times 10^{-15}\unit{eVs}}{0.511 \unit{MeV}\cdot 2.998 \times 10^8 \unit{m/s}}(1-\cos \ang{60}) + 1.24 \times10^{-11} \unit{m} = 1.3615\times10^{-11} \unit{m}\). We can find the energy by \( E = \frac{hc}{\lambda} \implies \frac{4.136 \times 10^{-15}\unit{eVs} \cdot 2.998 \times 10^8{m/s}}{1.3615\times10^{-11} \unit{m}}
+            = 0.091 MeV\)
+    \item
+        the recoil kinetic energy of the electron, and
+        \gap
+        We thus know that \( 0.009 \unit {MeV} = \) goes into the electron, and thus it has kinetic energy of \( 0.009 \unit{MeV} \) 
+    \item
+        the recoil angle of the electron.
+        \gap
+        We know that the total momentum of the original photon is \( p = \frac{E}{c} = 0.1 \unit{MeV/c} \). We also know that the final momentum of the reflected photon is \( 0.091 \unit{MeV/c} \). Since the photon scattered at \( 60 \) degrees, we can find the \( x \) and \( y \) components of the scattered momentum by \( p_{\gamma_x} = \cos(\ang{60})0.091 \unit{MeV.c} = 0.0455 \unit{MeV/c}\) and \( p_{\gamma_y} = \sin(\ang{60})0.091 \unit{MeV.c} = 0.0788 \unit{MeV.c}\). We can thus find the \( x \) momentum of the electron by \( p_{\rm initial_x} - p_{\gamma_x} = p_{e_x} = 1\unit{MeV.c} - 0.0455\unit{MeV.c} = 0.0545\unit{MeV/c} \). Since the original photon had no vertical momentum, \( p_{\gamma_y} = -p_{e_y} = -0.0788 \unit{MeV.c}\). Thus we can find via the inverse tangent that \( \theta_e = \tan^{-1}\left(\frac{ -0.0788}{0.0545}\right) = \ang{55.3} \)
+    \end{enumerate}
+\end{enumerate}
+
+\end{document}

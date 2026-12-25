@@ -1,0 +1,215 @@
+\documentclass[12pt]{article}
+
+%basic support packages
+\usepackage{tikz}
+\usepackage{graphicx}
+\usepackage[margin=1in]{geometry}
+
+%ams packages, required, obviously
+\usepackage{amsfonts,amsmath,amssymb,amsthm}
+
+%utility packages
+\usepackage{enumerate}
+\usepackage{float}
+\usepackage{titlesec}
+\usepackage{polynom}
+\usepackage{siunitx}
+
+%rendering and graphics options
+\usepackage[T1]{fontenc}
+\usepackage{MnSymbol}
+\usepackage{mathrsfs}
+\usepackage{xcolor}
+
+%fonts:     (indented to avoid confusion; often most will be commented out)
+    %\usepackage[nomath,]{kpfonts}
+
+
+%simple set symbol shortcuts
+    \newcommand{\N}{\mathbb{N}}
+    \newcommand{\Z}{\mathbb{Z}}
+    \newcommand{\Q}{\mathbb{Q}}
+    \newcommand{\R}{\mathbb{R}}
+    \newcommand{\C}{\mathbb{C}}
+
+%quick shortcuts for certain common but annoying to typeset things
+    \newcommand{\gen}[1]{\langle #1 \rangle}
+    \newcommand{\setbuilder}[2]{\lbrace \ #1 \ \mid \ #2 \ \rbrace}
+    \newcommand{\set}[1]{\lbrace #1 \rbrace}
+    \newcommand{\st}{\text{ s.t. }}
+
+%not so simple to typeset things
+    \newcommand{\polynomial}[4]
+    {
+        #1 + #2 x + #3 x^2 + ... + #4 x^n
+    }
+    \newcommand{\indexedpolynomial}[2]
+    {
+        #1_0 + #1_1 #2 + #1_2 #2^2 + ... + #1_n #2^n
+    }
+    \newcommand{\definefunc}[3]
+    {
+        #1 \ : \ #2 \ \longrightarrow \ #3 
+    }
+    \newcommand{\definefuncspec}[5]
+    {
+        \begin{align*}
+            #1 \ : \ &#2 \ \longrightarrow \ #3 \\
+            &#4 \longmapsto #5
+        \end{align*}
+    }
+    \newcommand{\matrixtwo}[4]
+    {
+        \begin{pmatrix}
+            #1 & #2 \\
+            #3 & #4
+        \end{pmatrix}
+    }
+% Notation tools
+    \newcommand{\note}[2]
+    {
+        \underset{\text{#2}}{\underbrace{#1}}
+    }
+    \newcommand{\overnote}[2]
+    {
+        \overset{\text{#2}}{\overbrace{#1}}
+    }
+    \newcommand{\gap}{\vspace{.5cm} \\}
+
+
+%set color for use in VScode. Comment out for export
+\definecolor{bg}{RGB}{39,39,57}
+\definecolor{txt}{RGB}{251,246,254}
+
+%       ╔═════════════════════╗
+%       ║                     ║
+%       ║ Comment out for B&W ║
+%       ║          |          ║
+%       ║          V          ║
+%       ╚═════════════════════╝
+
+%   \pagecolor{bg} \color{txt}
+
+
+
+
+%    ╔════════════════════════════╗
+%    ║                            ║
+%    ║ REMEMBER TO CHANGE THESE!! ║
+%    ║             |              ║
+%    ║             V              ║
+%    ╚════════════════════════════╝
+
+\title{Intro to Analysis: Week 1 Homework}    
+\author{Lilly More Imboden}
+\date{Jan 17, 2025}      
+
+%    ╔════════════════════════════╗
+%    ║             Ʌ              ║
+%    ║             |              ║
+%    ║ REMEMBER TO CHANGE THESE!! ║
+%    ║                            ║
+%    ╚════════════════════════════╝
+
+
+\begin{document}
+
+\maketitle
+\titleformat{\section}
+  {\centering\Large\bfseries} % format
+  {}% label
+  {0pt} % sep
+  {\Large}  
+\section*{1.3}
+\subsection*{(2b)}
+    \( 7^n - 1 \) is divisible by \( 3 \) for all \( n \in \N \).
+    \begin{proof}
+        We will first prove the base case where \( n = 1 \). We have
+        \[ 7^1 - 1 = 7 - 1 = 6 \]
+        Which is a multiple of \( 3 \), so the base case holds. For the inductive step, assume the inductive hypothesis
+        \[ 7^k - 1 = j \cdot 3, \text{ for some } k \in \N, \ j \in \Z. \]
+        We can then show that
+        \begin{align*}
+            7^k - 1 = j \cdot 3 \implies 7^k + (6\cdot 7^k) - 1 &= (j\cdot 3) + (6 \cdot 7^k) \\
+            \implies (7 \cdot 7^k) - 1 &= 3(j + (3 \cdot 7^k)) \\
+            \implies 7^{k+1} - 1 &= 3(j + (3 \cdot 7^k)) \\
+        \end{align*}
+        Which shows \( 7^{k+1} - 1  \) is a multiple of \( 3 \). Thus by the principle of mathematical induction, we have showed \( 7^n - 1 \) is divisible by \( 3 \) for all \( n \in \N \).
+    \end{proof}
+ \subsection*{(3a)}
+    \( 1 + 3n \leq 4^n \) for all \( n \in \N \).
+    \begin{proof}
+        We must first prove the base case of \( n = 1 \), which is
+        \[ 1 + 3(1) = 1 + 3 = 4 = 4^1 \leq 4^1, \]
+        So the base case holds.
+        For the inductive step, assume the inductive hypothesis that 
+        \[ 1 + 3k \leq 4^k \text{ for some } k \in \N.  \]
+        Then we can show
+        \begin{align*}
+            1 + 3k \leq 4^k \implies 1 + 3k + 3 &\leq 4^k + 3 \\
+            \implies 1 + 3(k+1) &\leq 4^k + 3 \\
+            \implies 1 + 3(k+1) &\leq 4^k + 4 \\
+            \implies 1 + 3(k+1) &\leq 4^k + 4^k = 2(4^k) \\
+            \implies 1 + 3(k+1) &\leq 4(4^k) = 4^{k+1}
+        \end{align*}
+        Which shows given \( 1 + 3k \leq 4^k \), \( 1 + 3(k+1) \leq 4^{k+1} \). Thus by the principle of mathematical induction, \( 1 + 3n \leq 4^n \) for all \( n \in \N \).
+    \end{proof}
+\subsection*{(4)}
+    Given a real number \( a \neq 1 \), prove that 
+    \[ 1 + a + a^2 + \cdots + a^n = \frac{1 - a^{n+1}}{1-a} \ \text{for all } n \in \N \]
+    \begin{proof}
+        For the sake of clarity, we will rewrite the proposition as \( \sum_{i=0}^n a^i = \frac{1 - a^{n+1}}{1-a} \). We must prove the base case, that is, when \( n = 1 \). This is the statement 
+        \( 1 + a = \frac{1 - a^{1 + 1}}{1 - a} \). This can be simplified,
+        \begin{align*}
+            1 + a &= \frac{1 - a^{1 + 1}}{1 - a} \\
+            &= \frac{1 - a^{2}}{1 - a} \\
+            &= \frac{(1 + a)(1-a)}{1 - a} \\
+            &= 1 + a \text{ for } a \neq 1
+        \end{align*}
+        Which shows the base case holds. There is a small ambiguity of if the case \( 1 = \frac{1 - a^{0 + 1}}{1 - a} \) is included for this problem. It does, in any case, simplify to \( 1 = \frac{1 - a}{1 - a} = 1 \), so even if it is included, the base case still holds. For the inductive step, assume \[ \sum_{i=0}^k a^i = \frac{1 - a^{k+1}}{1-a}, \text{ for some } k \in \N. \]
+        We can show
+        \begin{align*}
+            \sum_{i=0}^k a^i = \frac{1 - a^{k+1}}{1-a} &\implies \sum_{i=0}^{k+1} a^i = \frac{1 - a^{k+1}}{1-a} + a^{k+1}. \\
+            &\implies \sum_{i=0}^{k+1} a^i = \frac{1 - a^{k+1}}{1-a} + \frac{(1-a)(a^{k+1})}{1-a} \\
+            &\implies \sum_{i=0}^{k+1} a^i = \frac{1 - a^{k+1}}{1-a} + \frac{a^{k+1} - a^{k+2}}{1-a}. \\ 
+            &\implies \sum_{i=0}^{k+1} a^i = \frac{1 - a^{k+1} + a^{k+1} - a^{k+2}}{1-a}\\
+            &\implies \sum_{i=0}^{k+1} a^i = \frac{1 - a^{k+2}}{1-a}\\
+        \end{align*}
+        Thus by the principle of mathematical induction, Given a real number \( a \neq 1 \), \( 1 + a + a^2 + \cdots + a^n = \frac{1 - a^{n+1}}{1-a} \ \text{for all } n \in \N \).
+    \end{proof}
+\subsection*{(6)}
+    let \( a \geq -1 \). Prove by induction that
+    \[ (1 + a)^n \geq 1 + na \ \text{for all } n \in \N \]
+    \begin{proof}
+        We must show the base case holds, meaning we must check if \( (1 + a)^1 \geq 1 + 1(a) \) is a true statement. This simplifies to \( (1 + a) \geq 1 + a \), which is true. We now show the inductive step holds, so assume the inductive hypothesis of 
+        \[ (1 + a)^k \geq 1 + ka, \text{ for some } k \in \N. \]
+        Note that \( k \geq 1 \) and \( a^2 \geq 0 \), so \( ka^2 \geq 0 \).
+        We can show that
+        \begin{align*}
+            (1 + a)^k \geq 1 + ka &\implies (1+a)(1 + a)^k \geq (1+a)(1 + ka) \\
+            &\implies (1 + a)^{k+1} \geq 1 + ka + a + ka^2\\
+            &\implies (1 + a)^{k+1} \geq 1 + (k+1)a + ka^2 \geq 1 + (k+1)a \\
+            &\implies (1 + a)^{k+1} \geq 1 + (k+1)a
+        \end{align*}
+        So by the PMI, for \( a \in \R, \ a \geq -1 \), \( (1 + a)^n \geq 1 + na \ \text{for all } n \in \N \)
+    \end{proof}
+\section*{1.4}
+\subsection*{(10)}
+    let \( x,y,z \in \R \). Prove the following statements:
+    \begin{enumerate}[(a)]
+        \item if \( 0 \leq x \leq \epsilon  \) for all \( \epsilon \geq 0 \), then \( x = 0 \). 
+        \begin{proof}
+            Assume for sake of contradiction that \( x > 0 \). Thus choose \( \epsilon = \frac{x}{2} \). This implies \( x \leq \frac{x}{2} \) for \( x > 0 \), which is a contradiction. Thus \( x \not{>} 0 \), and by the statement, \( x \not{<} \) 0, so \( x = 0 \).
+        \end{proof}
+        \item The following are equivalent:
+        \begin{enumerate}[(i)]
+            \item \( y \leq z \). 
+            \item \( y < z + \epsilon \) for all \( \epsilon > 0 \).
+        \end{enumerate}
+        \begin{proof}
+            We will first show that (i) \( \implies \) (ii). Assuming (i) is true, let \( \epsilon > 0 \) be arbitrary. Then 
+            \( y \leq z \implies y < z + \epsilon \). \\
+            Next, to show (ii) \( \implies \) (i), for the sake of contradiction, assume \( y > z \). Then choose \( \epsilon = y - z \). Then we have the statement \( y < z + (y - z) \implies y < y\), which is a contradiction, Thus \( y \leq z \).
+        \end{proof}
+    \end{enumerate}
+\end{document}

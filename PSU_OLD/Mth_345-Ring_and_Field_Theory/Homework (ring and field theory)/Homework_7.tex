@@ -1,0 +1,224 @@
+\documentclass[12pt]{article}
+
+%basic support packages
+\usepackage{tikz}
+\usepackage{graphicx}
+\usepackage[margin=1in]{geometry}
+
+%ams packages, required, obviously
+\usepackage{amsfonts,amsmath,amssymb,amsthm}
+
+%utility packages
+\usepackage{enumerate}
+\usepackage{float}
+\usepackage{titlesec}
+\usepackage{polynom}
+
+%rendering and graphics options
+\usepackage[T1]{fontenc}
+\usepackage{MnSymbol}
+\usepackage{mathrsfs}
+\usepackage{xcolor}
+
+%fonts:     (indented to avoid confusion; often most will be commented out)
+\usepackage[nomath,]{kpfonts}
+
+%set color for use in VScode. Comment out for export
+\definecolor{bg}{RGB}{39,39,57}
+\definecolor{txt}{RGB}{251,246,254}
+
+
+%       ╔═════════════════════╗
+%       ║                     ║
+%       ║ Comment out for B&W ║
+%       ║          |          ║
+%       ║          V          ║
+%       ╚═════════════════════╝
+
+
+  \pagecolor{bg} \color{txt}
+
+
+
+%simple set symbol shortcuts
+    \newcommand{\N}{\mathbb{N}}
+    \newcommand{\Z}{\mathbb{Z}}
+    \newcommand{\Q}{\mathbb{Q}}
+    \newcommand{\R}{\mathbb{R}}
+    \newcommand{\C}{\mathbb{C}}
+
+%quick shortcuts for certain common but annoying to typeset things
+    \newcommand{\gen}[1]{\langle #1 \rangle}
+    \newcommand{\setbuilder}[2]{\lbrace \ #1 \ \mid \ #2 \ \rbrace}
+    \newcommand{\set}[1]{\lbrace #1 \rbrace}
+    \newcommand{\st}{\text{ s.t. }}
+
+%not so simple to typeset things
+    \newcommand{\polynomial}[4]
+    {
+        #1 + #2 x + #3 x^2 + ... + #4 x^n
+    }
+    \newcommand{\indexedpolynomial}[2]
+    {
+        #1_0 + #1_1 #2 + #1_2 #2^2 + ... + #1_n #2^n
+    }
+    \newcommand{\definefunc}[3]
+    {
+        #1 \ : \ #2 \ \longrightarrow \ #3 
+    }
+    \newcommand{\definefuncspec}[5]
+    {
+        \begin{align*}
+            #1 \ : \ &#2 \ \longrightarrow \ #3 \\
+            &#4 \longmapsto #5
+        \end{align*}
+    }
+    \newcommand{\matrixtwo}[4]
+    {
+        \begin{pmatrix}
+            #1 & #2 \\
+            #3 & #4
+        \end{pmatrix}
+    }
+
+
+%    ╔════════════════════════════╗
+%    ║                            ║
+%    ║ REMEMBER TO CHANGE THESE!! ║
+%    ║             |              ║
+%    ║             V              ║
+%    ╚════════════════════════════╝
+
+\title{Week 7 Homework}    
+\author{Lilly More Imboden}
+\date{June 9, 2024}      
+
+%    ╔════════════════════════════╗
+%    ║             Ʌ              ║
+%    ║             |              ║
+%    ║ REMEMBER TO CHANGE THESE!! ║
+%    ║                            ║
+%    ╚════════════════════════════╝
+
+
+
+%                        ██▓▓                    ███▓▓░         
+%                     █████▓▓▓                  █████▓▓▓▓       
+%                   ░██████▓▓▒                 ███████▓▓▓▓      
+%                  ████████▓▓                  ████████▓▓▓      
+%                  ██████████                 █████████▓▓▓▒     
+%                 ██████████  ▒▓████████▓▒▒   ████████▓▓▓█      
+%                 █████████████████████████████████████▓▓█      
+%                 ████▓   ███████████████████████████████       
+%                 ██░      █████████        ▓████████████       
+%                 █        ████████          ▒██████████        
+%                █▒       ████████           ░███▓▓▓▓██         
+%              ▒██        ███████            ░█▓▓▓▓▓▓██         
+%             ███▒       ████████            ▒▓▓▓▓▓▓▓▓█         
+%            ███░     ██████████           ▓▓▓▓▓▓▓▓▓▓▓█        
+%             ██████████▒   ▒▓███▓        ░▓▓▓▓▓▓▓▓▓▓▒▒█        
+%             █████▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▒▒▒▒▒▓       
+%              ███▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▒▒▒▒▒█       
+%                ██▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▒▒▒▒▒▒▒▒▓       
+%                 ███▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▒▒▒▒▒▒▒▒▒▒▒▒▒▒▓       
+%                  ████▓▓▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▓       
+%                 ████▓▓▓▓▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▓       
+%               ██████▓▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒       
+%               ▓███████▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒       
+%              ▒██████▓▓▓▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒       
+%             ▒▓▓▓▓▓▓▓▓▓▓▓▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒░░░░░░▒        
+%            ▒▓▓▓▓▓▓▓▓▓▓▓▓▓▒▒▒▒▒▒▒▒▒▒▒▒▒▒░░░░░░░░░░░░▒▒        
+%           ▒▓▓▓▓▓▓▓▓▓▓▓▓▒▒▒▒▒▒▒▒▒▒▒▒░░░░░░░░░░░░░░░░▒▒         
+%         ░▓▓▓▓▓▓▓▓▓▓▓▒▒▒▒▒▒▒▒▒▒▒░░░░░░░░░░░░░░░░░░░▒▒             
+%	┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+%	┃  ███████╗██╗     ██╗   ██╗ ██████╗  ██████╗ █████╗ ████████╗ ┃
+%	┃  ██╔════╝██║     ██║   ██║██╔════╝ ██╔════╝██╔══██╗╚══██╔══╝ ┃
+%	┃  ███████╗██║     ██║   ██║██║  ███╗██║     ███████║   ██║    ┃
+%	┃  ╚════██║██║     ██║   ██║██║   ██║██║     ██╔══██║   ██║    ┃
+%	┃  ███████║███████╗╚██████╔╝╚██████╔╝╚██████╗██║  ██║   ██║    ┃
+%	┃  ╚══════╝╚══════╝ ╚═════╝  ╚═════╝  ╚═════╝╚═╝  ╚═╝   ╚═╝    ┃
+%	┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛
+%               .  . .-. .-. . .   .-. .-. .  . .-.
+%               |\/| |-|  |  |-|    |   |  |\/| |- 
+%               '  ` ` '  '  ' `    '  `-' '  ` `-' 
+
+
+\begin{document}
+
+\maketitle
+
+%Homework numbering formatting
+\titleformat{\section}
+  {\centering\Large\bfseries} % format
+  {}% label
+  {0pt} % sep
+  {\Large}  
+
+%chapter section
+\section*{Chapter 29}
+
+%Individual problem section (useful for navigating)
+\subsection*{(A3)}
+if \( a = \sqrt{1 + \sqrt[3]{2}}, \) show that \( \set{ 1, 2^{\frac{1}{3}}, 2^{\frac{2}{3}}, a, 2^{\frac{1}{3}}a, 2^{\frac{2}{3}}a }\) is a basis for \( \Q(a) \) over \( \Q \). Describe the elements of \( \Q(a) \).
+\begin{proof}
+    To find the minimal polynomial for \( a \) over \( \Q \), 
+    \begin{align*}
+        a = \sqrt{1 + \sqrt[3]{2}} &\implies a^2 = 1 + \sqrt[3]{2} \\
+        &\implies a^2 - 1 = \sqrt[3]{2} \\
+        &\implies (a^2 -1)^3 = 2 \\
+        &\implies a^6 -3a^4 + 3a^2 - 1 = 2 \\
+        &\implies a^6 -3a^4 + 3a^2 - 3 = 0
+    \end{align*}
+    and by Eisenstein's with \( p = 3 \), \( a^6 -3a^4 + 3a^2 - 3 \) is irreducible over \( \Q \), so it is the minimal polynomial for \( a \) over \( \Q \). Since this is a degree 6 polynomial, the basis for \( \Q(a) \) over \( \Q \) will have 6 elements, and they will look like \( \set{1,a,a^2,a^3,a^4,a^5} \). with a little algebra, we can see that \\
+    \( a^2 = 1 + 2^{\frac{1}{3}} \) \\
+    \( a^3 = \sqrt{1 + 2^{\frac{1}{3}}} + 2^{\frac{1}{3}} \sqrt{1 + 2^{\frac{1}{3}}} = a + 2^{\frac{1}{3}}a \) \\
+    \( a^4 = 1 + 2(2^{\frac{1}{3}}) + 2^{\frac{2}{3}} = a^2 + 2^{\frac{2}{3}}\) \\
+    \( a^5 = \sqrt{1 + 2^{\frac{1}{3}}} + 2 (2^{\frac{1}{3}}) \sqrt{1 + 2^{\frac{1}{3}}} + 2^{\frac{2}{3}} \sqrt{1 + 2^{\frac{1}{3}}} = 
+    a + 2(2^{\frac{1}{3}}a) + 2^{\frac{2}{3}}a\) \\
+    However, note that each of these elements is a linear combination of the elements \( \set{ 1, 2^{\frac{1}{3}}, 2^{\frac{2}{3}}, a, 2^{\frac{1}{3}}a, 2^{\frac{2}{3}}a }\) This is a linearly independent set of vectors (show this?), and in fact is a spanning set, since we can form each basis vector with this set. Thus it is a basis for \( \Q(a) \) over \( \Q \). Each element of \( \Q(a) \) will look like \( \alpha + \beta2^{\frac{1}{3}} + \gamma2^{\frac{2}{3}} + \delta a + \epsilon2^{\frac{1}{3}}a + \zeta2^{\frac{2}{3}}a \) for some \( \alpha, \beta, \gamma, \delta, \epsilon, \zeta \in \Q \)
+\end{proof}
+
+\subsection*{(A4)}
+Find a basis for \( \Q(\sqrt{2} + \sqrt[3]{4}) \) over \( \Q \), and describe the elements of \( \Q(\sqrt{2} + \sqrt[3]{4}) \)
+\begin{proof}   
+    let \( c = \sqrt{2} + \sqrt[3]{4} \). Let \( \Q(c) \) be the smallest field containing \( c \). \\
+   \begin{align*}
+        (c - \sqrt{2}) &= \sqrt[3]{4} \\ 
+        (c - \sqrt{2})^3 &= \sqrt[3]{4}^3 \\ 
+        c^3 - 3\sqrt{2}c^2 + 6c - 2\sqrt{2} &= 4 \\
+        -3c^2\sqrt{2} - 2\sqrt{2} &= -c^3 -6c +4 \\
+        \sqrt{2}( -3c^2 - 2) &= -c^3 -6c +4 \\
+        \sqrt{2}&= (-c^3 -6c +4)( -3c^2 - 2)^{-1} \in \Q(c), \\
+        c - \sqrt{2} &= \sqrt[3]{4} \in \Q(c)
+   \end{align*}
+   Since \( \sqrt{2}, \sqrt[3]{4} \) are in \( \Q(c) \), \( \Q(\sqrt{2}, \sqrt[3]{4}) \subseteq \Q(c) \). Since \( \sqrt{2}, \sqrt[3]{4} \) are in \( \Q(\sqrt{2}, \sqrt[3]{4}) \), \( c \in \Q(\sqrt{2}, \sqrt[3]{4}) \). Thus \( \Q(\sqrt{2}, \sqrt[3]{4}) \subseteq \Q(c)\), thus we can conclude \( \Q(c) = \Q(\sqrt{2}, \sqrt[3]{4}) \). Furthermore, the minimal polynomial for \( \sqrt{2} \) over \( \Q \) is \( x^2 - 2 \), which is degree 2, and the minimal polynomial for \( \sqrt[3]{4} \) is \( x^3 - 4 \), which is of degree 3, so \( \Q(c) \) is of degree 6. it will have a basis \( \set{1,\sqrt{2},\sqrt[3]{4}, \sqrt{2}\sqrt[3]{4}, 4^{\frac{2}{3}},\sqrt{2}4^{\frac{2}{3}}} \)
+\end{proof}
+
+\subsection*{(D4)}
+Suppose \( a,b \in K \) are algebraic over \( F \) with degrees \( m \) and \( n \), where \( m \) and \( n \) are relatively prime. Then:
+\begin{enumerate}[(a)]
+    \item \( F(a,b) \) is degree \( mn \) over \( F \)
+    \item \( F(a) \cap F(b) = F \)
+\end{enumerate}
+\begin{proof}
+    \begin{enumerate}[(a)]
+       \item \( [F(a) : F] = m, [F(b) : F] = n \). We have  \( F(a) \subset F(a,b), F(b) \subset F(a,b) \).\begin{align*}
+            [F(a,b) : F] &= [F(a,b) : F(a)][F(a) : F] \\
+            &= [F(a,b):F(a)]m \\
+            &= [F(a,b) : F(b)][F(b) : F] \\
+            &= [F(a,b) : F(b)]n
+        \end{align*}
+        Thus \( [F(a,b) : F] = qmn \geq mn\), for some \( q \in \Z_+\), since \( m,n \) are relatively prime. \\
+        Since \( F(a) \) over \( F \) has basis \(\mathcal{A} =  \set{1,a,\ldots,a^{m-1}} \) and \( F(b) \) over \( F \) has basis \( \mathcal{B} = \set{1,b,\ldots,b^{n-1}} \), \( F(a,b) \) will have basis \( \mathcal{C} = \setbuilder{a_ib_j}{a_i \in \mathcal{A}, b_j \in \mathcal{B}, 0\leq i \leq m-1, 0 \leq j \leq n -1 } \) will have size \( \leq mn \). Thus \( mn \leq [F(a,b) : F] \leq mn \implies [F(a,b) : F] = mn \) \\
+        \item Note that since \( F(a) \cap F(b) \subset F(a), F(a) \cap F(b) \subset F(b)\),
+        we can say that
+         \begin{align*}
+            m &= [F(a): F]  \\
+            &= [F(a) : F(a) \cap F(b)][F(a) \cap F(b) : F], \\
+            n &= [F(b) : F] \\
+            &= [F(b) : F(a) \cap F(b)][F(a) \cap F(b) : F]
+         \end{align*}
+         In other words, \( m \) and \( n \) divide \( [F(a) \cap F(b) : F ] \), but since \( m \) and \( n \) are coprime, the only number they can both divide is 1, thus \( [F(a) \cap F(b): F] = 1 \implies F(a) \cap F(b) = F \).
+    \end{enumerate}
+\end{proof}
+\end{document}

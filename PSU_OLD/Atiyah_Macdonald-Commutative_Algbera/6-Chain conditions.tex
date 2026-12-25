@@ -1,0 +1,177 @@
+\documentclass[12pt]{article}
+
+%basic support packages
+\usepackage{tikz}
+\usepackage{quiver}
+\usepackage{graphicx}
+\usepackage[margin=1in]{geometry}
+
+%ams packages, required, obviously
+\usepackage{amsfonts,amsmath,amssymb,amsthm}
+
+%utility packages
+\usepackage{enumerate}
+\usepackage{float}
+\usepackage{titlesec}
+\usepackage{polynom}
+\usepackage{siunitx}
+\usepackage[normalem]{ulem}
+%rendering and graphics options
+\usepackage[T1]{fontenc}
+\usepackage{tcolorbox}
+% \usepackage{MnSymbol}
+\usepackage{mathrsfs}
+\usepackage{xcolor}
+
+%fonts:     (indented to avoid confusion; often most will be commented out)
+    %\usepackage[nomath,]{kpfonts}
+
+
+%simple set symbol shortcuts
+    \newcommand{\N}{\mathbb{N}}
+    \newcommand{\Z}{\mathbb{Z}}
+    \newcommand{\Q}{\mathbb{Q}}
+    \newcommand{\R}{\mathbb{R}}
+    \newcommand{\C}{\mathbb{C}}
+    \newcommand{\m}{\mathfrak{m}}
+    \newcommand{\p}{\mathfrak{p}}
+    \newcommand{\f}[1]{\mathfrak{#1}}
+    \newcommand{\spec}{\mathrm{Spec} \, }
+
+%quick shortcuts for certain common but annoying to typeset things
+    \newcommand{\gen}[1]{\langle #1 \rangle}
+    \newcommand{\id}{\mathrm{id}}
+    \newcommand{\setbuilder}[2]{\lbrace \ #1 \ \mid \ #2 \ \rbrace}
+    \newcommand{\set}[1]{\lbrace #1 \rbrace}
+    \newcommand{\st}{\text{ s.t. }}
+    \newcommand{\coker}{\text{coker}}
+    \newcommand{\im}{\text{im}}
+
+%not so simple to typeset things
+    \newcommand{\polynomial}[4]
+    {
+        #1 + #2 x + #3 x^2 + ... + #4 x^n
+    }
+    \newcommand{\indexedpolynomial}[2]
+    {
+        #1_0 + #1_1 #2 + #1_2 #2^2 + ... + #1_n #2^n
+    }
+    \newcommand{\definefunc}[3]
+    {
+        #1  :  #2  \longrightarrow  #3 
+    }
+    \newcommand{\definefuncspec}[5]
+    {
+        \begin{align*}
+            #1 \ : \ &#2 \ \longrightarrow \ #3 \\
+            &#4 \longmapsto #5
+        \end{align*}
+    }
+    \newcommand{\matrixtwo}[4]
+    {
+        \begin{pmatrix}
+            #1 & #2 \\
+            #3 & #4
+        \end{pmatrix}
+    }
+% Notation tools
+    \newcommand{\note}[2]
+    {
+        \underset{\text{#2}}{\underbrace{#1}}
+    }
+    \newcommand{\overnote}[2]
+    {
+        \overset{\text{#2}}{\overbrace{#1}}
+    }
+    \newcommand{\gap}{\vspace{.5cm} \\}
+
+
+%set color for use in VScode. Comment out for export
+\definecolor{bg}{RGB}{39,39,57}
+\definecolor{txt}{RGB}{251,246,254}
+
+%       ╔═════════════════════╗
+%       ║                     ║
+%       ║ Comment out for B&W ║
+%       ║          |          ║
+%       ║          V          ║
+%       ╚═════════════════════╝
+
+   \pagecolor{bg} \color{txt}
+
+
+
+
+%    ╔════════════════════════════╗
+%    ║                            ║
+%    ║ REMEMBER TO CHANGE THESE!! ║
+%    ║             |              ║
+%    ║             V              ║kz
+%    ╚════════════════════════════╝
+
+\title{Intro to Analysis: week \# homework}    
+\author{Lilly More Imboden}
+\date{}      
+
+%    ╔════════════════════════════╗
+%    ║             Ʌ              ║
+%    ║             |              ║
+%    ║ REMEMBER TO CHANGE THESE!! ║
+%    ║                            ║
+%    ╚════════════════════════════╝
+
+\newtcolorbox{boxthm}{colback=green!5!bg, coltext = white,
+colframe=green!75!black,fonttitle=\bfseries,
+title={Theorem},attach title to upper={: \ },coltitle=white}
+\newtcolorbox{boxdef}{colback=blue!5!bg,
+colframe=blue!75!black, coltext=white, fonttitle=\bfseries,
+title={Definition},attach title to upper={: \ },coltitle=white}
+\newtcolorbox{boxlem}{colback=violet!10!bg,
+colframe=violet!80!white, coltext=white, fonttitle=\bfseries,
+title={Lemma},attach title to upper={: \ },coltitle=white}
+\newtcolorbox{boxexample}{colback=orange!5!bg,
+colframe=orange!75!black, coltext=white, fonttitle=\bfseries,
+title={Example},attach title to upper={: \ },coltitle=white}
+
+\begin{document}
+%Homework numbering formatting
+\titleformat{\section}
+  {\centering\Large\bfseries} % format
+  {}% label
+  {0pt} % sep
+  {\Large}  
+\section*{Chain conditions}
+\subsection*{1)}
+Let \( M \) be a Noetherian \( A \)-module and \( \definefunc{u}{M}{M} \) be an \( A \)-module homomorphism. 
+\begin{enumerate}[i)]
+    \item If \( u \) is surjective, then \( u \) is an isomorphism.
+    \begin{proof}
+        First, note that \( \ker(u^i) \subseteq \ker(u^{i+1}) \), where \( u^i \) is the composition of \( u \) with itself \( i \) times. This is because if \( k \in \ker(u^i), u^{i+1}(k) = u(u^i(k)) = u(0) = 0\). This gives us a nested ascending chain \( \ker(u) \subseteq \ker(u^2) \subseteq \cdots \). Since \( M \) is Noetherian, we know that there must be some \( n \) such that \( \ker(u^n) = ker(u^{n+1}) \) for all \( i \). Let \( a_1 \in kz\ker(u) \). Assuming \( u \) is surjective, choose \( a_2 \) such that \( u(a_2) = a_1 \). Then \( a_2 \in \ker(u^2) \). We can continue this, finding that \( a_i \in \ker(u^i) \). But notice that \( a_{n+1} \in \ker(u^{n+1}) \), and so \( a_{n+1} \in \ker(u^{n}) \). Then we unpack to find \(0 = u^{n}(a_{n+1}) = u^{n-1}(a_{n}) = \ldots = u(a_2) = a_1\), so \( \ker(u) = \set{0} \), meaning \( u \) is injective, and thus an isomorphism.
+    \end{proof}
+    \item If \( M \) is Artinian and \( u \) is injective, then \( u \) is an isomorphism. 
+    \begin{proof}
+        
+    \end{proof}
+\end{enumerate}
+\subsection*{2)}
+Let \( M \) be an \( A \)-module. If every non-empty set of finitely generated submodules of \( M \) has a maximal element, then \( M \) is Noetherian.
+\begin{proof}
+    We want to show that either every submodule of \( M \) is finitely generated, or that every sequence of submodules must be stationary. I think the former might be easier. Could I let \( N \) be some submodule and show that it must be reached by some finitely generated module?
+
+\end{proof}
+\subsection*{4)}
+Let \( M \) be a Noetherian \( A \)-module and let \( \f{a} \) be the annihilator of \( M \) in \( A \). Prove that \( A/\f{a} \) is a Noetherian ring
+\begin{proof}
+    We know \( \f{a}M = 0 \), we can view \( M \) as an \( A/\f{a} \) Module (which is still Noetherian)
+    % We can view \( M \) as an \( A/\f{a} \) module by setting \( \overline{a}m = am \) (this is mentioned in chapter 2). Clearly \( M \) is still Noetherian as an \( A/\f{a} \) module since if any submodule is finitely generated by \( \set{x_i} \) as an \( A \)-module, it will clearly be as an \( A/\f{a} \) module, and so \( M \) is Noetherian. Let \( \set{\f{a}_i} \) be an ascending chain of ideals in \( A/\f{a} \). We then have that \( \set{\f{a}_iM} \) is an ascending chain of submodules of \( M \), and so this chain must be stationary for some \( n \). \\
+    % Suppose \( A/\f{a} \) is not noetherian. Then for every \( \f{a}_i \), \( i \geq n \), we have \( \f{a}_i \subsetneq \f{a}_{i+1} \), \( \f{a}_iM = \f{a}_{i+1}M \). This means that there is some \( a_{i+1} \in  \f{a}_{i+1}, \ a_{i+1} \notin \f{a}_i\) and further that \( a_{i+1}m \in \f{a}_iM \) for all \( m \in M \). We know that \( \f{a}_iM \) is finitely generated, so perhaps we can use that fact to prove this? by extending farther than whatever degree it is? \\
+    % Let \( \f{a}_iM \) be generated by \( \set{x_i}_1^k \). Let \( m \in M \). We have \( a_{n+k+1}m \in \f{a}_{n+k}M \), so \( a_{n+k+1}m = b \)
+\end{proof}
+\subsection*{5)}
+A topological space \( X \) is said to be Noetherian if the open subsets of \( X \) satisfy the ascending chain condition. Since closed subsets are complements of open subsets, it comes to the same thing to say the closed subsets satisfy the D.C.C. Show that if \( X \) is Noetherian, then every subspace of \( X \) is Noetherian, and \( X \) is compact
+\begin{proof}
+    Let \( Y \subset X \). Let \( \set{U_i} \) be an ascending chain of subsets in \( Y \). Then each \( U_i = V_i \cap Y \), for some \( V_i \subset X \). If \( U_i \subset U_{i+1} \), then clearly \( V_i \subset V_{i+1} \), so we have an ascending chain \( \set{V_i} \) in \( X \). Thus this chain is stationary for some \( n \), and therefore so is the chain \( \set{U_i} \), since intersection preserves equality of sets. \\
+    Let \( \set{U_i} \) be an open cover of \( X \). We have that \( U_1 \subset U_1 \cup U_2 \subset \ldots \subset \bigcup_{i \in I} U_i \), so we have that this chain is stationary for some finite \( n \). This is a cover of \( X \) since for any \( x \in X \), \( x \in U_j \) for some \( j \) and thus \( \bigcup_{i=0}^n U_i = \bigcup_{i=0}^j U_i \), thus \( x \in  \bigcup_{i=0}^n U_i \) and so \( \set{U_i}_0^n \) cover \( X \). 
+    My only concern here is that \( \set{U_i} \) isn't necessairly ordered. With the AoC/well ordering theorem we can just give an ordering to the set, but without it I'm not sure how to approach this. testing
+\end{proof}
+\end{document}

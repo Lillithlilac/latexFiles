@@ -1,0 +1,208 @@
+\documentclass[12pt]{article}
+
+%basic support packages
+\usepackage{tikz}
+\usepackage{graphicx}
+\usepackage[margin=1in]{geometry}
+
+%ams packages, required, obviously
+\usepackage{amsfonts,amsmath,amssymb,amsthm}
+
+%utility packages
+\usepackage{enumerate}
+\usepackage{float}
+\usepackage{titlesec}
+\usepackage{polynom}
+
+%rendering and graphics options
+\usepackage[T1]{fontenc}
+\usepackage{MnSymbol}
+\usepackage{mathrsfs}
+\usepackage{xcolor}
+
+%fonts:     (indented to avoid confusion; often most will be commented out)
+    %\usepackage[nomath,]{kpfonts}
+
+%simple set symbol shortcuts
+    \newcommand{\N}{\mathbb{N}}
+    \newcommand{\Z}{\mathbb{Z}}
+    \newcommand{\Q}{\mathbb{Q}}
+    \newcommand{\R}{\mathbb{R}}
+    \newcommand{\C}{\mathbb{C}}
+
+%quick shortcuts for certain common but annoying to typeset things
+    \newcommand{\gen}[1]{\langle #1 \rangle}
+    \newcommand{\setbuilder}[2]{\lbrace \ #1 \ \mid \ #2 \ \rbrace}
+    \newcommand{\set}[1]{\lbrace #1 \rbrace}
+    \newcommand{\st}{\text{ s.t. }}
+
+%not so simple to typeset things
+    \newcommand{\polynomial}[4]
+    {
+        #1 + #2 x + #3 x^2 + ... + #4 x^n
+    }
+    \newcommand{\indexedpolynomial}[2]
+    {
+        #1_0 + #1_1 #2 + #1_2 #2^2 + ... + #1_n #2^n
+    }
+    \newcommand{\definefunc}[3]
+    {
+        #1 \ : \ #2 \ \longrightarrow \ #3 
+    }
+    \newcommand{\definefuncspec}[5]
+    {
+        \begin{align*}
+            #1 \ : \ &#2 \ \longrightarrow \ #3 \\
+            &#4 \longmapsto #5
+        \end{align*}
+    }
+    \newcommand{\matrixtwo}[4]
+    {
+        \begin{pmatrix}
+            #1 & #2 \\
+            #3 & #4
+        \end{pmatrix}
+    }
+% Notation tools
+    \newcommand{\note}[2]
+    {
+        \underset{\text{#2}}{\underbrace{#1}}
+    }
+    \newcommand{\overnote}[2]
+    {
+        \overset{\text{#2}}{\overbrace{#1}}
+    }
+    \newcommand{\gap}{\vspace{.5cm} \\}
+
+
+%set color for use in VScode.
+\definecolor{bg}{RGB}{39,39,57}
+\definecolor{txt}{RGB}{251,246,254}
+
+%       ╔═════════════════════╗
+%       ║                     ║
+%       ║ Comment out for B&W ║
+%       ║          |          ║
+%       ║          V          ║
+%       ╚═════════════════════╝
+
+%  \pagecolor{bg} \color{txt}
+
+
+
+%    ╔════════════════════════════╗
+%    ║                            ║
+%    ║ REMEMBER TO CHANGE THESE!! ║
+%    ║             |              ║
+%    ║             V              ║
+%    ╚════════════════════════════╝
+
+\title{Modern Physics: Week 2 Homework}    
+\author{Lilly}
+\date{Oct 16th, 2024}      
+
+%    ╔════════════════════════════╗
+%    ║             Ʌ              ║
+%    ║             |              ║
+%    ║ REMEMBER TO CHANGE THESE!! ║
+%    ║                            ║
+%    ╚════════════════════════════╝
+
+
+\begin{document}
+
+\maketitle
+
+\begin{enumerate}
+    \item 
+        Because mass is a measure of energy, can we conclude that the mass of a compressed spring is greater than the mass of the same spring when it is not compressed?
+        \gap
+        Yes, because the spring will have more energy and by \( E=mc^2\), we know that the more energy something has, the more mass it has.
+    \item
+        Calculate the momentum of a proton moving with a speed of a. 0.01c, b. 0.5c, c. 0.9c. d. convert the answers (a)-(c) to MeV/c
+        \gap
+        the momentum of a proton is \( 1.673 \cdot 10^{-27} \) \, kg. 
+        \begin{enumerate}[a.]
+        \item we can find the momentum by \( p = mu\gamma = 1.673 \cdot 10^{-27} kg \cdot 3 \times 10^{6}m/s \cdot \frac{1}{1 - 0.01^2} = \\ 5.019\times10^{-21}{\rm \, kg \, m/s}\)
+        \item \( p = mu\gamma = 1.673 \cdot 10^{-27} kg \cdot 1.5 \times 10^{8}m/s \cdot \frac{1}{1 - 0.5^2} = \\ 2.898 \times10^{-19}{\rm \, kg \, m/s}\)
+        \item \(p = mu\gamma = 1.673 \cdot 10^{-27} kg \cdot 2.7 \times 10^{8}m/s \cdot \frac{1}{1 - 0.9^2} =  \\1.036 \times10^{-18}{\rm \, kg \, m/s}\)
+        \item 542 MeV/C, 9.39 MeV/C, 1939 MeV/C
+        \end{enumerate}
+    \item
+        Recall that the magnetic force on a charge \( q \) moving with velocity \( u \) in a magnetic field \( B \) is equal to \( F_B = qu \times B \) If a charged particle moves in a circular orbit with a fixed speed \( u \) in the presence of a constant magnetic field, use the relativistic
+        form of Newton's second law to show that the frequency of its orbital motion is
+        \[ f = \frac{ qB }{ 2 \pi m } \left( 1 - \frac{ v^2 }{ c^2 } \right)^{\frac{ 1 }{ 2 }} \]
+        Compare this with the non-relativistic frequency: \\
+        \( f = \frac{ qB }{ 2 \pi m } \) which is independent of \( v \). What happens to the frequency as the particles speed up?
+        \gap 
+        Let us first consider that we wish to find the acceleration, which is given by \( F = \frac{md(u \gamma)}{dt} \). Since the speed u is fixed, \( \gamma \) is a constant with respect to time and can be pulled out, giving \( F = m \gamma \frac{du}{dt} = ma \gamma\). Thus we can write \( a = \frac{qu \times B}{m \gamma} \). to find the frequency of its orbital rotation, we know that the formula is \( a = \frac{u^2}{r} \), and we know \( f = \frac{u}{2 \pi r} \). we can get \( \frac{u}{r} = 2 pi f \) Thus we can substitute to get \( a = u f 2 \pi \). Thus we can get 
+        \(  u f 2 \pi = \frac{qu \times B}{m \gamma} \). Finally, we solve for f and get  
+        \[  f  = \frac{qB}{2 \pi m \gamma}, \] as desired. compared to the non-relativistic frequency, this is dependant on \( u \) since \( \gamma \) depends on \( u \). As the particles speed up, \( \gamma \) approaches infinity, so the frequency decreases.
+    \item 
+        A proton moves at a speed of \( 0.95c \). Calculate its
+        \begin{enumerate}
+            \item rest energy \\
+            We can use the equasion \( E = mc^2\gamma \) to find the energy of a particle. At rest, gamma is just one, so \( E = mc^2 \).
+            Thus we can find that \( E = 1.67 \times 10^{-27}kg \cdot (3 \times 10^8 m/s)^2 = \\\)
+            \( 1.5 \cdot 10^{-10} \, {\rm J} \)
+            \item total energy, and \\
+            for total energy, we simply can multiply the rest energy by gamma, which here is equal to \( \frac{1}{\sqrt{1-(.95)^2}}=3.2, \) so the total energy is: \\
+            \( 4.8 \cdot 10^{-10} \, {\rm J} \)
+            \item kinetic energy \\
+            We can simply subtract the rest energy from the kinetic energy to find: \\
+            \( 3.3 \cdot 10^{-10} \, {\rm J}\)
+        \end{enumerate}
+    \item
+        A proton in a high-energy accelerator is given a kinetic energy of 50
+        GeV. Determine the
+        \begin{enumerate}
+            \item Momentum and \\
+            We can find momentum with \( E^2 = p^2c^2 + (mc^2)^2 \). We already found its rest energy, which I will convert to MeV, so we have 
+            \begin{align*}
+                (50GeV)^2 &= p^2c^2 +  (0.94 GeV)^2 \\
+                \implies 2500 GeV^2 - 0.88 GeV^2 &= p^2c^2 \\
+                \approx 2500 GeV^2 &= p^2c^2 \\
+                \implies 50 GeV = pc \\
+                \implies p = 50 GeV/c \approx 2.7 \times 10^{-17} {\rm \, kg \, m/s}
+            \end{align*}
+            \item Speed of the proton. \\
+            We know that \( p = mu\gamma \). If we expand, we see \( p = \frac{mu}{\sqrt{1 - u^2/c^2}} \). We can solve for u,
+            \begin{align*}
+                p &= \frac{mu}{\sqrt{1 - u^2/c^2}} \\
+                \implies \frac{p}{u} &= \frac{m}{\sqrt{1 - u^2/c^2}} \\
+                \implies \frac{p^2}{u^2} &= \frac{m^2}{1 - u^2/c^2} \\
+                \implies \frac{p^2}{u^2}(1- u^2/c^2) &= m^2 \\
+                \implies \frac{p^2}{u^2} - \frac{p^2}{c^2} &= m^2 \\
+                \implies \frac{p^2}{u^2} &= m^2 + \frac{p^2}{c^2} \\
+                \implies \frac{1}{u^2} &= \frac{m^2}{p^2} + \frac{1}{c^2} \\
+                \implies u^2 &= \frac{1}{\frac{m^2}{p^2} + \frac{1}{c^2}} \\
+                \implies u &= \sqrt{\frac{1}{\frac{m^2}{p^2} + \frac{1}{c^2}}}. 
+            \end{align*}
+            pluggin in our known variables, we get 0.9998c
+        \end{enumerate}
+    \item 
+        Consider the decay \\
+        \( ^{ 55 }_{ 24 }{ \rm Cr } \rightarrow ^{ 55 }_{ 25 }{ \rm Mn } + e^- \), where \( e^- \) is an electron. the \( ^{ 55 }_{ 24 }{ \rm Cr } \) nucleus has a mass of 54.9279u and the \( ^{ 55 }_{ 25 }{ \rm Mn } \)  nucleus has a mass of 54.9244u.
+        \begin{enumerate}
+            \item Calculate the mass difference in MeV.
+            \gap
+            The mass difference is \( 54.9279u - 54.9244u = 0.0035u \). 
+            Using \( e = mc^2,\) we get \(5.2 \times 10^{-13}J = 3.3 MeV \)
+            \item What is the maximum kinetic energy of the emitted electron?
+            \gap
+            3.3 MeV
+        \end{enumerate}
+    \item
+        An electron having kinetic energy \( K=1.000 \)MeV makes a head-on collision with a positron at rest. (A positron is an antimatter particle that has the same mass as the electron but opposite charge.) In the collision the two particles annihilate each other and are replaced by two \( \gamma \) rays of equal energy, each traveling at equal angles \( \theta \) with the electron's direction of motion. (Gamma rays are massless particles of electromagnetic radiation having energy E=pc.) \\
+        Find the energy \( E \), momentum \( p \), and angle of emission \( \theta \) of the \( \gamma \) rays. 
+        \vspace{.5cm} \\
+        First, let us identify some quantities. 
+        We know the mass of an electron (and a positron) is \( 0.511 \) MeV. The total energy of the system \( E_{\rm total} \) is therefor \( 2.022 \) MeV. The total energy of the electron is its mass plus its kinetic energy which is \( 1.511 MeV \) The momentum of the electron can be found from \( E^2 = p^2c^2 + (mc^2)^2 \) which implies \( (1.511^2 MeV^2 = p^2c^2 + (.511 MeV)^2 \implies pc = \sqrt{(1.511 Mev)^2 - (.511 MeV)^2} = .142 MeV \). Thus the total momentum in the \( x \) direction, which I will write \( p_x \), is \( 1.42 MeV \). \\
+        We know that momentum in the x direction must be conserved, so each photon must have momentum in the \( x \) direction of \( \frac{p_x}{2} \). Thus each photon will have an \( x \) component of \( 0.710 MeV/c \). The total momentum for each photon must be \( 1.011 MeV/c \). the length of momentum vector, thus, will be \( 1.011 \). We can thus find the angle by \[ \theta = \cos^{-1} \left( \frac{0.710}{1.011} \right) = 0.792\]
+        which converted into silly degrees is \( 45.4^{\circ}\). 
+        Thus, we can find our answers of: \\
+        \( \gamma \) ray energy: 1.011 MeV \\
+        \( \gamma \) ray momentum: 0.710 MeV/c \\
+        \( \gamma \) ray angle: \( 45.4^{\circ} \)  
+\end{enumerate}
+\end{document}

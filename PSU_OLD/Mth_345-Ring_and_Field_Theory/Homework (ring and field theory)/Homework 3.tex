@@ -1,0 +1,202 @@
+\documentclass[12pt]{article}
+
+%basic support packages
+\usepackage{graphicx}
+\usepackage[margin=1in]{geometry}
+
+%ams packages, required, obviously
+\usepackage{amsfonts,amsmath,amssymb,amsthm}
+
+%utility packages
+\usepackage{enumerate}
+\usepackage{float}
+\usepackage{titlesec}
+\usepackage{polynom}
+
+%rendering and graphics options
+\usepackage[T1]{fontenc}
+\usepackage{MnSymbol}
+\usepackage{mathrsfs}
+\usepackage{xcolor}
+%fonts:     (indented to avoid confusion; often most will be commented out)
+    \usepackage[nomath,]{kpfonts}
+
+%set color for use in VScode. Comment out for export
+\definecolor{bg}{HTML}{272739}
+\definecolor{txt}{HTML}{FFFFFF}
+
+%_______________________________________
+%                                       |
+%     comment out for black & white     | 
+%                   |                   |
+%                   V                   |
+%_______________________________________|
+
+\pagecolor{bg} \color{txt}
+
+
+
+%set theory and group theory typsetting shorthand
+\newcommand{\gen}[1]{\langle #1 \rangle}
+\newcommand{\setbuilder}[2]{\left \{ \ #1 \ \mid \ #2 \ \right \}}
+\newcommand{\definefunc}[3]
+{
+     #1 \ : \ #2 \ \longrightarrow \ #3 
+}
+\newcommand{\definefuncspec}[5]
+{
+    \begin{align*}
+        #1 \ : \ &#2 \ \longrightarrow \ #3 \\
+        &#4 \longmapsto #5
+    \end{align*}
+}
+\newcommand{\set}[1]{\lbrace #1 \rbrace}
+\newcommand{\st}{\text{ s.t. }}
+
+%matrix shortcut(s)
+\newcommand{\matrixtwo}[4]
+{
+    \left( 
+    \begin{matrix}
+        #1 & #2 \\
+        #3 & #4
+    \end{matrix}
+    \right)
+}
+%polynomial typsetting shortcuts
+\newcommand{\polynomial}[4]{#1 + #2 x + #3 x^2 + ... + #4 x^n}
+\newcommand{\indexedpolynomial}[2]{#1_0 + #1_1 #2 + #1_2 #2^2 + ... + #1_n #2^n}
+
+%Symbol shorthands
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+
+%amsthm options
+\newtheorem{lem}{Lemma}
+\newtheorem{cor}{Corollary}
+
+\theoremstyle{definition}
+    \newtheorem{definition}{Definition}
+
+%title
+\title{Week 3 Homework}
+\author{Lilly Yael More Imboden}
+\date{May 2, 2024}
+
+\begin{document}
+
+\maketitle
+
+%Homework numbering formatting
+\titleformat{\section}
+  {\centering\Large\bfseries} % format
+  {}% label
+  {0pt} % sep
+  {\Large}  
+
+\section*{Chapter 20}
+    \subsection*{A5}
+        Let \(A\) be a finite integral domain. \\
+        If there are distinct nonzero elements \(a\) and \(b\) in \(a\) such that \(125 \cdot a = 125 \cdot b\), then \(A\) has characteristic 5.
+    \begin{proof}
+            Note that \(125 = 5^3\), so 
+            \begin{align*}
+                125 a = 125 b &\implies 5^3a = 5^3b \\
+                &\implies 5^3a - 5^3b = 0 \\
+                &\implies (5^3 \cdot 1)(a-b) = 0
+            \end{align*}
+            We are given \(a \neq b\), so \(a-b \neq 0\). Since \(A\) is an integral domain, \(5^3 = 0\). Since the characteristic has to be a prime number, and the characteristic must be a factor of \(5^3\), it must be 5.
+        \end{proof}
+        
+    \subsection*{E4}
+        If \(A\) has characteristic \(p\), then the function \(f(a) = a^p \) is a homomorphism from \(A\) to \(A\).
+    \begin{proof}
+            (I assume \(p \neq 0\), since \(0^0\) is undefined, at least I think so) For the other cases,\\
+            Suppose \(a, b \in A\). let \(c = ab\)
+            \begin{align*}
+                f(a + b) &= (a + b)^p \\
+                &= a^p + b^p \hspace{2cm} \text{By theorem } 3\\
+                &= f(a) + f(b),
+            \end{align*}
+            and
+            \begin{align*}
+                f(ab) &= (ab)^p \\
+                &= (ab)\cdot (ab) \cdot \ _{\text{p times}} \cdot (ab) \\
+                &= (a)(a)  _{\text{p times}} (a) (b)(b) _{\text{p times}}(b) &&\text{Because \(A\) is commutative}\\
+                &= a^p(b^p) \\
+                &=f(a)f(b),
+            \end{align*}
+            so \(f\) is a ring homomorphism.
+        \end{proof}
+        
+    \subsection*{F2}
+        Prove that if \(A\) is a finite field of characteristic \(p\), the function \(f(a) = a^p \) is an automorphism of \(A\).
+        \begin{proof}
+            Since all fields are integral domains, we have shown in \(E4\) that \(f\) is a homomorphism. All that is left is to show that it is bijective.
+            To show \(f\) is injective, suppose \( a \in \ker(f)\), i.e. 
+            \[a^p = 0\]
+            Since fields have no zero divisors, \(a^p = 0 \implies a = 0  \)
+            so \(\ker(f) = \{ 0 \}\), and thus \(f\) is injective. \\
+            Let \(n = |A|\). Since \(f\) is injective, every element in the domain must map to a unique element in the codomian. Since these sets are the same size, every element in the codomain must be mapped to, thus \(f\) is also surjective.
+            Now we can conclude \(f\) is an isomorphism from \(A \rightarrow A\), in other words, \(f\) is an automorphism.
+        \end{proof}    
+
+\section*{Chapter 22}
+    \subsection*{A5}
+        If \(c \divides a\) and \(c \divides b\) then \(c \divides (ax + by)\) for all \(x,y \in \Z\).
+    \begin{proof}
+            We are given \(c \divides a\) and \(c \divides b\). In other, words for some \(mn \in \Z\),
+            \[a = m(c) \text{ and } b = n(c) \]
+            so
+            \begin{align*}
+                a = (mc) &\implies a(x) = m(c)(x), \\
+                b = (nc) &\implies b(y) = n(c)(y), \\
+                &\implies a(x) + b(y) = m(c)(x) + n(c)(y) \\
+                &\implies ax + by = c(mn+xy)
+            \end{align*}
+            so \(c \divides (ax + by)\)
+        \end{proof}
+    
+    \subsection*{C1}
+        \((a,b,c,d,e \in \Z)\)
+        If there are integers \(r\) and \(s\) such that \(ra + sb = 1\), then \( a\)
+        and \( b \) are relatively prime.
+    \begin{proof}
+            Suppose that the \(\gcd(a,b) = x\). Then clearly \(x \divides b\) and \(x \divides b\). By \(A5\), \(x \divides ra + sb\). We are given \(ra + sb = 1\), so \(x \divides 1\), and the only possibility here is \(x = \gcd ( a,b) = \pm 1\). In other words, \(a,b\) are relatively prime.
+        \end{proof}
+    \subsection*{C2}
+        If \(\gcd(a, c) = 1\) and \(c \divides ab\), then \(c \divides b\).
+    \begin{proof}
+            We are given \(ab = x(c)\) for some \(x \in \Z\). Further more, we know that for some \(\lambda_1, \lambda_2 \in \Z\), \(c\lambda_1 + a\lambda_2 = 1\) because \(\gcd(a, c) = 1\). Note that 
+            \begin{align*}
+                c\lambda_1 + a\lambda_2 = 1 &\implies b(c\lambda_1 + a\lambda_2) = b(1) \\
+                &\implies bc\lambda_1 + ba\lambda_2 = b \\
+                &\implies bc\lambda_1 + xc\lambda_2 = b \\
+                &\implies c(b\lambda_1 + x\lambda_2) = b \\
+                &\implies c \divides b
+            \end{align*}
+        \end{proof}
+
+\section*{Chapter 24}
+    \subsection*{A7}
+        For what values of \(n\) is \(x^2 + 1\) a factor of \(x^5 + 5x + 6\) in \( \Z_n[x]\)?
+    \begin{proof}
+            In \(\R\), we can see that 
+                \vspace{.5cm}
+                \[\polylongdiv{x^5 + 5x + 6}{x^2 + 1}\]
+                \vspace{.5cm} \\
+            Thus \((x^2 + 1)(x^3- x) + (6x + 6) = x^5 + 5x + 6\).
+            In other words, \(x^2 + 1\) divides \(x^5 + 5x + 6\) when \((6x + 6) = 0\)
+            This is only true in \(\Z_2, \ \Z_3, \ \Z_6\) (when \(n = \set{2,3,6}\)).
+        \end{proof}
+        
+    \subsection*{C7}
+        Give all the ways of factoring \(x^2\) into polynomials of degree \(1\) in \(\Z_9[x] \); in \(\Z_5[x]\). Explain the difference in behavior.
+    \begin{proof}
+        in \(\Z_5[x]\), \(x^2 = ax(bx) = abx^2 \implies ab = 1\) The cases where this is true are (represented by ordered pairs where the first entry is \(a\) and the second is \(b\)) : \(\set{(1,1),(2,3),(3,2),(4,4)}\). Really, this boils down to saying every nonzero element of \(\Z_5\) has a multiplicative inverse, which follows because \(5\) is prime and thus \(\Z_5\) is a field. \\
+        Now, in \( \Z_9[x]\), \(x^2 = ax(bx) = abx^2 \implies ab = 1\). The cases where this is true are (represented the same way) : \( \set{ (1,1)(2,5),(4,7),(5,2),(7,4),(8,8) }\). The only pairs that don't yield one are those which have an element that is a multiple of \(3\). This is because \(\Z_9\) is not a field and has elements that are zero divisors, meaning they don't have multiplicative inverses. 
+        \end{proof}
+        
+
+\end{document}

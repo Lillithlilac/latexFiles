@@ -1,0 +1,2381 @@
+\documentclass[11pt]{article}
+
+%basic support packages
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.8}
+\usepackage{graphicx}
+\usepackage[margin=1in]{geometry}
+\usepackage{comment}
+
+%ams packages, required, obviously
+\usepackage{amsfonts,amsmath,amssymb,amsthm}
+
+%utility packages
+\usepackage{enumerate}
+\usepackage{float}
+\usepackage{titlesec}
+\usepackage{polynom}
+\usepackage{siunitx}
+
+%rendering and graphics options
+\usepackage[T1]{fontenc}
+\usepackage{tcolorbox}
+% \usepackage{MnSymbol}
+\usepackage{mathrsfs}
+\usepackage{xcolor}
+
+%fonts:     (indented to avoid confusion; often most will be commented out)
+    %\usepackage[nomath,]{kpfonts}
+
+
+%simple set symbol shortcuts
+    \newcommand{\N}{\mathbb{N}}
+    \newcommand{\Z}{\mathbb{Z}}
+    \newcommand{\Q}{\mathbb{Q}}
+    \newcommand{\R}{\mathbb{R}}
+    \newcommand{\C}{\mathbb{C}}
+
+%quick shortcuts for certain common but annoying to typeset things
+    \newcommand{\gen}[1]{\langle #1 \rangle}
+    \newcommand{\setbuilder}[2]{\lbrace \ #1 \ \mid \ #2 \ \rbrace}
+    \newcommand{\set}[1]{\lbrace #1 \rbrace}
+    \newcommand{\st}{\text{ s.t. }}
+    \newcommand{\lap}{\mathcal{L}}
+
+%not so simple to typeset things
+    \newcommand{\polynomial}[4]
+    {
+        #1 + #2 x + #3 x^2 + ... + #4 x^n
+    }
+    \newcommand{\indexedpolynomial}[2]
+    {
+        #1_0 + #1_1 #2 + #1_2 #2^2 + ... + #1_n #2^n
+    }
+    \newcommand{\definefunc}[3]
+    {
+        #1 \ : \ #2 \ \longrightarrow \ #3 
+    }
+    \newcommand{\definefuncspec}[5]
+    {
+        \begin{align*}
+            #1 \ : \ &#2 \ \longrightarrow \ #3 \\
+            &#4 \longmapsto #5
+        \end{align*}
+    }
+    \newcommand{\matrixtwo}[4]
+    {
+        \begin{pmatrix}
+            #1 & #2 \\
+            #3 & #4
+        \end{pmatrix}
+    }
+% Notation tools
+    \newcommand{\note}[2]
+    {
+        \underset{\text{#2}}{\underbrace{#1}}
+    }
+    \newcommand{\overnote}[2]
+    {
+        \overset{\text{#2}}{\overbrace{#1}}
+    }
+    \newcommand{\gap}{\vspace{.5cm} \\}
+
+
+%set color for use in VScode. Comment out for export
+% \definecolor{bg}{RGB}{39,39,57}
+% \definecolor{txt}{RGB}{251,246,254}
+\definecolor{bg}{RGB}{255,255,255}
+\definecolor{txt}{RGB}{0,0,0}
+
+%       ╔═════════════════════╗
+%       ║                     ║
+%       ║ Comment out for B&W ║
+%       ║          |          ║
+%       ║          V          ║
+%       ╚═════════════════════╝
+
+  \pagecolor{bg} \color{txt}
+
+
+
+
+%    ╔════════════════════════════╗
+%    ║                            ║
+%    ║ REMEMBER TO CHANGE THESE!! ║
+%    ║             |              ║
+%    ║             V              ║
+%    ╚════════════════════════════╝
+
+\title{Math 256 Homework 2}    
+\author{Lilly More Imboden}
+\date{6/11/2024}     
+
+%    ╔════════════════════════════╗
+%    ║             Ʌ              ║
+%    ║             |              ║
+%    ║ REMEMBER TO CHANGE THESE!! ║
+%    ║                            ║
+%    ╚════════════════════════════╝
+
+\newtcolorbox{boxthm}{colback=green!5!bg, coltext = white,
+colframe=green!75!black,fonttitle=\bfseries,
+title={Theorem},attach title to upper={: \ },coltitle=white}
+\newtcolorbox{boxdef}{colback=blue!5!bg,
+colframe=blue!75!black, coltext=white, fonttitle=\bfseries,
+title={Definition},attach title to upper={: \ },coltitle=white}
+\newtcolorbox{boxlem}{colback=violet!10!bg,
+colframe=violet!80!white, coltext=white, fonttitle=\bfseries,
+title={Lemma},attach title to upper={: \ },coltitle=white}
+\newtcolorbox{boxexample}{colback=orange!5!bg,
+colframe=orange!75!black, coltext=white, fonttitle=\bfseries,
+title={Example},attach title to upper={: \ },coltitle=white}
+\newtcbox{\solution}{colback=green!5!bg,
+colframe=green!75!bg, coltext=txt,tikznode, center}
+
+
+\newif\iffinal
+\finaltrue
+\begin{document}
+
+\maketitle
+\maketitle
+\titleformat{\section}
+  {\centering\Large\bfseries} % format
+  {}% label
+  {0pt} % sep
+  {\Large}  
+  \begin{align*}
+\end{align*}
+\pgfplotsset{ % Define a common style, so we don't repeat ourselves
+    Lilly/.style={
+        width=0.6\textwidth, % Overall width of the plot
+        axis equal image, % Unit vectors for both axes have the same length
+        view={0}{90}, % We need to use "3D" plots, but we set the view so we look at them from straight up
+        xmin=0, xmax=1.1, % Axis limits
+        ymin=0, ymax=1.1,
+        domain=0:1, y domain=0:1, % Domain over which to evaluate the functions
+        xtick={0,0.5,1}, ytick={0,0.5,1}, % Tick marks
+        samples=5, % How many arrows?
+        cycle list={    % Plot styles
+                gray,
+                quiver={
+                    u={1}, v={f(x)}, % End points of the arrows
+                    scale arrows=0.075,
+                    every arrow/.append style={
+                        -latex % Arrow tip
+                    },
+                }\\
+                red, samples=31, smooth, thick, no markers, domain=0:1.1\\ % The plot style for the function
+        }
+    }
+}
+
+\section{4.1}  
+\subsection*{17} 
+\( x' = y, \ y' = -x \). We can find that \( x'' = y' \) so \( x'' = -x \). This has characteristic equation \( r^2 + 1 = 0 \) which has the solution \( (r-i)(r+i) \). This has corresponding solution \( x(t) = e^0(c_1\cos(t) + c_2\sin(t)) = c_1\cos(t) + c_2\sin(t) \). thus \( y(t) = x'(t) = -c_1\sin(t) + c_2\cos(t) \). we have \( x^2 + y^2 = (c_1\cos(t) + c_2\sin(t))^2 + (-c_1\sin(t) + c_2\cos(t))^2 = c_1^2\cos(t)^2 + 2c_1c_2\cos(t)\sin(t) + c_2^2\sin(t)^2 +c_1^2\sin(t)^2 - 2c_1c_2\sin(t)\cos(t) + c_2^2\cos(t)^2 = c_1^2(\cos(t)^2) + \sin(t)^2) + c_2^2(\cos(t)^2) + \sin(t)^2) + (2c_1c_2\sin(t)\cos(t) - 2c_1c_2\sin(t)\cos(t)) = c_1^2 + c_2^2 \). Thus they follow a circular trajectory
+\iffinal
+    \[ \begin{tikzpicture}
+    \begin{axis}[
+    domain=-3:3, 
+    view={0}{90},
+    title={$\displaystyle x' = y, \ y' = -x $},
+    xmin=-3.25,
+    xmax=3.25,
+    ymin=-3.25,
+    ymax=3.25,
+    zmin=-3,
+    zmax=3,
+    ytick={-3,-2,-1,0,1,2,3},
+    axis x line=center,
+    axis y line=center,
+    axis z line=center,
+    after end axis/.code={
+        \path (axis cs:0,0) 
+            node [anchor=north east] {0};
+        }
+    ]
+    \addplot3[gray, quiver={u={y/((x^2 + y^2)^(1/2))}, v={-x/((x^2 + y^2)^(1/2))}, scale arrows=0.15}, -{Stealth[width=2pt,length=2pt]},samples=16,domain=-3:3] {0};
+    \addplot[thick,cyan, samples=50, thick, no markers, domain=0:2*pi] ({cos(deg(x))},{sin(deg(x))});
+    \addplot[thick,red, samples=50, thick, no markers, domain=0:2*pi] ({2*cos(deg(x))},{2*sin(deg(x))});
+    \addplot[thick,orange, samples=50, thick, no markers, domain=0:2*pi] ({3*cos(deg(x))},{3*sin(deg(x))});
+    \end{axis}
+    \end{tikzpicture} \]
+\fi
+\subsection*{19}
+\( x' = -2y, \ y' = 2x; \ x(0) = 1, \ y(0) = 0 \). We have \( x'' = -2y' \) so \( x'' = -4x \). This has the characteristic equation \( r^2 + 4 = 0 \) which has solution \( (r + 2i)(r-2i) \). This has solution \( x(t) = c_1\cos(2t) + c_2\sin(2t)  \). Therefore \( y(t) = -\frac{x'(t)}{2} = -\frac{-2c_1\sin(2t) + 2c_2\cos(2t)}{2} = c_1\sin(2t) - c_2\cos(2t)\) This will again have a circular graph for the same reasons, as follows (though with different orientation) 
+\iffinal
+    \[ \begin{tikzpicture}
+    \begin{axis}[
+    domain=-3:3, 
+    view={0}{90},
+    title={$\displaystyle x' = -2y, \ y' = 2x $},
+    xmin=-3.25,
+    xmax=3.25,
+    ymin=-3.25,
+    ymax=3.25,
+    zmin=-3,
+    zmax=3,
+    ytick={-3,-2,-1,0,1,2,3},
+    axis x line=center,
+    axis y line=center,
+    axis z line=center,
+    after end axis/.code={
+        \path (axis cs:0,0) 
+            node [anchor=north east] {0};
+        }
+    ]
+    \addplot3[gray, quiver={u={(-2*y)/((4*x^2 + 4*y^2)^(1/2))}, v={(2*x)/((4*x^2 + 4*y^2)^(1/2))}, scale arrows=0.15}, -{Stealth[width=2pt,length=2pt]},samples=16,domain=-3:3] {0};
+    \addplot[thick,cyan, samples=50, thick, no markers, domain=0:2*pi] ({cos(deg(x))},{sin(deg(x))});
+    \addplot[thick,red, samples=50, thick, no markers, domain=0:2*pi] ({2*cos(deg(x))},{2*sin(deg(x))});
+    \addplot[thick,orange, samples=50, thick, no markers, domain=0:2*pi] ({3*cos(deg(x))},{3*sin(deg(x))});
+    \end{axis}
+    \end{tikzpicture} \]
+\fi
+\subsection*{21} 
+\( x' = \frac{1}{2}y, \ y' = -8x \). We have \( x'' = \frac{1}{2}y' = -4x \) which has the same characteristic equation \( r^2 + 4r \), which again has the same solution for \( x(t) \), that is \( x(t) = c_1\cos(2t) + c_2\sin(2t) \). Here \( y(t) = 2x'(t) = - 4c_1\sin(2t) + 4c_2\cos(2t) \) We therefore have 
+\iffinal
+\[ \begin{tikzpicture}
+    \begin{axis}[
+    trig format plots=rad,
+    domain=-3:3, 
+    view={0}{90},
+    title={$\displaystyle x' = \frac{1}{2}y, \ y' = -8x $},
+    xmin=-3.25,
+    xmax=3.25,
+    ymin=-9.75,
+    ymax=9.75,
+    zmin=-3,
+    zmax=3,
+    ytick={-9,-6,-3,0,3,6,9},
+    axis x line=center,
+    axis y line=center,
+    axis z line=center,
+    xlabel style={below right},
+    ylabel style={above left},
+    axis x line=center,
+    axis y line=center,
+    axis z line=center,
+    after end axis/.code={
+        \path (axis cs:0,0) 
+            node [anchor=north east] {0};
+        }
+    ]
+    \addplot3[gray, quiver={u={y/(2*(64*x^2 + (y^2)/2)^(1/2))}, v={(-24*x)/((64*x^2 + (y^2)/2)^(1/2))}, scale arrows=0.15}, -{Stealth[width=2pt,length=2pt]},samples=16,domain=-3:3, domain y = -9:9] {0};
+    \addplot [thick,domain=0:2*pi,samples=50, cyan]({0.7*cos(2*x) + 0.7*sin(2*x)},{(0.7*(-4)*cos(2*x) + 0.7*4*sin(2*x))});
+    \addplot [thick,domain=0:2*pi,samples=50, red]({cos(2*x) + sin(2*x)},{((-4)*cos(2*x) + 4*sin(2*x))});
+    \addplot [thick,domain=0:2*pi,samples=50, orange]({1.3*cos(2*x) + 1.3*sin(2*x)},{(1.3*(-4)*cos(2*x) + 1.3*4*sin(2*x))});
+    \end{axis}
+\end{tikzpicture} \]
+\fi
+\subsection*{23} 
+\( x' = y, \ y' = 6x - y; \ x(0) = 1, \ y(0) = 2 \). We have \( x'' = 6x - y = 6x - x' \) which has characteristic equation \( r^2 + r -6 = 0 \), which factors to \( (r+3)(r-2) \), so we have the equation \( x(t) = c_1e^{2x} + c_2e^{-3x} \). Thus \( y = x' = 2c_1e^{2x} - 3c_2e^{-3x} \). We also have that \( x(0) = 1 \) so \( 1 = c_1 + c_2 \) and \( y(0) = 2 \) so \( 2 = 2c_1 - 3c_2 \). We then have \( c_1 = 1 - c_2 \), so \( 2 = 2- 2c_2 - 3c_2 \) so \( c_2 = 0 \) and thus \( c_1 = 1 \). We thus have the curve \( P(t) = (e^{2t}, 2e^{2t}) \). The specific curve will be marked in orage, while other curves will be marked in shades of blue
+\iffinal
+    \[ \begin{tikzpicture}
+        \begin{axis}[
+        trig format plots=rad,
+        domain=-3:3, 
+        view={0}{90},
+        title={$\displaystyle x' = \frac{1}{2}y, \ y' = -8x $},
+        xmin=-3.25,
+        xmax=3.25,
+        ymin=-3.25,
+        ymax=3.25,
+        zmin=-3,
+        zmax=3,
+        xtick={-3,-2,-1,0,1,2,3},
+        ytick={-3,-2,-1,0,1,2,3},
+        axis x line=center,
+        axis y line=center,
+        axis z line=center,
+        after end axis/.code={
+        \path (axis cs:0,0) 
+            node [anchor=north east] {0};
+        }
+        ]
+        \addplot3[gray, quiver={u={y/((2*y^2 + 6*x^2 - 6*x*y)^(1/2))}, v={(6*x - y)/((2*y^2 + 6*x^2 - 6*x*y)^(1/2))}, scale arrows=0.1}, -{Stealth[width=2pt,length=2pt]},samples=16,domain=-3:3, domain y = -3:3] {0};
+         \addplot [thick,domain=-10:1,samples=50, orange!50!red]({exp(2*x)},{2*exp(2*x)});
+         \addplot [thick,domain=-1:1,samples=50, cyan]({exp(2*x) + exp(-3*x)},{2*exp(2*x)-3*exp(-3*x)});
+         \addplot [thick,domain=-1:1,samples=50, cyan]({-exp(2*x) - exp(-3*x)},{-2*exp(2*x) + 3*exp(-3*x)});
+         \addplot [thick,domain=-1:1,samples=50, cyan]({ 0.2*exp(2*x) -0.2*exp(-3*x)},{0.4*exp(2*x) +0.6*exp(-3*x))});
+         \addplot [thick,domain=-1:1,samples=50, cyan]({ -0.2*exp(2*x) +0.2*exp(-3*x)},{-0.4*exp(2*x) - 0.6*exp(-3*x))});
+         \addplot [thick,domain=-1:1,samples=50, cyan]({ -0.3*exp(2*x) -0.2*exp(-3*x)},{-0.6*exp(2*x) + 0.4*exp(-3*x))});
+         \addplot [thick,domain=-1:1,samples=50, cyan]({ 0.3*exp(2*x) + 0.2*exp(-3*x)},{0.6*exp(2*x) - 0.4*exp(-3*x))});
+        % \addplot [domain=0:2*pi,samples=50, red]({cos(2*x) + sin(2*x)},{((-4)*cos(2*x) + 4*sin(2*x))});
+        % \addplot [domain=0:2*pi,samples=50, orange]({1.3*cos(2*x) + 1.3*sin(2*x)},{(1.3*(-4)*cos(2*x) + 1.3*4*sin(2*x))});
+        \end{axis}
+    \end{tikzpicture} \]
+\fi
+\subsection*{25}
+\( x' = -y, \ y' = 13x + 4y; \ x(0) = 0, \ y(0) = 3 \). We have \( x'' = -y' = -13x -4y = 4x' - 13x \). This has characteristic equation \( r^2 - 4r + 13 = 0 \). This can be solved with the quadratic formula, giving \( \frac{4 \pm \sqrt{16 - 4(13)}}{2} = \frac{4 \pm \sqrt{16 - 52}}{2} = \frac{4 \pm \sqrt{-36}}{2} = \frac{4 \pm 6i}{2} = 2 \pm 3i\). Thus this has the corresponding solution \( x(t) = e^{2t}(c_1\cos(3t) + c_2\sin(3t)) \). Thus \( y(t) = -x'(t) = -2e^{2t}(c_1\cos(3t) + c_2\sin(3t)) - e^{2t}(-3c_1\sin(3t) + 3c_2\cos(3t)) \). We have \( x(0) = 0 \) and \( y(0) = 3 \), meaning \( 0 = c_1 \) and \( 3 = -2(c_1) - 3c_2 \), so \( c_2 = -1 \). We thus have the particular solution \[ x(t) = -e^{2t}\sin(3t), \ y(t) = 2e^{2t}\sin(3t) + e^{2t}3\cos(3t) = e^{2t}(2\sin(3t) + 3\cos(3t))\]
+As with the last problem, the orange line represents the particular solution while the cyan ones are other solutions
+\iffinal
+\[ \begin{tikzpicture}
+    \begin{axis}[
+    trig format plots=rad,
+    domain=-3:3, 
+    view={0}{90},
+    title={$\displaystyle x' = -y, \ y' = 13x + 4y $},
+    xmin=-2.25,
+    xmax=2.25,
+    ymin=-3.25,
+    ymax=3.25,
+    zmin=-3,
+    zmax=3,
+    xtick={-3,-2,-1,0,1,2,3},
+    ytick={-3,-2,-1,0,1,2,3},
+    axis x line=center,
+    axis y line=center,
+    axis z line=center,
+    ]
+    \addplot3[gray, quiver={u={(-y)/((17*y^2 + 169*x^2 + 104*x*y)^(1/2))}, v={(13*x + 4*y)/((17*y^2 + 169*x^2 + 104*x*y)^(1/2))}, scale arrows=0.175}, -{Stealth[width=2pt,length=2pt]},samples=16,domain=-2:2, domain y = -3:3] {0};
+    \addplot [smooth,thick,domain=-3:2,samples=50, orange!50!red](({-exp(2*x))*sin(3*x)},{exp(2*x)*(2*sin(3*x) + 3*cos(3*x))});
+    \addplot [smooth,thick,domain=-3:.25,samples=50, cyan]
+    ({ (exp(2*x)) * ( 1*cos(3*x) + 1*sin(3*x) },
+    {-2*exp(2*x) * (1*cos(3*x) + 1*sin(3*x)) - exp(2*x)*(1*(-3)*sin(3*x) + 1*3*cos(3*x))});
+    \addplot [thick,domain=-3:2,samples=100, cyan]
+    ({ (exp(2*x)) * ( 1*cos(3*x) + 2*sin(3*x) },
+    {-2*exp(2*x) * (1*cos(3*x) + 2*sin(3*x)) - (exp(2*x)*(1*(-3)*sin(3*x) + 2*3*cos(3*x)))});
+    \addplot [thick,domain=-3:1,samples=100, cyan]
+    ({ (exp(2*x)) * ( 1*cos(3*x) + 3*sin(3*x) },
+    {-2*exp(2*x) * (1*cos(3*x) + 3*sin(3*x)) - (exp(2*x)*(1*(-3)*sin(3*x) + 3*3*cos(3*x)))});
+    \addplot [thick,domain=-3:2,samples=100, cyan]
+    ({ (exp(2*x)) * ( .75*cos(3*x) - .5*sin(3*x) },
+    {-2*exp(2*x) * (.75*cos(3*x) - .5*sin(3*x)) - exp(2*x)*(.75*(-3)*sin(3*x) - .5*3*cos(3*x))});
+    \addplot [thick,domain=-3:2,samples=100, cyan]
+    ({ (exp(2*x)) * ( 1*cos(3*x) - 2*sin(3*x) },
+    {-2*exp(2*x) * (1*cos(3*x) - 2*sin(3*x)) - (exp(2*x)*(1*(-3)*sin(3*x) - 2*3*cos(3*x)))});
+    \end{axis}
+\end{tikzpicture} \]
+\fi
+\section*{5.2}
+\subsection*{1} 
+\( x_1' = x_1 + 2x_2, \ x_2' = 2x_1 + x_2 \). We can find the coefficient matrix is \( \begin{bmatrix}
+    1 & 2 \\
+    2 & 1
+\end{bmatrix} \). The characteristic equation is 
+\begin{align*}
+    \begin{vmatrix}
+    1 - \lambda & 2 \\
+    2 & 1 - \lambda
+\end{vmatrix} &= (1 - \lambda )(1 - \lambda) - 2(2) \\
+&= 1 -2\lambda + \lambda^2 - 4 \\
+&= \lambda^2 - 2\lambda - 3 \\
+&= (\lambda + 1)(\lambda - 3)
+\end{align*}
+So we have eigenvalues \( \lambda = -1,3 \). For the first case we have
+\begin{align*}
+    \begin{bmatrix}
+    1 + 1 & 2 \\
+    2 & 1 + 2
+\end{bmatrix} 
+\begin{bmatrix}
+    a \\
+    b
+\end{bmatrix} &= \begin{bmatrix}
+    0 \\0
+\end{bmatrix} \\
+\begin{bmatrix}
+    2 & 2 \\
+    2 & 2
+\end{bmatrix} 
+\begin{bmatrix}
+    a \\
+    b
+\end{bmatrix} 
+&= \begin{bmatrix}
+    0 \\0
+\end{bmatrix} \\
+2a + 2b &= 0 \\
+a &= -b
+\end{align*}
+We can pick a standard vector that fits this form, say \( \begin{bmatrix}
+    1 \\ -1
+\end{bmatrix} \). This is our eigenvector with eigenvalue \( -1 \). For the second case we have
+\begin{align*}
+    \begin{bmatrix}
+    1 - 3 & 2 \\
+    2 & 1 - 3
+\end{bmatrix} 
+\begin{bmatrix}
+    a \\
+    b
+\end{bmatrix} &= \begin{bmatrix}
+    0 \\0
+\end{bmatrix} \\
+\begin{bmatrix}
+    -2 & 2 \\
+    2 & -2
+\end{bmatrix} 
+\begin{bmatrix}
+    a \\
+    b
+\end{bmatrix} 
+&= \begin{bmatrix}
+    0 \\0
+\end{bmatrix} \\
+-2a + 2b &= 0 \\
+2a - 2b &= 0 \\
+a &= b
+\end{align*}
+So the vector \( \begin{bmatrix}
+    1 \\ 1
+\end{bmatrix} \) is our eigenvector with eigenvalue \( 3 \). We then have two solutions:
+\[ \mathbf{x}_1(t) = \begin{bmatrix}
+    1 \\ -1
+\end{bmatrix}e^{-t}  \]
+\[ \mathbf{x}_2(t) = \begin{bmatrix}
+    1 \\ 1
+\end{bmatrix}e^{3t} \]
+We can take the superposition and write it in scalar form as
+\solution{ 
+    \( x_1(t) = c_1e^{-t} + c_2e^{3t} \) \\
+    \( x_2(t) = -c_1e^{-t} + c_2e^{3t} \) }
+\iffinal
+    \[ \begin{tikzpicture}
+        \begin{axis}[
+        domain=-3:3, 
+        view={0}{90},
+        title={$\displaystyle x_1' = x_1 + 2x_2, \ x_2' = 2x_1 + x_2 $},
+        xmin=-3.25,
+        xmax=3.25,
+        ymin=-3.25,
+        ymax=3.25,
+        zmin=-3,
+        zmax=3,
+        ytick={-3,-2,-1,0,1,2,3},
+        axis x line=center,
+        axis y line=center,
+        axis z line=center,
+        after end axis/.code={
+            \path (axis cs:0,0) 
+                node [anchor=north east] {0};
+            }
+        ]
+        \addplot3[gray, quiver={u={(x + 2*y)/((5*x^2 + 5*y^2 + 8*x*y)^(1/2))}, v={(2*x + y)/((5*x^2 + 5*y^2 + 8*x*y)^(1/2))}, scale arrows=0.15}, -{Stealth[width=2pt,length=2pt]},samples=16,domain=-3:3] {0};
+        \addplot[thick,cyan, samples=50, thick, no markers, domain=-2:1] ({.5*exp(-x) + exp(3*x)},{-exp(-x)*.5 + exp(3*x)});
+        \addplot[thick,cyan, samples=50, thick, no markers, domain=-2:1] ({-1*exp(-x) + exp(3*x)},{exp(-x) + exp(3*x)});
+         \addplot[thick,cyan, samples=50, thick, no markers, domain=-2:1] ({-1*exp(-x) - exp(3*x)},{exp(-x) - exp(3*x)});
+         \addplot[thick,cyan, samples=50, thick, no markers, domain=-2:1] ({exp(-x) - exp(3*x)},{-exp(-x) - exp(3*x)});
+         \addplot[thick,cyan, samples=50, thick, no markers, domain=-3:3] ({x},{x});
+         \addplot[thick,cyan, samples=50, thick, no markers, domain=-3:3] ({x},{-x});
+          \addplot[thick,cyan, samples=50, thick, no markers, domain=-2:1] ({0.4*exp(-x) - exp(3*x)},{-0.4*exp(-x) - exp(3*x)});
+          \addplot[thick,cyan, samples=50, thick, no markers, domain=-2:1] ({-0.4*exp(-x) + exp(3*x)},{0.4*exp(-x) + exp(3*x)});
+        % \addplot[thick,red, samples=50, thick, no markers, domain=0:2*pi] ({2*cos(deg(x))},{2*sin(deg(x))});
+        % \addplot[thick,orange, samples=50, thick, no markers, domain=0:2*pi] ({3*cos(deg(x))},{3*sin(deg(x))});
+        \end{axis}
+    \end{tikzpicture} \]
+\fi
+\subsection*{3} 
+\( x_1' = 3x_1 + 4x_2, \ x_2' = 3x_1 + 2x_2; \ x_1(0) = x_2(0) = 1 \). We can find the coefficient matrix is \( \begin{bmatrix}
+    3 & 4 \\
+    3 & 2
+\end{bmatrix} \). The characteristic equation is 
+\begin{align*}
+    \begin{vmatrix}
+    3 - \lambda & 4 \\
+    3 & 2 - \lambda
+\end{vmatrix} &= (3 - \lambda )(2 - \lambda) - 12 \\
+&= 6 - 5\lambda + \lambda^2 - 12 \\
+&= \lambda^2 - 5\lambda - 6 \\
+&= (\lambda - 6)(\lambda + 1)
+\end{align*}
+So we have eigenvalues \( \lambda = -1,6 \). For the first case we have
+\begin{align*}
+    \begin{bmatrix}
+    3 + 1 & 4 \\
+    3 & 2 + 1
+\end{bmatrix} 
+\begin{bmatrix}
+    a \\
+    b
+\end{bmatrix} &= \begin{bmatrix}
+    0 \\0
+\end{bmatrix} \\
+\begin{bmatrix}
+    4 & 4 \\
+    3 & 3
+\end{bmatrix} 
+\begin{bmatrix}
+    a \\
+    b
+\end{bmatrix} 
+&= \begin{bmatrix}
+    0 \\0
+\end{bmatrix} \\
+4a + 4b &= 0 \\
+3a + 3b &= 0 \\
+a &= -b
+\end{align*}
+so we have an eigenvector of \( \begin{bmatrix}
+    1 \\ -1
+\end{bmatrix} \). For the second case we have
+\begin{align*}
+    \begin{bmatrix}
+    3 - 6 & 4 \\
+    3 & 2 - 6
+\end{bmatrix} 
+\begin{bmatrix}
+    a \\
+    b
+\end{bmatrix} &= \begin{bmatrix}
+    0 \\0
+\end{bmatrix} \\
+\begin{bmatrix}
+    -3 & 4 \\
+    3 & -4
+\end{bmatrix} 
+\begin{bmatrix}
+    a \\
+    b
+\end{bmatrix} 
+&= \begin{bmatrix}
+    0 \\0
+\end{bmatrix} \\
+-3a + 4b &= 0 \\
+3a + -4b &= 0 \\
+3a &= 4b
+\end{align*}
+so we have eigenvector \( \begin{bmatrix}
+    4 \\ 3
+\end{bmatrix} \). We then have two solutions:
+\[ \mathbf{x}_1(t) = \begin{bmatrix}
+    1 \\ -1
+\end{bmatrix}e^{-t}  \]
+\[ \mathbf{x}_2(t) = \begin{bmatrix}
+    4 \\ 3
+\end{bmatrix}e^{6t} \]
+We can take the superposition and write it in scalar form as
+     \solution{\(  x_1(t) = c_1e^{-t} + 4c_2e^{6t} \) \\
+    \( x_2(t) = -c_1e^{-t} + 3c_2e^{6t}  \)}
+    We can get the particular solutions by applying the bounds: 
+    \begin{align*}
+        1 &= c_1e^{0} + 4c_2e^{0} \\
+        1 &= -c_1e^{0} + 3c_2e^{0}, \\
+        1 &= c_1 + 4c_2 \\
+        1 &= -c_1 + 3c_2, \\
+        1 - 4c_2 &= c_1,  \\
+        1 &= -(1 - 4c_2) + 3c_2 \\
+        &= -1 + 4c_2 + 3c_2, \\
+        \frac{2}{7} &= c_2, \\
+        c_1 &= \frac{7}{7} - \frac{8}{7} = \frac{-1}{7}
+    \end{align*}
+    so we have particular solutions
+    \solution{
+         \( x_1(t) = -\frac{1}{7}e^{-t} + \frac{8}{7}e^{6t}  \) \\
+        \(  x_2(t) = \frac{1}{7}e^{-t} + \frac{6}{7}e^{6t}  \) 
+    }
+\subsection*{9} 
+\( x_1' = 2x_1 - 5x_2, \ x_2' = 4x_1 - 2x_2; \ x_1(0) = 2, \  x_2(0) = 3 \). We can find the coefficient matrix is \( \begin{bmatrix}
+    2 & -5 \\
+    4 & -2
+\end{bmatrix} \). The characteristic equation is 
+\begin{align*}
+    \begin{vmatrix}
+    2 - \lambda & -5 \\
+    4 & -2 - \lambda
+\end{vmatrix} &= (2 - \lambda )(-2 - \lambda) + 20 \\
+&=  \lambda^2 - 4 + 20 \\
+&= \lambda^2 + 16 \\
+&= (\lambda + 4i)(\lambda - 4i)
+\end{align*}
+We have the two complex eigenvalues of \( \lambda = \pm 0 + 4i \).
+We can then find the associated eigenvector as follows:
+\begin{align*}
+    \begin{bmatrix}
+     2 + 4i& -5 \\
+    4 & -2 + 4i
+\end{bmatrix} 
+\begin{bmatrix}
+    a \\
+    b
+\end{bmatrix} &= \begin{bmatrix}
+    0 \\0
+\end{bmatrix} \\
+a(2 + 4i) -5b &= 0 \\
+4a + b(-2 + 4i) &= 0, \\ 
+2 + 4i -5b &= 0 &&\text{let } a = 1 \\
+\frac{2 + 4i}{5} &= b \\
+\end{align*}
+So we have a vector \( \begin{bmatrix}
+    5 \\ 2 + 4i
+\end{bmatrix} \). Thus we have 
+\begin{align*}
+    \mathbf{x}(t) &=\begin{bmatrix}
+    5 \\ 2 + 4i
+\end{bmatrix}e^{(0+4i)t} \\
+&= \begin{bmatrix}
+    5 \\ 2 + 4i
+\end{bmatrix}(\cos(4t) + i\sin(4t)) \\
+&= \begin{bmatrix}
+    5\cos(4t) + 5i\sin(4t) \\ 2\cos(4t) + 4i\cos(4t) + 2i\sin(4t) - 4\sin(4t)
+\end{bmatrix}\\
+\end{align*}
+We can seperate the real and imaginary parts to get our two solutions:
+\begin{align*}
+   x_1(t) = \Re (\mathbf{x}(t)) &= \begin{bmatrix}
+    5\cos(4t)  \\ 2\cos(4t) - 4\sin(4t) \end{bmatrix}\\
+    x_1(t) = \Im (\mathbf{x}(t)) &= \begin{bmatrix}
+    5\sin(4t)  \\  4\cos(4t) + 2\sin(4t)
+    \end{bmatrix}
+\end{align*}
+We can then the superposition of them 
+\[ x(t) = c_1\begin{bmatrix}
+    5\cos(4t)  \\ 2\cos(4t) - 4\sin(4t) \end{bmatrix} + c_2\begin{bmatrix}
+    5\sin(4t)  \\  4\cos(4t) + 2\sin(4t)
+    \end{bmatrix}
+\]
+Writing in component form we get
+\solution{
+    \( x_1(t) = 5c_1\cos(4t) + 5c_2\sin(4t)  \) \\
+    \( x_2 = c_1(2\cos(4t) - 4\sin(4t)) + c_2(4\cos(4t) + 2\sin(4t)) \)
+}
+\subsection*{11} 
+\( x_1' = x_1 - 2x_2, \ x_2' = 2x_1 + x_2; \ x_1(0) = 0, \  x_2(0) = 4 \). We can find the coefficient matrix is \( \begin{bmatrix}
+    1 & -2 \\
+    2 & 1
+\end{bmatrix} \). The characteristic equation is 
+\begin{align*}
+    \begin{vmatrix}
+    1 - \lambda & -2 \\
+    2 & 1 - \lambda
+\end{vmatrix} &= (1 - \lambda )(1 - \lambda) + 4 \\
+&=  \lambda^2 - 2\lambda + 1 + 4 \\
+&= \lambda^2 - 2\lambda + 5 
+\end{align*}
+We can use the quadratic formula to find that 
+\begin{align*}
+    \lambda &= \frac{2 \pm \sqrt{4 - 20}}{2} \\
+     &= \frac{2 \pm \sqrt{-16}}{2} \\
+      &= \frac{2 \pm 4i}{2} \\
+      &= 1 \pm 2i \\
+\end{align*}
+so we have two complex eigenvalues of \( \lambda = 1 \pm 2i \). Picking \( \lambda = 1 + 2i \), we can find the characteristic equation as follows:
+\begin{align*}
+    \begin{bmatrix}
+    1 - 1 - 2i & -2 \\
+    2 & 1 - 1 - 2i
+\end{bmatrix}
+\begin{bmatrix}
+    a \\
+    b
+\end{bmatrix}
+&= \begin{bmatrix}
+    0 \\0
+\end{bmatrix} \\
+    \begin{bmatrix}
+    - 2i & -2 \\
+    2 & - 2i
+\end{bmatrix}
+\begin{bmatrix}
+    a \\
+    b
+\end{bmatrix}
+&= \begin{bmatrix}
+    0 \\0
+\end{bmatrix} \\
+-2ia - 2b &= 0 \\
+2a  -2ib &= 0 \\
+\end{align*}
+Thus if \( a = 1 \), we have \( b = -i \), so we have the corresponding vector
+\[ \vec{v} = \begin{bmatrix}
+    1 \\ -i
+\end{bmatrix} \]
+We then have 
+\begin{align*}
+    \mathbf{x}(t) &= \begin{bmatrix}
+        1 \\ -i
+    \end{bmatrix}e^{(1 + 2i)t} \\
+    &= \begin{bmatrix}
+        1 \\ -i
+    \end{bmatrix}e^t(\cos(2t) + i\sin(2t)) \\
+    &= \begin{bmatrix}
+        1 \\ 0
+    \end{bmatrix}e^t(\cos(2t) + i\sin(2t)) + \begin{bmatrix}
+        0 \\ -i
+    \end{bmatrix}e^t(\cos(2t) + i\sin(2t)) \\
+    &= \begin{bmatrix}
+    e^t(\cos(2t) + i\sin(2t)) \\ 0
+    \end{bmatrix} + \begin{bmatrix}
+        0 \\ e^t(-i\cos(2t) + \sin(2t))
+    \end{bmatrix}e^t(\cos(2t) + i\sin(2t)) \\
+    &= \begin{bmatrix}
+    e^t(\cos(2t) + i\sin(2t)) \\ e^t(-i\cos(2t) + \sin(2t))
+    \end{bmatrix}
+\end{align*}
+We can seperate this into its real and imaginary parts
+We can seperate the real and imaginary parts to get our two solutions:
+\begin{align*}
+   x_1(t) = \Re (\mathbf{x}(t)) &= \begin{bmatrix}
+    e^t(\cos(2t)) \\ e^t(\sin(2t))
+    \end{bmatrix}\\
+    x_2(t) = \Im (\mathbf{x}(t)) &= \begin{bmatrix}
+    e^t(\sin(2t)) \\ e^t(-\cos(2t))
+    \end{bmatrix}
+\end{align*}
+We can then the superposition of them 
+\[ x(t) = c_1\begin{bmatrix}
+    e^t(\cos(2t)) \\ e^t(\sin(2t)) \end{bmatrix} + c_2  \begin{bmatrix}
+    e^t(\sin(2t)) \\ e^t(-\cos(2t))
+    \end{bmatrix} \]
+Writing in component form we get
+\solution{
+    \( x_1(t) = e^{t}(c_1\cos(2t) + c_2\sin(2t)) \) \\
+    \( x_2(t) = e^{t}( c_1\sin(2t) - c_2\cos(t)) \)
+}
+We then can find the particular solutions:
+\begin{align*}
+    0 &= e^{0}(c_1\cos(0) + c_2\sin(0)) \\
+    4 &= e^{0}( c_1\sin(0) - c_2\cos(0)), \\
+    0 &= c_1 \\
+    4 &= - c_2 \\
+\end{align*}
+so the particular solution is 
+\solution{
+    \( x_1(t) = e^{t}(-4\sin(2t)) \) \\
+    \( x_2(t) = e^{t}(4\cos(t)) \)
+}
+\subsection*{27} 
+We are given that the differential equations can be written as
+\( x_1' = -k_1x_1, \ x_2' = k_1x_1 - k_2x_2 \). We have \( k_i = \frac{r}{V_i} \) and \( r = 10, x_1(0) = 15, x_2(0) = 0 \). For this problem, we are given \( V_1 = 50, \ V_2 = 25 \), We can calculate that \( k_1 = \frac{1}{5}, \) \( k_2 = \frac{2}{5}\). We then have the system
+\begin{align*}
+    x_1' &= -\frac{1}{5}x_1 \\
+     x_2' &= \frac{1}{5}x_1 - \frac{2}{5}x_2
+\end{align*} We therefore have the coefficient matrix \( \begin{bmatrix}
+    -\frac{1}{5} & 0 \\
+    \frac{1}{5} & -\frac{2}{5}
+\end{bmatrix} \). We can find the characteristic equation
+\begin{align*}
+     \begin{vmatrix}
+    -\frac{1}{5} - \lambda & 0 \\
+    \frac{1}{5} & -\frac{2}{5} - \lambda
+\end{vmatrix} &= \left(-\frac{1}{5} - \lambda\right)\left( -\frac{2}{5} - \lambda\right) \\
+&= \left(\frac{1}{5} + \lambda\right)\left( \frac{2}{5} + \lambda\right) \\
+\end{align*}
+so we have eigenvalues of \( \lambda = -\frac{1}{5}, - \frac{2}{5} \). For the first case we have
+\begin{align*}
+    \begin{bmatrix}
+    -\frac{1}{5} + \frac{1}{5} & 0 \\
+    \frac{1}{5} & -\frac{2}{5} + \frac{1}{5}
+\end{bmatrix}
+\begin{bmatrix}
+    a \\
+    b
+\end{bmatrix} &= \begin{bmatrix}
+    0 \\0
+\end{bmatrix} \\
+    \begin{bmatrix}
+    0 & 0 \\
+    \frac{1}{5} & -\frac{1}{5}
+\end{bmatrix}
+\begin{bmatrix}
+    a \\
+    b
+\end{bmatrix} &= \begin{bmatrix}
+    0 \\0
+\end{bmatrix} \\
+\frac{1}{5}a -\frac{1}{5}b &= 0
+\end{align*}
+We thus get the vector \( \begin{bmatrix}
+    1 \\ 1
+\end{bmatrix} \). For the second case we have 
+\begin{align*}
+    \begin{bmatrix}
+    -\frac{1}{5} + \frac{2}{5} & 0 \\
+    \frac{1}{5} & -\frac{2}{5} + \frac{2}{5}
+\end{bmatrix}
+\begin{bmatrix}
+    a \\
+    b
+\end{bmatrix} &= \begin{bmatrix}
+    0 \\0
+\end{bmatrix} \\
+    \begin{bmatrix}
+    \frac{1}{5} & 0 \\
+    \frac{1}{5} & 0
+\end{bmatrix}
+\begin{bmatrix}
+    a \\
+    b
+\end{bmatrix} &= \begin{bmatrix}
+    0 \\0
+\end{bmatrix} \\
+\frac{1}{5}a &= 0
+\end{align*}
+So we have \( a = 0 \) and no restrictions on \( b \), so we can choose the vector \( \begin{bmatrix}
+    0 \\ 1
+\end{bmatrix} \). We then can take the superposition of two solutions corresponding to these vectors:
+\begin{align*}
+   \mathbf{x}(t) =  c_1\begin{bmatrix}
+    1 \\ 1
+\end{bmatrix}e^{-\frac{1}{5}t} + c_2\begin{bmatrix}
+    0 \\ 1
+\end{bmatrix}e^{-\frac{2}{5}t}
+\end{align*}
+Writing in component form we get
+    \solution{\( x_1(t) = c_1e^{-\frac{1}{5}t} \) \\
+    \( x_2(t) = c_1e^{-\frac{1}{5}t} + c_2e^{-\frac{2}{5}t}\)}
+    Using the initial conditions we get 
+    \begin{align*}
+        15 &= c_1e^{0} = c \\
+        0 &= c_1e^{0} + c_2e^{0} \\
+        0 &= c_1 + c_2 \\
+        0 &= 15 + c_2 \\
+        c_2 &= -15 \\
+    \end{align*}
+    So we have the particular solution 
+    \solution{\( x_1(t) = 15e^{-\frac{1}{5}t} \) \\
+    \( x_2(t) = 15e^{-\frac{1}{5}t} -15e^{-\frac{2}{5}t}\)}
+    To find the maximum ever in tank 2, we just take the derivative of \( x_2 \) to get
+    \[ x_2' = -3e^{-\frac{1}{5}t} + 6e^{-\frac{2}{5}t} \]
+    We then just find when this is 0:
+    \begin{align*}
+        0 &= -3e^{-\frac{1}{5}t} + 6e^{-\frac{2}{5}t} \\
+        &= -3e^{-\frac{1}{5}t} + 6(e^{-\frac{1}{5}t})^2 \\
+         &= -3u + 6u^2 &&u =e^{-\frac{1}{5}t}  \\
+         &= 6u(-\frac{1}{2} + u), \\  
+         u &= \frac{1}{2}, \\
+        e^{-\frac{1}{5}t} &= \frac{1}{2} \\
+        (e^{\frac{1}{5}t})^{-1} &= \frac{1}{2} \\ 
+        e^{\frac{1}{5}t} &= 2 \\ 
+        \frac{1}{5}t &= \ln(2) \\
+        t &= 5\ln(2) \\
+        &\approx 3.466
+    \end{align*}
+    Calculating how much salt that is, we find \begin{align*}
+        x_2(5\ln(2)) &= 15e^{-\frac{1}{5}5\ln(2)} -15e^{-\frac{2}{5}5\ln(2)} \\
+        &= 15e^{-\ln(2)} -15e^{-2\ln(2)} \\
+        &= 15(e^{\ln(2)})^{-1} -15(e^{\ln(2)})^{-2} \\
+        &= 15(2)^{-1} -15(2)^{-2} \\
+        &= 15\frac{1}{2} -15\frac{1}{4} \\
+        &= \frac{30}{4} - \frac{15}{4} \\
+        &=\frac{15}{4}
+    \end{align*}
+    \solution{\( = 3.75 \unit{lb} \)}
+\subsection*{29}
+We are given that the differential equations can be written as
+\( x_1' = -k_1x_1 + k_2x_2, \ x_2' = k_1x_1 - k_2x_2 \). We have \( k_i = \frac{r}{V_i} \) and \( r = 10, x_1(0) = 15, x_2(0) = 0 \). For this problem, we are given \( V_1 = 50, \ V_2 = 25 \), We can calculate that \( k_1 = \frac{1}{5}, \) \( k_2 = \frac{2}{5}\). We then have the system
+\begin{align*}
+    x_1' &= -\frac{1}{5}x_1 + \frac{2}{5}x_2\\
+     x_2' &= \frac{1}{5}x_1 - \frac{2}{5}x_2
+\end{align*} We therefore have the coefficient matrix \( \begin{bmatrix}
+    -\frac{1}{5} & \frac{2}{5} \\
+    \frac{1}{5} & -\frac{2}{5}
+\end{bmatrix} \). We can find the characteristic equation
+\begin{align*}
+    \begin{vmatrix}
+    -\frac{1}{5} - \lambda & \frac{2}{5} \\
+    \frac{1}{5} & -\frac{2}{5} - \lambda
+\end{vmatrix} &= \left(-\frac{1}{5} - \lambda\right)\left(-\frac{2}{5} - \lambda\right) - \frac{2}{25} \\
+&= \lambda^2 + \frac{3}{5}\lambda + \frac{2}{25} - \frac{2}{25} \\
+&= \lambda\left(\lambda +  \frac{3}{5}\right) \\
+\end{align*}
+So we have eigenvalues \( \lambda = 0, -\frac{3}{5} \)
+Subsituting these in we can find a eigenvector. For the first case, we hvae
+\begin{align*}
+    \begin{bmatrix}
+    -\frac{1}{5}& \frac{2}{5} \\
+    \frac{1}{5} & -\frac{2}{5}
+\end{bmatrix}\begin{bmatrix}
+    a \\ b
+\end{bmatrix} &= \begin{bmatrix}
+    0 \\ 0
+\end{bmatrix} \\
+ -\frac{1}{5}a +  \frac{2}{5}b &= 0 \\
+ \frac{1}{5}a -  \frac{2}{5}b &= 0
+\end{align*}
+So we have the vector \( \begin{bmatrix}
+    2 \\ 1
+\end{bmatrix} \)
+For the second case we have
+\begin{align*}
+    \begin{bmatrix}
+    -\frac{1}{5} + \frac{3}{5} & \frac{2}{5} \\
+    \frac{1}{5} & -\frac{2}{5} + \frac{3}{5} 
+\end{bmatrix}\begin{bmatrix}
+    a \\ b
+\end{bmatrix} &= \begin{bmatrix}
+    0 \\ 0
+\end{bmatrix} \\
+\begin{bmatrix}
+    \frac{2}{5} & \frac{2}{5} \\
+    \frac{1}{5} & \frac{1}{5} 
+\end{bmatrix}\begin{bmatrix}
+    a \\ b
+\end{bmatrix} &= \begin{bmatrix}
+    0 \\ 0
+\end{bmatrix} \\
+ \frac{2}{5}a +  \frac{2}{5}b &= 0 \\
+ \frac{1}{5}a + \frac{1}{5}b &= 0
+\end{align*}
+So we have the vector \( \begin{bmatrix}
+    1 \\ -1
+\end{bmatrix} \). We can then find the solution corresponding to these
+\[ \mathbf{x}(t) = c_1\begin{bmatrix}
+    2 \\ 1
+\end{bmatrix} + c_2\begin{bmatrix}
+    1 \\ -1
+\end{bmatrix}e^{-\frac{3}{5}t}  \]
+or in component form,
+\solution{
+    \( x_1(t) = 2c_1 + c_2e^{-\frac{3}{5}t} \) \\
+    \( x_2(t) = c_1 - c_2e^{-\frac{3}{5}t} \)
+}
+To find the particular solutions, we have
+\begin{align*}
+    15 &= 2c_1 + c_2e^{0} \\
+    0 &= c_1 - c_2e^{0}, \\
+    15 - 2c_1 &=  c_2, \\
+    0 &= c_1 - 15 + 2c_1 \\
+    5 &= c_1, \\
+    c_2 &= 5
+\end{align*}
+so we have the particular solution
+\solution{
+    \( x_1(t) = 10 + 5ce^{-\frac{3}{5}t} \) \\
+    \( x_2(t) = 5 - 5e^{-\frac{3}{5}t} \)
+}
+\section{6.1}  
+\subsection*{1} 
+\( \frac{dx}{dt} = 2x - y, \ \frac{dy}{dt} = x - 3y \). We compute the critital points by solving the system of equations
+\begin{align*}
+    2x - y &= 0 \\
+    x - 3y &= 0
+\end{align*}
+Since this system has no constants, the only valid soluton is \( (0,0) \). This corresponds to 6.1.14 (third figure).
+\subsection*{8} 
+\( \frac{dx}{dt} = x - y - x^2 + xy, \ \frac{dy}{dt} = -y -x^2 \). We again compute the critical point(s) by solving the system of equations
+\begin{align*}
+    x - y - x^2 + xy &= 0 \\
+    -y -x^2 &= 0, \\
+    y &= -x^2 \\
+    x +x^2 - x^2 + x(-x^2) &= 0 \\
+    x -x^3 &= 0 \\
+    x(1 -x^2) &= 0 \\
+    x(1+x)(1-x) &= 0 \\
+    x = 0,1,-1, \\
+    y = 0, -1,-1
+\end{align*}
+This gives critical points \( (0,0), (1,-1), (-1,-1) \). This corresponds to figure 6.1.17 (figure 6).
+\subsection*{9} 
+\( x'' + 4x - x^3 = 0 \). We have \( x'' = 0 \) \( 4x - x^3 = 0 \) which happens at \( x = 0, -2, 2 \). Thus the equilibrium solutions are \( x(t) \equiv -2, \ x(t) \equiv 0, \ x(t) \equiv 2 \)
+\iffinal
+    \begin{figure}[H]
+        \centering
+        \includegraphics[scale = 0.15]{plot of direction field(1).png}
+    \end{figure}
+\fi
+From this graph we can see that \( (0,0) \) is a center, while \( (0,\pm 2) \) look like saddle points
+\subsection*{13} 
+\( \frac{dx}{dt} = -2x, \frac{dy}{dt} = -2y \). We can solve this very easily, as these two equations are completely independant. We get \( x = Ae^{-2t}, \ y = Be^{-2t}\). Both of these functions tend toward \( 0 \) as \( t \rightarrow \infty \), so (0,0) is an asymptotically stable point. We verify this by graphing it
+\iffinal
+    \begin{figure}[H]
+        \centering
+        \includegraphics[scale = 0.15]{plot of direction field(2).png}
+    \end{figure}
+\fi
+And we see that \( (0,0) \) is a very clear node (attractor)
+\subsection*{15} 
+\( \frac{dx}{dt} = -2x, \frac{dy}{dt} = -y \). Again, these two systems are independant and have solutions, that is \( x = Ae^{-2t}, \ y = Be^{-t}\). Again both of these functions tend toward 0 and so we should get the same result (asymptotically stable node), if a little curvier. 
+\iffinal
+    \begin{figure}[H]
+        \centering
+        \includegraphics[scale = 0.15]{plot of direction field(3).png}
+    \end{figure}
+\fi
+Which is exactly what we find.
+\subsection*{17} 
+\( \frac{dx}{dt} = y, \frac{dy}{dt} = -x \). We can write this as \( x'' = -x \), which has characteristic equation \( r^2 + 1 = 0 \). This factors to \( (r+i)(r-i) \). This gives the solution \( A\cos(t) + B\sin(t) \). We then find \( y = B\cos(t) - A\sin(t) \). We can notice that These are just equations for an circle, so it should be stable (but not asymptotically so). This is verified by the graph
+\iffinal
+    \begin{figure}[H]
+        \centering
+        \includegraphics[scale = 0.15]{plot of direction field(4).png}
+    \end{figure}
+\fi
+\subsection*{19} 
+\( \frac{dx}{dt} = 2y, \frac{dy}{dt} = -2x \). This can be written as \( x'' = 2y' = -4x \), so this has characteristic equation \( r^2 + 4 = 0 \) which has solution \( x(t) = A\cos(2t) + B\sin(2t) \), \( y(t) =  \frac{A\sin(2t)- B\cos(2t)}{2} \). This is again the equation for an circle. In fact, it will be the exact same circle, so I'm not even going to bother putting in another figure
+\subsection*{23} 
+\( \frac{dx}{dt} = y, \ \frac{dy}{dt} = -x \). We find that \( \frac{dy}{dx} = \frac{-x}{y} \). We can solve this by seperation of variables
+\begin{align*}
+    \frac{dy}{dx} &= \frac{-x}{y}  \\
+    y \, dy &= -x \, dx \\
+    \int y \, dy &= \int -x \, dx \\
+    \frac{y^2}{2} &= \frac{-x^2}{2} + C\\
+    y^2 &= -x^2 + C \\
+    x^2 + y^2 &= c
+\end{align*}
+this is the equation of a circle. We can just use the same figure as in 17 and 19. 
+\iffinal
+    \begin{figure}[H]
+        \centering
+        \includegraphics[scale = 0.15]{plot of direction field(4).png}
+    \end{figure}
+\fi
+We see \( (0,0) \) is stable
+\subsection*{25}
+\( \frac{dx}{dt} = 4y(1+x^2+y^2), \ \frac{dy}{dt} = -x(1 + x^2 + y^2) \). We find \( \frac{dy}{dt} = \frac{-x(1 + x^2 + y^2) }{4y(1+x^2+y^2)} = \frac{-x}{4y} \). We solve this in a similar way to 23:
+\begin{align*}
+    \frac{dy}{dx} &= \frac{-x}{4y}  \\
+    4y \, dy &= -x \, dx \\
+    \int 4y \, dy &= \int -x \, dx \\
+    \frac 2y^2 &= \frac{-x^2}{2} + C\\
+    x^2 + 4y^2 &= D
+\end{align*}
+This is an elliptic trajectory, so we should expect ellipses and that \( (0,0) \) is stable.
+\iffinal
+    \begin{figure}[H]
+        \centering
+        \includegraphics[scale = 0.15]{plot of direction field(5).png}
+    \end{figure}
+\fi
+Which is what we get
+\section{6.2}  
+\subsection*{1} 
+\( \frac{dx}{dt} = -2x + y, \ \frac{dy}{dt} = x - 2y \). We can find the eigenvalues
+\begin{align*}
+    \begin{vmatrix}
+        -2 - \lambda & 1 \\
+        1 & -2 - \lambda
+    \end{vmatrix} &= (2 + \lambda)^2 + 1 \\ 
+    &= \lambda^2 + 4\lambda + 5 \\
+    \lambda &= \frac{-4 \pm \sqrt{16 - 20}}{2} \\
+    &= \frac{-4 \pm \sqrt{-4}}{2} \\
+     &= \frac{-4 \pm 2i}{2} \\
+     &= -2 \pm i
+\end{align*}. Since the real parts of \( \lambda \) are both negative, the system is asymptotically stable at \( (0,0) \).
+\iffinal
+    \begin{figure}[H]
+        \centering
+        \includegraphics[scale = 0.15]{plot of direction field(7).png}
+    \end{figure}
+\fi
+\subsection*{3} 
+\( \frac{dx}{dt} = x + 2y, \ \frac{dy}{dt} = 2x + y \). We can find the eigenvalues
+\begin{align*}
+    \begin{vmatrix}
+        1 - \lambda & 2 \\
+        2 & 1 - \lambda
+    \end{vmatrix} &= (1 - \lambda)^2 - 4 \\ 
+    &= \lambda^2 - 2\lambda - 3 \\
+    &= (\lambda - 3)(\lambda - 1)
+\end{align*} So \( \lambda = 1,3 \). Since the real parts of \( \lambda \) are both positive, the system is unstable at \( (0,0) \).
+\iffinal
+    \begin{figure}[H]
+        \centering
+        \includegraphics[scale = 0.15]{plot of direction field(8).png}
+    \end{figure}
+\fi
+\subsection*{5} 
+\( \frac{dx}{dt} = x - 2y, \ \frac{dy}{dt} = 2x - 3y \). We can find the eigenvalues
+\begin{align*}
+    \begin{vmatrix}
+        1 - \lambda & -2 \\
+        2 & -3 - \lambda
+    \end{vmatrix} &= (1 - \lambda)(-3-\lambda) + 4 \\ 
+    &= \lambda^2 + 2\lambda + 1\\
+    &= (\lambda + 1)^2
+\end{align*}. Since both real parts are negative, \( (0,0) \) is asymptotically stable.
+\iffinal
+    \begin{figure}[H]
+        \centering
+        \includegraphics[scale = 0.15]{plot of direction field(9).png}
+    \end{figure}
+\fi
+\subsection*{7} 
+\( \frac{dx}{dt} = 3x - 2y, \ \frac{dy}{dt} = 4x - y \). We can find the eigenvalues
+\begin{align*}
+    \begin{vmatrix}
+        3 - \lambda & -2 \\
+        4 & -1 - \lambda
+    \end{vmatrix} &= (3 - \lambda)(-1-\lambda) + 8 \\ 
+    &= \lambda^2 - 2\lambda + 5\\
+    \lambda &= \frac{2 \pm \sqrt{4 - 20}}{2} \\
+    &= \frac{2 \pm \sqrt{-4}}{2} \\
+     &= 1 \pm i
+\end{align*}. Since the real parts are greater than 0, \( (0,0) \) is unstable
+\iffinal
+    \begin{figure}[H]
+        \centering
+        \includegraphics[scale = 0.15]{plot of direction field(10).png}
+    \end{figure}
+\fi
+\subsection*{9} 
+\( \frac{dx}{dt} = 2x - 2y, \ \frac{dy}{dt} = 4x - 2y \). We can find the eigenvalues
+\begin{align*}
+    \begin{vmatrix}
+        2 - \lambda & -2 \\
+        4 & -2 - \lambda
+    \end{vmatrix} &= (2 - \lambda)(-2-\lambda) + 8 \\ 
+    &= \lambda^2 + 4\\
+    &= (\lambda + 2i)(\lambda - 2i)
+\end{align*}. Here since the real parts are both 0, we have that \( (0,0) \) is stable, but not asymptotically stable
+\iffinal
+    \begin{figure}[H]
+        \centering
+        \includegraphics[scale = 0.15]{plot of direction field(11).png}
+    \end{figure}
+\fi
+\subsection*{11} 
+\( \frac{dx}{dt} = x -2y, \ \frac{dy}{dt} = 3x - 4y - 2 \). We find this critical point by solving the system of differential equations:
+\begin{align*}
+    x-2y &= 0, \\
+    3x - 4y - 2 &= 0, \\
+    x &= 2y\\
+    6y - 4y - 2 &= 0, \\
+    y &= 1 \\
+    x &= 2
+\end{align*} 
+So we have the point \(( 2,1 )\) as our critical point. We can use the substitution \( u = x - 2 \), \( v = y - 1 \) to get the system
+\begin{align*}
+    \frac{du}{dt} &= u - 2v \\
+    \frac{dv}{dt} &= 3u - 4v
+\end{align*}
+We can find the eigenvalues 
+\begin{align*}
+    \begin{vmatrix}
+        1 - \lambda & -2 \\
+        3 & -4 - \lambda
+    \end{vmatrix} &= (1 - \lambda)(-4 - \lambda) + 6\\
+     &= -4 + 3\lambda + \lambda^2  + 6\\
+     &= \lambda^2  + 3\lambda + 2\\
+     &= (\lambda + 1)(\lambda + 2)
+\end{align*}
+This has the two eigenvalues \( \lambda = -1,-2 \), which are both negative so we get a asymptotically stable point.
+\iffinal
+    \begin{figure}[H]
+        \centering
+        \includegraphics[scale = 0.15]{plot of direction field(17).png}
+    \end{figure}
+\fi
+\subsection*{13} 
+\( \frac{dx}{dt} = 2x - y -2, \ \frac{dy}{dt} = 3x - 2y - 2 \). We find this critical point by solving the system of differential equations:
+\begin{align*}
+    2x - y -2 &= 0, \\
+    3x - 2y - 2 &= 0, \\
+    y &= 2x -2 \\
+    3x - 2(2x -2) - 2 &= 0 \\
+    3x - 4x + 4 - 2 &= 0, \\
+    -x + 2 &= 0, \\
+    x &= 2 \\
+    y &= 2
+\end{align*} 
+So we have the point \( (2,2) \) as our critical point. We can shift this system over so \( (0,0) \) is the critical point, by making the substitution \( u = x - 2 \), \( v = y - 2 \). We then have \( \frac{du}{dt} = \frac{dx}{dt} \) and \( \frac{dv}{dt} = \frac{dy}{dt} \). Thus we have the new system
+\begin{align*}
+    \frac{du}{dt} &= 2(u+2) - (v+2) - 2
+    &\frac{dv}{dt} = 3(u+2) - 2(v+2) - 2, \\
+    \frac{du}{dt} &= 2u + 4 - v - 2 - 2
+    &\frac{dv}{dt} = 3u+ 6 - 2v - 4 - 2, \\
+     \frac{du}{dt} &= 2u - v 
+    &\frac{dv}{dt} = 3u - 2v
+\end{align*}
+We can then find the eigenvalues of this
+\begin{align*}
+    \begin{vmatrix}
+        2 - \lambda & -1 \\
+        3 & -2 - \lambda
+    \end{vmatrix} &= (2 - \lambda)(-2 - \lambda) + 3\\
+    &= \lambda^2 - 1\\
+    &= (\lambda - 1)(\lambda + 1)
+\end{align*}
+So we have \( \lambda = \pm 1 \). Since These are nonequal real roots, and we have \( \lambda_1 < 0 < \lambda_2 \), we should get an unstable saddle point.
+\iffinal
+    \begin{figure}[H]
+        \centering
+        \includegraphics[scale = 0.15]{plot of direction field(12).png}
+    \end{figure}
+\fi
+Which is exactly what we find
+\subsection*{15} 
+\( \frac{dx}{dt} = x - y, \frac{dy}{dt} = 5x - 3y - 2 \). We find this critical point by solving the system of differential equations:
+\begin{align*}
+    x - y &= 0, \\
+    5x - 3y - 2 &= 0, \\
+    y &= x, \\
+    5x - 3x - 2 &= 0, \\
+    2x - 2 &= 0, \\
+    x &= 1, \\
+    y &= 1 \\
+\end{align*} 
+So we have the critical point \( (1,1) \). We can shift the system over by using \( u = x - 1 \), \( v = y - 1 \), and finding
+\begin{align*}
+    \frac{du}{dt} &= u - v \\
+    \frac{dv}{dt} &= 5u - 3v
+\end{align*}
+We can then find the eigenvalues
+\begin{align*}
+    \begin{vmatrix}
+        1 - \lambda & -1 \\
+        5 & -3 - \lambda
+    \end{vmatrix} &= (1 - \lambda)( -3 - \lambda) + 5 \\
+    &= -3 + 2\lambda + \lambda^2 + 5 \\
+    &= \lambda^2 + 2\lambda + 2 \\
+    \lambda &= \frac{-2 \pm \sqrt{4 - 8}}{2} \\
+    &= \frac{-2 \pm 2i}{2} \\
+    &= -1 \pm i
+\end{align*}
+Since these are a complex with negative real part, we should get an asymptotically stable spiral point.
+\iffinal
+    \begin{figure}[H]
+        \centering
+        \includegraphics[scale = 0.15]{plot of direction field(12).png}
+    \end{figure}
+\fi
+Which we again find
+\subsection*{17}
+\( \frac{dx}{dt} = x - 5y - 5, \frac{dy}{dt} = x - y - 3 \). We find this critical point by solving the system of differential equations:
+\begin{align*}
+    x - 5y - 5 &= 0 \\
+    x - y - 3 &= 0, \\
+    x  &= y + 3, \\
+    y + 3 - 5y - 5 &= 0 \\
+    -4y -2 &= 0 \\
+    y &= -\frac{1}{2} \\
+    x &= \frac{5}{2} \\
+\end{align*}
+So we can shift this system over with \( u = x - \frac{5}{2} \), \( v = y + \frac{1}{2} \). We then get the system
+\begin{align*}
+    \frac{du}{dt} &= u - 5v \\
+     \frac{du}{dt} &= u - v 
+\end{align*}
+We can find the eigenvalues:
+\begin{align*}
+    \begin{vmatrix}
+        1 - \lambda & -5 \\
+        1 & -1 - \lambda 
+    \end{vmatrix} &= (1 - \lambda)(-1 - \lambda) + 5 \\
+    &= -1 + \lambda  + 5\\
+    &= \lambda  + 4 \\
+    &=(\lambda + 2i)(\lambda - 2i)
+\end{align*}
+so \( \lambda = \pm 2i \). Since this is purely complex, by theorem 1 we have the critical point is a  stable center.
+\iffinal
+    \begin{figure}[H]
+        \centering
+        \includegraphics[scale = 0.15]{plot of direction field(12).png}
+    \end{figure}
+\fi
+It turns out it is a stable center
+\section{6.3}  
+\subsection*{1} 
+For (1) and (2), we have the system
+\begin{align*}
+    \frac{dx}{dt} &= 200x -4xy, \\
+    \frac{dy}{dt} &= -150y + 2xy
+\end{align*}
+We first find the jacobian of this system
+\begin{align*}
+    J(x,y) &= \begin{bmatrix}
+        \frac{\partial}{\partial x}\left(200x -4xy\right) & \frac{\partial}{\partial y}\left(200x -4xy\right) \\
+        \frac{\partial}{\partial x}\left(-150y + 2xy\right) & \frac{\partial}{\partial y}\left(-150y + 2xy\right)
+    \end{bmatrix} \\
+    &= \begin{bmatrix}
+        200 - 4y & -4x \\
+        2y & -150 + 2x
+    \end{bmatrix}
+\end{align*}
+(both graphs are measured in 100s, scaled for rendering)
+For problem one, we find the linearization near \( (0,0) \) and \( (75,50) \). First we have
+\begin{align*}
+    J(0,0) &= \begin{bmatrix}
+        200 - 4(0) & -4(0) \\
+        2(0) & -150 + 2(0)
+    \end{bmatrix} \\
+    &= \begin{bmatrix}
+        200  & 0 \\
+        0 & -150 
+    \end{bmatrix}
+\end{align*}
+We can then find the eigenvalues
+\begin{align*}
+    \begin{vmatrix}
+        200 - \lambda  & 0 \\
+        0 & -150 - \lambda
+    \end{vmatrix} &= (200 - \lambda)(-150 - \lambda)
+\end{align*}
+So we have \( \lambda = -150, 200\). Since these are real and one is below 0 while one is above, this system has an unstable saddle point at \( (0,0) \). 
+\iffinal
+    \begin{figure}[H]
+        \centering
+        \includegraphics[scale=0.15]{plot of direction field(15).png}
+    \end{figure}
+\fi For the second critical point, we have
+\begin{align*}
+    J(75,50) &= \begin{bmatrix}
+        200 - 4(50) & -4(75) \\
+        2(50) & -150 + 2(75)
+    \end{bmatrix} \\
+    &= \begin{bmatrix}
+        0  & -300 \\
+        100 & 0
+    \end{bmatrix}
+\end{align*}
+We can find the eigenvalues
+\begin{align*}
+    \begin{vmatrix}
+         - \lambda  & -300 \\
+        100 & - \lambda
+    \end{vmatrix} &= \lambda^2 + 30000
+\end{align*}
+So we have two pure imaginary roots \( \lambda = \pm i\sqrt{30000} \). This indicates a center in the linearized system and either a stble center in the original system or a stable/unstable spiral point.
+\iffinal
+    \begin{figure}[H]
+        \centering
+        \includegraphics[scale=0.15]{plot of direction field(16).png}
+    \end{figure}
+\fi 
+These are both consistent with the original figure.
+\subsection*{2} 
+\[ \frac{dy}{dx} = \frac{-150y + 2xy}{200x -4xy} \]
+We can solve this by turning it into a seperable equation
+\begin{align*}
+     \frac{dy}{dx} &= \frac{-150y + 2xy}{200x -4xy} \\
+     &= \frac{y(-150 + 2x)}{x(200 -4y)} \\
+     \frac{(200 -4y)}{y} \, dy &=\frac{(-150 + 2x)}{x} \, dx \\
+     \frac{200}{y}  - 4 \, dy &=\frac{-150}{x} + 2 \, dx \\
+     \int \frac{200}{y}  - 4 \, dy &= \int \frac{-150}{x} + 2 \, dx \\
+      200\ln(y)  - 4y &= -150\ln(x) + 2x + C\\
+       200\ln(y) + 150\ln(x) - 2x - 4y &= C
+\end{align*}
+\iffinal
+    \begin{figure}[H]
+        \centering
+        \includegraphics[scale=0.15,trim={0 13cm 0 13cm},clip]{desmos-graph.png}
+    \end{figure}
+\fi
+\subsection*{27} 
+\( \frac{dx}{dt} = 2xy - 4x, \ \frac{dy}{dt} = xy - 3y \). This will have exponential population growth in the absense of the other species. This will be a cooperative interaction type. We can then find the critical points
+\begin{align*}
+    x(2y - 4) &= 0
+    y(x-3) &= 0,
+    x&= 0 \implies y = 0, \\
+    y &= 2 \implies x = 3
+\end{align*}
+so we have two critical points, \( (0,0) \) and \( (3,2) \).
+If we look at the jacobian of the system, we find 
+\begin{align*}
+    J(x,y) &= \begin{bmatrix}
+        2y - 4 & 2x \\
+        y & x - 3
+    \end{bmatrix}
+    J(0,0) &= \begin{bmatrix}
+         - 4 & 0 \\
+        0 & - 3
+    \end{bmatrix}
+\end{align*}
+We can find the eigenvalues of this
+\begin{align*}
+    \begin{vmatrix}
+         - 4 - \lambda & 0 \\
+        0 & - 3 - \lambda
+    \end{vmatrix} &= (- 4 - \lambda)(- 3 - \lambda) \\
+\end{align*}
+so we have \( \lambda = -4, -3 \). These are both real and negative so this point \( (0,0) \) will be a stable improper node. 
+For \( (3,2) \) we find
+\begin{align*}
+    J(3,2) &= \begin{bmatrix}
+        4 - 4 & 6 \\
+        2 & 3 - 3
+    \end{bmatrix}\\
+    &= \begin{bmatrix}
+        0 & 6 \\
+        2 & 0
+    \end{bmatrix}
+\end{align*}
+We can find the eigenvalues of this
+\begin{align*}
+    \begin{vmatrix}
+        0 - \lambda & 6\\
+        2 & 0 - \lambda
+    \end{vmatrix} &= \lambda^2 - 12 \\
+    &= (\lambda + 2\sqrt{3})(\lambda - 2\sqrt{3})
+\end{align*}
+Thus we have \( \lambda_1 < 0 < \lambda_2 \). This means we'll have an unstable saddle point at \( (3,2) \). Thus these two species cannot coexist.
+\iffinal
+    \begin{figure}[H]
+        \centering
+        \includegraphics[scale=0.15]{plot of direction field(18).png}
+    \end{figure}
+\fi
+Which is what we find
+\subsection*{29} 
+\( \frac{dx}{dt} =  3x - x^2 - \frac{1}{2}xy, \frac{dy}{dt} = 4y - 2xy \). This system describes a competative population where the \( x \) population has logistic growth while the \( y \) population does not. We find the critical points:
+\begin{align*}
+    x(3 - x - \frac{1}{2}y) &= 0
+     y(4 - 2x) &= 0,
+     x &= 0 \implies y = 0, \\
+     y &= 0 \implies x = 0 \text{ or } x = 3
+     x &= 2 \implies y = 2
+\end{align*}
+Thus we have the critical points \( (0,0), (3,0), (2,2) \).
+We find the jacobian of the system
+\begin{align*}
+    J(x,y) &=
+       \begin{bmatrix}
+         3 - 2x - \frac{1}{2}y & \frac{1}{2}x \\
+         2y & 4 - 2x
+       \end{bmatrix}
+\end{align*}
+We can then find the jacbian and eigenvalues of each of our critical points. For \( (0,0) \)
+\begin{align*}
+    J(0,0) &=
+       \begin{bmatrix}
+         3  &  0\\
+         0 & 4 
+       \end{bmatrix}, \\
+       0 &= \begin{vmatrix}
+         3  - \lambda&  0\\
+         0 & 4 - \lambda
+       \end{vmatrix} \\
+       &= (3  - \lambda)(4 - \lambda), \\
+       \lambda &= 3, 4
+\end{align*}
+For \( (3,0) \)
+\begin{align*}
+    J(3,0) &=
+       \begin{bmatrix}
+         3 - 6 & \frac{3}{2} \\
+         0 & 4 - 6
+       \end{bmatrix} \\
+       &=
+       \begin{bmatrix}
+         -3 & \frac{3}{2} \\
+         0 &- 2
+       \end{bmatrix}, \\
+       0 &= \begin{vmatrix}
+         -3  - \lambda&  \frac{3}{2}\\
+         0 & -2 - \lambda
+       \end{vmatrix} \\
+       &= (-3  - \lambda)(-2 - \lambda), \\
+       \lambda &= -3, -2
+\end{align*}
+For \( (2,2) \)
+\begin{align*}
+    J(2,2) &=
+       \begin{bmatrix}
+         3 - 4 - 2 & 1 \\
+         4 & 4 - 4
+       \end{bmatrix} \\
+       &=
+       \begin{bmatrix}
+         -3 & 1 \\
+         4 & 0
+       \end{bmatrix}, \\
+        0 &= \begin{vmatrix}
+         -3  - \lambda&  1\\
+         4 & - \lambda
+       \end{vmatrix} \\
+       &= (-3  - \lambda)(-\lambda) - 4 \\
+       &= \lambda^2 + 3\lambda - 4
+       &= (\lambda + 1)(\lambda - 4)
+\end{align*}
+For \( (0,0) \), we had both eigenvalues were positive real. This means the original critical point is an unstable improper node. For \( (3,0) \) we had both were negative real, so the node is an stable improper node. 
+For \( (2,2) \), we had one real positive and one real negative, so we will get an unstable saddle point.
+\iffinal
+    \begin{figure}[H]
+        \centering
+        \includegraphics[scale=0.15]{plot of direction field(19).png}
+    \end{figure}
+\fi
+Which we see.
+\subsection*{31} 
+\( \frac{dx}{dt} = 3x - x^2 - \frac{1}{4}xy, \ \frac{dy}{dt} = xy - 2y \). This system is a predator prey system (\( x \) prey, \( y \) predator). \( x \) is logistic and \( y \) is exponential. 
+We can find the critical points. Clearly \( (0,0) \) is one. The others are \( (3,0) \) and \( (2,4) \). We can find the jacobian 
+\begin{align*}
+    J(x,y) &= \begin{bmatrix}
+        3 - 2x - \frac{1}{4}y & -\frac{1}{4}x \\
+        y & x - 2
+    \end{bmatrix}
+\end{align*}
+We can check each of these critical points for their eigenvalues
+\begin{align*}
+    J(0,0) &= \begin{bmatrix}
+        3  & 0 \\
+        0 & - 2
+    \end{bmatrix}, \\
+    \lambda = 3, -2
+\end{align*}
+So \( (0,0) \) is an unstable saddle point. 
+\begin{align*}
+    J(3,0) &= \begin{bmatrix}
+        -3 & -\frac{3}{4} \\
+        0 & 1
+    \end{bmatrix}, \\
+    \lambda &= -3, 1
+\end{align*}
+So \( (3,0) \) is als an unstable saddle point
+\begin{align*}
+    J(2,4) &= \begin{bmatrix}
+        -2 & -\frac{1}{2} \\
+        4 & 0
+    \end{bmatrix}, \\
+    0 &= \begin{vmatrix}
+         -2 - \lambda & -\frac{1}{2} \\
+        4 & - \lambda
+    \end{vmatrix} \\
+    &= (-2 - \lambda)(- \lambda) + 2 \\
+    &=\lambda^2 + 2\lambda + 2 \\
+    \lambda &= \frac{-2 \pm \sqrt{4 - 8}}{2} \\
+     &= -1 \pm i\\
+\end{align*}
+So \( (2,4) \) is a stable spiral point.
+\iffinal
+    \begin{figure}[H]
+        \centering
+        \includegraphics[scale=0.15]{plot of direction field(20).png}
+    \end{figure}
+\fi
+Which is what we find
+\subsection*{33}
+\( \frac{dx}{dt} = 30x - 2x^2 - xy, \ \frac{dy}{dt} = 80y- 4y^2 + 2xy \). This describes a predator prey system with logistic population growth for both. We find the critical points. Clearly \( (0,0) \) is one. If we look at the factored equations: \( x(30 - 2x - y) \) and \( y(80- 4y + 2x) \) we see that if \( x = 0, \) \( y = 20 \) and if \( y = 0 \), \( x = 15 \). We also have the final solution that can be found by solving the system:
+\begin{align*}
+    30 - 2x - y &= 0 \\
+    80- 4y + 2x &= 0, \\
+    y &= 30 - 2x \\
+    80- 4(30 - 2x) + 2x &= 0 \\
+    80- 120 + 8x + 2x &= 0 \\
+    -40 + 10x &= 0 \\
+    x &= 4 \\
+    y &= 22
+\end{align*}
+So we have the four points \( (0,0), (0,20), (15,0), (4,22) \). We can find the jacobian of the system
+\begin{align*}
+    J(x,y) &= \begin{bmatrix}
+        30 - 4x - y & -x \\
+        2y & 80 - 8y + 2x
+    \end{bmatrix}
+\end{align*}
+We can then substitute in each of these critical points and find their eigenvalues. For \( (0,0) \),
+\begin{align*}
+    J(x,y) &= \begin{bmatrix}
+        30 & 0 \\
+        0 & 80
+    \end{bmatrix}, \\
+    \lambda &= 30, 80
+\end{align*}
+For \( (15,0) \)
+\begin{align*}
+    J(15,0) &= \begin{bmatrix}
+        -30 & -15 \\
+        0 & 110
+    \end{bmatrix}, \\
+    \lambda &= -30,110
+\end{align*}
+For \( (0,20) \)
+\begin{align*}
+    J(0,20) &= \begin{bmatrix}
+        10 & 0 \\
+        40 & -80 
+    \end{bmatrix}, \\
+    \lambda &= 10, -80
+\end{align*}
+And for \( (4,22) \)
+\begin{align*}
+    J(4,22) &= \begin{bmatrix}
+        30 - 16 - 22 & -4 \\
+        44 & 80 - 176 + 8
+    \end{bmatrix} \\
+    &= \begin{bmatrix}
+        -8 & -4 \\
+        44 & -88
+    \end{bmatrix} \\
+    0 &= \begin{vmatrix}
+        -8 - \lambda & -4 \\
+        44 & -88 - \lambda
+    \end{vmatrix} \\
+    &= (-8 - \lambda)(-88 - \lambda) + 176 \\
+    &= \lambda^2 + 96\lambda + 880 \\
+    \lambda &= \frac{-96 \pm \sqrt{96^2 - 4(880)}}{2} \\
+    &= \frac{-96 \pm \sqrt{9216 - 3520}}{2} \\
+    &= \frac{-96 \pm 8\sqrt{89}}{2} \\
+    &= -48 \pm 4\sqrt{89}\\
+     &\approx -48 \pm 37.74
+\end{align*}
+Thus we see that \( (0,0) \) is an unstable improper node, \( (15,0) \) and \( (0,20) \) are both unstable saddle points, and \( 4,22 \) is a stable improper node.
+\iffinal
+    \begin{figure}[H]
+        \centering
+        \includegraphics[scale=0.15]{plot of direction field(21).png}
+    \end{figure}
+\fi
+Which is confirmed by the graph
+\section{6.4}  
+\subsection*{1} 
+\( \frac{dx}{dt} = 1 + 2y - e^x, \frac{dy}{dt} = -x - 4 \sin y \). We notice that \( (0,0) \) is a critical point,
+\begin{align*}
+    1 + 2(0) - e^0 &= 1 - 1 = 0 
+    -(0) - 4 \sin (0) &= -4(0) = 0
+\end{align*}
+We can find the jacobian of the system
+\begin{align*}
+    J(x,y) = \begin{bmatrix}
+        -e^x & 2 \\ -1 & -4\cos y
+    \end{bmatrix}
+\end{align*}
+We plug in the critical point an find the eigenvalues
+\begin{align*}
+    J(0,0) &= \begin{bmatrix}
+        -e^0 & 2 \\ -1 & -4\cos 0
+    \end{bmatrix} \\ 
+    &= \begin{bmatrix}
+        -1 & 2 \\ -1 & -4
+    \end{bmatrix}, \\
+    0 &= \begin{vmatrix}
+        -1 - \lambda & 2 \\ -1 & -4 - \lambda
+    \end{vmatrix} \\
+    &= ( -1 - \lambda)(-4 - \lambda) + 2 \\
+    &= \lambda^2 + 5\lambda + 6 \\
+    &= (\lambda + 2)(\lambda + 3)
+\end{align*}
+so \( \lambda = -2,-3 \) which are both real and negative, so the critical point in the original system is a stable improper node
+\iffinal
+    \begin{figure}[H]
+        \centering
+        \includegraphics[scale=0.15]{plot of direction field(22).png}
+    \end{figure}
+\fi
+\subsection*{3} 
+\( \frac{dx}{dt} = -1 + 2y + e^x, \frac{dy}{dt} = 8x+ e^y - 1\). We notice that \( (0,0) \) is a critical point,
+\begin{align*}
+    -1 + 2(0) + e^0 &= -1 + 1 = 0
+    8(0) + e^0 - 1 &= 1 - 1 = 0
+\end{align*}
+We can find the jacobian and the eigenvalues
+\begin{align*}
+    J(x,y) &= \begin{bmatrix}
+        e^x & 2 \\
+        8 & e^y
+    \end{bmatrix}, \\
+    J(0,0) &= \begin{bmatrix}
+        1 & 2 \\
+        8 & 1
+    \end{bmatrix}, \\
+    0 &= \begin{vmatrix}
+        1 - \lambda & 2 \\
+        8 & 1- \lambda
+    \end{vmatrix} \\
+    &= (1 - \lambda)^2 - 16 \\
+    &= \lambda^2 - 2\lambda - 15,
+    \lambda &= \frac{2 \pm \sqrt{4 - 60}}{2} \\
+    &= \frac{2 \pm \sqrt{56}}{2} \\
+    &= \frac{2 \pm 2i\sqrt{14}}{2} \\
+    &= 1 \pm i\sqrt{14}
+\end{align*}
+So \( \lambda \) is complex with positive real part, meaning it is an unstable spiral point
+\iffinal
+    \begin{figure}[H]
+        \centering
+        \includegraphics[scale=0.15]{plot of direction field(23).png}
+    \end{figure}
+\fi
+\subsection*{5} 
+\(\frac{dx}{dt} -x + \sin(y), \frac{dy}{dt} = 2x \). We see from the first equation that \( x \) must be \( 0 \). This means \( \sin(y) \) must also be \( 0 \), which happens when \( y = n\pi \). Thus we have critical points \( (0,n \pi) \), \( n \in \Z \). We find the jacobian of the system
+\begin{align*}
+    J(x,y) &= \begin{bmatrix}
+        -1 & \cos (y) \\
+        2 & 0
+    \end{bmatrix}
+\end{align*}
+We have two cases, when \( n \) is odd and when \( n \) is even. When \( n \) is odd we have
+\begin{align*}
+    J(0,n\pi) &= \begin{bmatrix}
+        -1 & -1 \\
+        2 & 0
+    \end{bmatrix},\\
+    0 &= \begin{vmatrix}
+        -1 - \lambda & -1 \\
+        2 & - \lambda
+    \end{vmatrix} \\
+    &= \lambda^2 + \lambda + 2 \\
+    \lambda &= \frac{-1 \pm \sqrt{1 - 8}}{2} \\
+    &= \frac{-1 \pm i\sqrt{7}}{2}
+\end{align*}
+This is imaginary with negative real part, so we will get a stable spiral point. When \( n \) is even, we have
+\begin{align*}
+    J(0,n\pi) &= \begin{bmatrix}
+        -1 & 1 \\
+        2 & 0
+    \end{bmatrix},\\
+    0 &= \begin{vmatrix}
+        -1 - \lambda & 1 \\
+        2 & - \lambda
+    \end{vmatrix} \\
+    &= \lambda^2 + \lambda -2 \\
+    \lambda &= \frac{-1 \pm \sqrt{1 + 8}}{2} \\
+    &= \frac{-1 \pm 3}{2}
+\end{align*}
+which gives one positive and one negative term for \( \lambda \), so these will be unstable saddle points.
+\iffinal
+    \begin{figure}[H]
+        \centering
+        \includegraphics[scale=0.15]{plot of direction field(24).png}
+    \end{figure}
+\fi
+\subsection*{12} 
+\( x'' + 20x - 5x^3 = 0 \). We make the substitution \( x' = y \) and we get the system \( y' = -20x + 5x^3 \). We find that the critical points are \( (0,0), (-2,0), (2,0)\). We can find the jacobian of the system
+\begin{align}
+    J(x,y) &= \begin{bmatrix}
+        0 & 1 \\
+        -20 + 15x^2 & 0 \\
+    \end{bmatrix}
+\end{align}
+We start with \( (0,0) \). We thus have
+\begin{align*}
+    J(0,0) &= \begin{bmatrix}
+        0 & 1 \\
+        -20 & 0 \\
+    \end{bmatrix}, \\
+    0 &= \begin{vmatrix}
+         -\lambda & 1 \\
+        -20 & -\lambda \\
+    \end{vmatrix} \\
+    &= \lambda^2 + 20, \\
+    \lambda &= \pm 2\sqrt{5}i
+\end{align*}
+Since this is pure imaginary, we can't say much about the original critical point, other than it is a center or a spiral. For \( (\pm 2,0) \), we have 
+\begin{align*}
+    J(\pm 2,0) &= \begin{bmatrix}
+        0 & 1 \\
+        40 & 0 \\
+    \end{bmatrix}, \\
+    0 &= \begin{vmatrix}
+         -\lambda & 1 \\
+        40 & -\lambda \\
+    \end{vmatrix} \\
+    &= \lambda^2 - 40, \\
+    \lambda &= \pm 2\sqrt{10}
+\end{align*}
+so we will find a saddle there. This matches the figure.
+\subsection*{13}
+\( x'' + 2x' + 20x - 5x^3 = 0\). We make the substitution \( x' = y \), \( y' =  -2y - 20x + 5x^3\). This has critical points \( (0,0), (-2,0), (2,0) \). We find the jacobian of the system
+\begin{align*}
+    J(x,y) &= \begin{bmatrix}
+        0 & 1 \\
+        -20 + 15x^2 & -2
+    \end{bmatrix}
+\end{align*}
+We can then check the critical points. For \( (0,0) \) we have
+\begin{align*}
+    J(0,0) &= \begin{bmatrix}
+        0 & 1 \\
+        -20  & -2
+    \end{bmatrix}, \\
+    0 &= \begin{vmatrix}
+        - \lambda & 1 \\
+        -20  & -2 - \lambda
+    \end{vmatrix} \\
+    &= \lambda^2 + 2\lambda + 20 \\
+    \lambda &= \frac{-2 \pm \sqrt{4 - 80}}{2} \\
+    &= -1 \pm \frac{\sqrt{76}}{2}i
+\end{align*}
+This is complex with negative real part so it will be a stable spiral. For \( (\pm 2, 0) \) we have
+\begin{align*}
+    J(\pm 2,0) &= \begin{bmatrix}
+        0 & 1 \\
+        40  & -2
+    \end{bmatrix}, \\
+    0 &= \begin{vmatrix}
+        - \lambda & 1 \\
+        40  & -2 - \lambda
+    \end{vmatrix} \\
+    &= \lambda^2 + 2\lambda - 40 \\
+    \lambda &= \frac{-2 \pm \sqrt{166}}{2} \\
+\end{align*}
+so we have \( \lambda_1 < 0 \lambda_2 \), meaning a saddle point. This matches the figure
+\section{7.1}  
+\subsection*{1}
+\( f(t) = t \). We already know that \( \mathcal{L}(t^a) = \frac{\Gamma(A)}{s^{a+1}} \). Since here \( a = 1 \), we have \( \Gamma(1) = 1! = 1 \), so \( \mathcal{L}(t) = \frac{1}{s^2}, \ s \in \R_{>0} \)
+\subsection*{7}
+This problem is described by a graph, but we can also describe it as a piecewise function
+\[ f(t) = \begin{cases}
+    1 & 0 < t \leq 1 \\
+    0 & t > 1
+\end{cases} \]
+Since for the case of \( t > 1 \), we simply have \( \int_{1}^\infty 0 \, dt = 0 \), so this part doesn't matter. We then just evaluate  
+\begin{align*}
+    \mathcal{L}(1) &= \int_0^1 e^{-st} \, dt \\
+    &= -\frac{e^{-st}}{s} \big|_0^1 \\
+    &=  -\frac{e^{-s}}{s} + \frac{1}{s} \\
+    &= \frac{1 - e^{-s}}{s}
+\end{align*}
+\subsection*{9}
+This problem is described by a graph, but we can also describe it as a piecewise function
+\[ f(t) = \begin{cases}
+    t & 0 < t \leq 1 \\
+    0 & t > 1
+\end{cases} \]
+Since for the case of \( t > 1 \), we simply have \( \int_{1}^\infty 0 \, dt = 0 \), so this part doesn't matter. We then just evaluate  
+\begin{align*}
+    \mathcal{L}(1) &= \int_0^1 e^{-st}t \, dt \\
+    &= \int_0^1 u \, dv &&u = t, \ dv =e^{-st} \\
+    &=  uv\big|_0^1 - \int_0^1 v \, du \\
+    &=  -\frac{te^{-st}}{s}\big|_0^1 + \int \frac{e^{-st}}{s} \, dt\\
+    &=  -\frac{te^{-st}}{s}\big|_0^1 -\frac{e^{-st}}{s^2}\big|_0^1 \\
+    &= \left( -\frac{e^{-st}}{s} \right) -\left(\frac{e^{-s}}{s^2} - \frac{1}{s^2} \right) \\
+    &= \frac{1}{s^2}\left(-se^{-st} - e^{-st} + 1\right)
+\end{align*}
+\subsection*{13}
+\( f(t) = t - 2e^{3t} \). We have
+\begin{align*}
+    \mathcal{L}(f(t)) &= \mathcal{L}(t - 2e^{3t})\\
+    &= \mathcal{L}(t) - 2\mathcal{L}(e^{3t}) \\
+    &=  \frac{1}{s^2} - 2\left(\frac{1}{s - 3}\right), \ s > 3\\
+    &= \frac{s-3}{s^2(s-3)} - \frac{2s^2}{s^2(s - 3)}, \ s > 3\\
+    &= -\frac{2s^2 - s + 3}{s^3-3s^2} , \ s > 3
+\end{align*}
+\subsection*{23}
+\( F(s) = \frac{3}{s^4} \). We can notice that \( \mathcal{L}(t^3)  = \frac{6}{s^4}\), so therefore \( \mathcal{L}(\frac{t^3}{2}) =\frac{3}{s^4} \). Thus \solution{\( f(t) = \frac{t^3}{2}\)}
+\subsection*{27}
+\( F(s) = \frac{3}{s-4} \). We note that \( \mathcal{L}(e^{4t}) = \frac{1}{s-4} \). Thus \solution{\( f(t) = 3e^{4t} \)}
+\subsection*{29}
+\( F(s) = \frac{5-3s}{s^2+9} \). We can notice that we can split this into \( F(s) =  \frac{5}{s^2+3^2} -  \frac{3s}{s^2+3^2} \). We then notice that \( \mathcal{L}(\sin 3t) = \frac{3}{s^2+3^2} \) and \(  \mathcal{L}(\cos 3t) = \frac{s}{s^2+3^2}\). Thus 
+\solution{\( f(t) = \frac{5}{3}\sin 3t - 3\cos 3t \)}
+\subsection*{31}
+\( F(s) = \frac{10s- 3}{25 - s^2} \). Notice that
+\begin{align*}
+     F(s) &= \frac{10s- 3}{25 - s^2} \\
+     &= \frac{3 - 10s}{s^2 - 5^2} \\
+      &= \frac{3 }{s^2 - 5^2}  -  \frac{ 10s}{s^2 - 5^2} \\
+\end{align*}
+Also notice that \( \mathcal{L}(\sinh 5t) = \frac{5}{s^2 - 5^2} \) and \( \mathcal{L}(\cosh 5t) = \frac{s}{s^2 - 5^2}  \). Thus
+\solution{\( f(t) = \frac{3}{5}\sinh 5t - 10\cosh 5t \)}
+\section{7.2}  
+\subsection*{1}
+\( x'' + 4x = 0, \ x(0) = 5, \ x'(0) = 0\). We have 
+\begin{align*}
+    \mathcal{L}(x'' + 4x = 0) &= \mathcal{L}(0) \\
+    \lap(x'') + 4\lap(x) &= 0 \\
+    s\lap(x') - x'(0) + 4\lap(x) &= 0 \\
+    s^2\lap(x) - sx(0) - x'(0) + 4\lap(x) &= 0 \\
+    X(s^2 + 4) - 5s &= 0 \\ 
+    X &= \frac{5s}{s^2 + 4} \\
+    x(t) &= \lap^{-1}\left(\frac{5s}{s^2 + 4} \right) \\
+    &= 5\cos(2t)
+\end{align*}
+\subsection*{3}
+\( x'' - x' - 2x = 0, \ x(0) = 0, \ x'(0) = 2 \). We have
+\begin{align*}
+    \lap(x'' - x' - 2x) &= \lap(0) \\
+    \lap(x'') - \lap(x') - \lap(2x) &= 0 \\
+    s^2\lap(x) - sx(0) - x'(0) - s\lap(x) + x(0) - 2\lap(x) &= 0 \\
+     s^2X - 2 - sX - 2X &= 0 \\
+     X(s^2 - s - 2) &= 2 \\
+      X &= \frac{2}{(s^2 - s - 2)} \\
+      &= \frac{2}{(s-2)(s+1)}, \\
+      \frac{A}{s-2} + \frac{B}{s+1} &= \frac{2}{(s-2)(s+1)} \\
+      \frac{A(s+1)}{(s-2)(s+1)} + \frac{B(s-2)}{(s-2)(s+1)} &= \frac{2}{(s-2)(s+1)} \\
+       A(s+1) + B(s-2) &= 2 \\
+       As+A + Bs-2B &= 2 \\
+       A &= -B \\
+        -3B &= 2 \\
+        B &= \frac{-2}{3}, \\
+        A &= \frac{2}{3}, \\
+        X &= \frac{2}{3(s-2)} - \frac{2}{3(s+1)} \\
+        x(t) &= \lap^{-1}\left( \frac{2}{3(s-2)} - \frac{2}{3(s+1)}\right) \\
+        &= \frac{2}{3} \lap^{-1}\left( \frac{1}{s-2}\right) -\frac{2}{3} \lap^{-1}\left(\frac{1}{s+1}\right) \\
+        &=\frac{2}{3}e^{2t} - \frac{2}{3}e^{-t}
+\end{align*}
+\subsection*{5}
+\( x'' + x = \sin(2t); \ x(0) = x'(0) = 0 \)
+\begin{align*}
+    \lap(x'') + \lap(x) &= \lap(\sin 2t) \\
+    s^2X + X &= \frac{2}{s^2 + 4} \\
+    X(s^2 + 1) &= \frac{2}{s^2 + 4} \\
+    X &= \frac{2}{(s^2 + 4)(s^2 + 1)}, \\
+    \frac{A}{s^2 + 4} + \frac{B}{s^2 + 1} &= \frac{2}{(s^2 + 4)(s^2 + 1)}, \\
+    A(s^2 + 1) + B(s^2 + 4) &= 2 \\
+    A &= -B \\
+    B &= \frac{2}{3}, \\
+    X &=-\frac{1}{3}\frac{2}{s^2 + 4} + \frac{2}{3}\frac{1}{s^2 + 1} \\
+    x(t) &= -\frac{1}{3}\lap^{-1}\left(\frac{2}{s^2 + 4}\right) + \frac{2}{3}\lap^{-1}\left(\frac{1}{s^2 + 1}\right) \\
+     &= -\frac{1}{3}\sin(2t) + \frac{2}{3}\sin(t) \\
+\end{align*} 
+\subsection*{7}
+\( x'' + x = \cos(3t), \ x(0) = 1, \ x'(0) = 0 \)
+\begin{align*}
+    \lap(x'') + \lap(x) &= \lap(\cos(3t)) \\
+    s^2X - sx(0) - x'(0) + X &= \frac{s}{s^2 + 9} \\
+    X(s^2 + 1) - s &= \frac{s}{s^2 + 9} \\
+    X(s^2 + 1) &= \frac{s}{s^2 + 9} + s\\
+    X(s^2 + 1) &= \frac{s}{s^2 + 9} + \frac{s^3 + 9s}{s^2 + 9}\\
+    X &= \frac{s^3 + 10s}{(s^2 + 9)(s^2 + 1)}\\
+    s\left(\frac{A}{(s^2 + 9)} + \frac{B}{(s^2 + 1)}\right) &= s\frac{s^2 + 10}{(s^2 + 9)(s^2 + 1)} \\
+    A(s^2 + 1) + B(s^2 + 9) &= s^2 + 10 \\
+    As^2 + Bs^2 + A + 9B &= s^2 + 10 \\
+    A &= 1 - B \\
+    1 - B + 9B &= 10 \\
+    B &= \frac{9}{8} \\
+    A &= -\frac{1}{8}, \\
+    X &= \frac{-1}{8}\frac{s}{(s^2 + 9)} + \frac{9}{8}\frac{s}{(s^2 + 1)} \\
+    x(t) &= \lap^{-1}\left(\frac{-1}{8}\frac{s}{(s^2 + 9)} + \frac{9}{8}\frac{s}{(s^2 + 1)}\right) \\
+    &= \frac{-1}{8}\cos(3t) + \frac{9}{8}\cos(t) \\
+    &= \frac{1}{8}\left(9\cos(t) - \cos(3t)\right)
+\end{align*}
+\subsection*{9}
+\( x'' + 4x' + 3x = 1; \ x(0) = x'(0) = 0 \)
+\begin{align*}
+    \lap(x'' + 4x' + 3x) &= \lap(1) \\
+    s^2X + 4sX + 3X &= \frac{1}{s} \\
+    X(s^2 + 4s + 3) &= \frac{1}{s} \\
+    X&= \frac{1}{s}\cdot \frac{1}{(s+3)(s+1)} \\
+    \frac{A}{s+3} + \frac{B}{s+1} &= \frac{1}{(s+3)(s+1)} \\
+    A(s+1) + B(s+3) &= 1 \\
+    A &= -B \\
+    B &= \frac{1}{2}, \\
+    X &= \frac{1}{2} \cdot \frac{1}{s} \cdot \left(\frac{1}{s+1} - \frac{1}{s+3} \right)
+\end{align*}
+We will imply theorem 2 to find \( \lap^{-1}\left(\frac{\frac{1}{s+1} - \frac{1}{s+3}}{s}\right) \). We have 
+\begin{align*}
+    \lap^{-1}\left(\frac{\frac{1}{s+1} - \frac{1}{s+3}}{s}\right) &= \int_0^t \lap^{-1}\left(\frac{1}{\tau+1} - \frac{1}{\tau+3}\right) \, d\tau \\
+    &= \int_0^t e^{-\tau} - e^{-3\tau} \, d\tau \\
+    &= \left[-e^{-\tau} + \frac{e^{-3\tau}}{3} \right]_0^t\\
+    &=-e^{-t} + \frac{e^{-3t}}{3} - (-1 + \frac{1}{3}) \\
+    &=-e^{-t} + \frac{e^{-3t}}{3} + \frac{2}{3}
+\end{align*}
+Thus we finally have
+\[ x(t) = \frac{1}{6}\left(-3e^{-t} + e^{-3t} + 2\right) \]
+\subsection*{17}
+\( F(s) = \frac{1}{s(s-3)} \)
+We have 
+\begin{align*}
+    \lap^{-1}(F(s)) &= \lap^{-1}\left(\frac{\frac{1}{s-3}}{s}\right) \\
+    f(t) &= \int_0^t \lap^{-1}\left(\frac{1}{s-3}\right) \, d\tau \\
+    &= \int_0^t e^{3\tau} \, d\tau \\
+    &= \frac{e^{3\tau}}{3}\bigg|_0^t \\
+    &= \frac{1}{3}\left(e^{3t} - 1\right)
+\end{align*}
+\subsection*{19}
+\( F(s) = \frac{1}{s(s^2+4)} \)
+\begin{align*}
+     \lap^{-1}(F(s)) &= \lap^{-1}\left(\frac{\frac{1}{(s^2+4)}}{s}\right) \\
+     f(t) &= \int_0^t \lap^{-1}\left(\frac{1}{s^2+4}\right) \, d\tau \\
+     &= \int_0^t \frac{1}{2}\sin(2t) \, d\tau \\
+     &= \int_0^{2t} \frac{1}{4}\sin(u) \, du \\
+     &= -\frac{1}{4}\cos(u) \bigg|_0^{2t}\\
+     &= -\frac{1}{4}\cos(2t) + \frac{1}{4} \\
+     &= \frac{1}{4}\left(1 - \cos(2t)\right)
+\end{align*}
+\subsection*{21}
+\( F(s) = \frac{1}{s^2(s^2 + 1)} \)
+\begin{align*}
+    \lap^{-1}(F(s)) &= \lap^{-1}\left(\frac{\frac{1}{s(s^2 + 1)}}{s}\right) \\
+    f(t) &= \int_0^t \lap^{-1}\left(\frac{1}{s(s^2 + 1)}\right) \, d\tau, \\
+    \lap^{-1}\left(\frac{1}{s(s^2 + 1)}\right) &= \int_0^t \lap^{-1}\left(\frac{1}{s^2 + 1} \right) \, d\tau \\
+    &= \int_0^t \sin(\tau) \, d\tau \\
+    &= -\cos(t) + 1 \\
+    f(t) &= \int_0^t -\cos(\tau) + 1 \, d\tau, \\
+    &=  -\sin(\tau) + \tau \bigg|_0^t \\
+    &=  -\sin(t) + t
+\end{align*}
+\subsection*{23}
+\( F(s) = \frac{1}{s^2(s^2-1)} \)
+\begin{align*}
+    \lap^{-1}(F(s)) &= \lap^{-1}\left(\frac{\frac{1}{s(s^2 - 1)}}{s}\right) \\
+    f(t) &= \int_0^t \lap^{-1}\left(\frac{1}{s(s^2 - 1)}\right) \, d\tau, \\
+    \lap^{-1}\left(\frac{1}{s(s^2 - 1)}\right) &= \int_0^t \lap^{-1}\left(\frac{1}{s^2 - 1} \right) \, d\tau \\
+    &= \int_0^t \sinh(\tau) \, d\tau \\
+    &= \cosh(t) - 1 \\
+    f(t) &= \int_0^t \cosh(t) - 1 \, d\tau, \\
+    &=  \sinh(\tau) - \tau \bigg|_0^t \\
+    &=  \sinh(t) - t
+\end{align*}
+\section{7.3}  
+\subsection*{1}
+\( f(t) = t^4e^{\pi t} \). We have \( \lap(e^{at}f(t)) = F(s-a) \), so we just have \( \lap(t^4) = \frac{4!}{s^5} = \frac{24}{s^5} \). Thus \( \lap(t^4e^{\pi t}) =   \frac{24}{(s-\pi)^5} \)
+\subsection*{3}
+\( f(t) =e^{-2t}\sin 3\pi t \). We have \( \lap(\sin 3\pi t) = \frac{3\pi}{s^2 + 9\pi^2} \) so \( \lap(e^{-2t}\sin 3\pi t) = \frac{3\pi}{(s+2)^2 + 9\pi^2}\)
+\subsection*{5}
+\( F(s) = \frac{3}{2s - 4} = \frac{3}{2} \cdot \frac{1}{s - 2} \). Thus we have \( \lap^{-1}(\frac{3}{2} \cdot \frac{1}{s - 2}) =\frac{3}{2}e^{2t}  \)
+\subsection*{7}
+\( F(s) = \frac{1}{s^2 + 4s + 4}  = \frac{1}{(s+2)^2}\). Thus
+\( \lap(\frac{1}{s^2 + 4s + 4} ) = te^{-2t}\)
+\subsection*{9}
+\( F(s) = \frac{3s+ 5}{s^2 - 6s +25} =\frac{3s+ 5}{(s-3)^2 + 4^2} = \frac{3(s-3) + 14}{(s-3)^2 + 4^2} = 3\frac{s-3}{(s-3)^2 + 4^2} + \frac{14}{4} \cdot \frac{4}{(s-3)^2 + 4^2}\). Thus we have
+\begin{align*}
+    \lap^{-1}(\frac{3s+ 5}{s^2 - 6s +25}) &= \lap^{-1}\left(3\frac{s-3}{(s-3)^2 + 4^2} + \frac{14}{4} \cdot \frac{4}{(s-3)^2 + 4^2}\right) \\
+    &= 3\lap^{-1}\left(\frac{s-3}{(s-3)^2 + 4^2} \right)+\frac{14}{4}\lap^{-1}\left(\frac{4}{(s-3)^2 + 4^2}\right) \\
+    &= e^{3t}\left(3\cos(4t) + \frac{7}{2}\sin(4t)\right)
+\end{align*}
+\subsection*{11}
+\( F(s) = \frac{1}{s^2 - 4}  = \frac{1}{(s+2)(s-2)} \). We have 
+\begin{align*}
+    \frac{1}{(s+2)(s-2)} &= \frac{A}{s+2} + \frac{B}{s - 2} \\
+    As - 2A + Bs + 2B &= 1 \\
+    A &= - B \\
+    A &= -\frac{1}{4}, \\
+    B &= \frac{1}{4}
+\end{align*}
+Thus we have
+\begin{align*}
+    \lap^{-1}(F(s)) &= \lap^{-1}\left(-\frac{1}{4}\cdot \frac{1}{s+2} + \frac{1}{4}\cdot \frac{1}{s-2}\right) \\
+    &= \frac{1}{4}\lap^{-1}\left(-\frac{1}{s+2}\right) + \frac{1}{4}\lap^{-1} \left(\frac{1}{s-2}\right) \\
+    &= \frac{1}{4}\left( e^{2t} - e^{-2t}\right) \\
+\end{align*}
+Or just \( \frac{\sinh(2t)}{2} \)
+\subsection*{13}
+\( F(s) = \frac{5 - 2s}{s^2 + 7s + 10}  = \frac{5 - 2s}{(s+2)(s+5)}\). We have
+\begin{align*}
+    As + 2A + Bs + 5B &= 5 - 2s \\
+    As + Bs &= -2s \\ 
+    A &= -B - 2 \\
+    2(-B - 2) + 5B &= 5 \\
+    B &= 3, \\
+    A &= -5
+\end{align*}
+Thus we have \( F(s) = \frac{-5}{s+5} + \frac{3}{s+2} \). Thus 
+\begin{align*}
+    \lap^{-1}(F(s)) &= \lap^{-1}\left(\frac{-5}{s+5} + \frac{3}{s+2}\right) \\
+    &= -5e^{-5t} + 3e^{-2t}
+\end{align*}
+\subsection*{15}
+\( F(s) = \frac{1}{s^3 - 5s^2} = \frac{1}{s^2(s-5)} \). We have
+\begin{align*}
+     \frac{1}{s^2(s-5)} &= \frac{A}{s} + \frac{B}{s^2} + \frac{C}{s-5} \\
+     A(s)(s-5) + B(s-5) + Cs^2 &= 1 \\
+     As^2 - 5sA + Bs - 5B + Cs^2 &= 1 \\
+     A &= -C \\
+     A &= \frac{B}{5} \\
+     B &= -\frac{1}{5} \\
+     A &= -\frac{1}{25} \\
+     C &= \frac{1}{25}
+\end{align*}
+Thus we have
+\begin{align*}
+    \lap^{-1}(F(s)) &= \lap^{-1} \left( -\frac{1}{25}\cdot\frac{1}{s} - \frac{1}{5}\cdot\frac{1}{s^2} + \frac{1}{25}\cdot\frac{1}{s-5} \right) \\
+    &=-\frac{1}{25} - \frac{1}{5}t + \frac{1}{25}e^{5t} \\
+    &= \frac{1}{25}\left(e^{5t} - 5t - 1\right)
+\end{align*}
+\subsection*{17}
+\( F(s) = \frac{1}{s^4 - 16} \). We have \( \frac{1}{s^4 - 16} = \frac{1}{(s^2 - 4)(s^2 + 4)} = \frac{1}{(s - 2)(s+2)(s^2 + 2^2)} \). We then have
+\begin{align*}
+    \frac{1}{(s - 2)(s+2)(s^2 + 2^2)} &= \frac{A}{s-2} + \frac{B}{s+2} + \frac{Cs + D}{s^2 + 2^2} 
+\end{align*}
+We can then solve this
+\begin{align*}
+    A(s+2)(s^2+4) + B(s-2)(s^2+4) + (Cs+D)(s+2)(s-2) &= 1 \\
+    A(s^3+2s^2 + 4s+8) + B(s^3-2s^2 + 4s-8) + (s^3C - 4sC + s^2D - 4D) &= 1 \\
+    s^3(A + B + C) + s^2(2A - 2B + D) + s(4A + 4B - 4C) + 4(2A - 2B - D) &= 1 \\
+    \end{align*}
+    From this we get
+    \begin{align*}
+        A + B + C &= 0  \\
+        2A - 2B + D &= 0 \\
+        4A + 4B - 4C &= 0 \\
+        2A - 2B - D &= \frac{1}{4} \\
+    \end{align*}
+    We can create a matrix for this
+    \begin{align*}
+        \left(\begin{array}{cccc|c}
+            1 & 1 & 1 & 0 & 0 \\
+            2 & -2 & 0 & 1 & 0 \\
+            4 & 4 & -4 & 0 & 0 \\
+            2 & -2 & 0 & -1 & \frac{1}{4}
+        \end{array}\right) &= 
+        \left(\begin{array}{cccc|c}
+            1 & 1 & 1 & 0 & 0 \\
+            2 & -2 & 0 & 1 & 0 \\
+            1 & 1 & -1 & 0 & 0 \\
+            0 & 0 & 0 & -2 & \frac{1}{4}
+        \end{array}\right) \\
+        \left(\begin{array}{cccc|c}
+            0 & 0 & -2 & 0 & 0 \\
+            2 & -2 & 0 & 1 & 0 \\
+            1 & 1 & -1 & 0 & 0 \\
+            0 & 0 & 0 & 1 & -\frac{1}{8}
+        \end{array}\right) &=
+        \left(\begin{array}{cccc|c}
+            0 & 0 & 1 & 0 & 0 \\
+            1 & -3 & 0 & 0 & \frac{1}{8} \\
+            1 & 1 & 0 & 0 & 0 \\
+            0 & 0 & 0 & 1 & -\frac{1}{8}
+        \end{array}\right) \\
+        \left(\begin{array}{cccc|c}
+            0 & 0 & 1 & 0 & 0 \\
+            0 & -4 & 0 & 0 & \frac{1}{8} \\
+            1 & 1 & 0 & 0 & 0 \\
+            0 & 0 & 0 & 1 & -\frac{1}{8}
+        \end{array}\right) &=
+        \left(\begin{array}{cccc|c}
+            0 & 0 & 1 & 0 & 0 \\
+            0 & 1 & 0 & 0 & -\frac{1}{32} \\
+            1 & 0 & 0 & 0 & \frac{1}{32} \\
+            0 & 0 & 0 & 1 & -\frac{1}{8}
+        \end{array}\right)
+    \end{align*}
+Thus we have \( A = \frac{1}{32}, B = -\frac{1}{32}, C = 0, D = -\frac{1}{8} \). Thus we finally have 
+\begin{align*}
+        \lap^{-1}(F(s)) &= \lap^{-1}\left(\frac{1}{32}\left(\frac{1}{s-2} - \frac{1}{s+2} - \frac{4}{s^2 + 4} \right) \right) \\
+         &= \frac{1}{32}\left(e^{2t} - e^{-2t} - 2\sin(2t)\right) \\
+         &= \frac{1}{16}\left(\sinh(t) - \sin(2t)\right)
+\end{align*}
+\subsection*{27}
+\( x'' + 6x' + 25x = 0, \ x(0) = 2, x'(0) = 3 \)
+\begin{align*}
+   0 &= \lap(x'' + 6x' + 25x) \\
+     &= s^2\lap(x) - sx(0) - x'(0) + 6s\lap(x) - 6x(0) + 25\lap(x) \\
+    &= s^2X - 2s - 3 + 6sX - 12 + 25X \\
+    X(s^2+6s+25) &=  2s + 15 \\
+    X &= \frac{2s + 15}{s^2+6s+25} \\
+     &= \frac{2s + 15}{(s+3)^2 + 4^2} \\
+     &= \frac{2(s +3)}{(s+3)^2 + 4^2} +  \frac{9}{(s+3)^2 + 4^2} \\
+    \lap^{-1}(X) &= 2\lap^{-1}\left(\frac{s +3}{(s+3)^2 + 4^2}\right) + \frac{9}{4}\lap^{-1}\left(\frac{4}{(s+3)^2 + 4^2}\right) \\
+    &= e^{-3t}\left( 2\cos(4t) + \frac{9}{4}\sin(4t)\right)
+\end{align*}
+\subsection*{29}
+\( x''  - 4x = 3t, \ x(0) = x'(0) = 0 \)
+\begin{align*}
+    \lap( x'' - 4x ) &= \lap(3t) \\
+    s^2X  - 4X  &= \frac{3}{s^2} \\
+    X &= \frac{3}{s^2(s+2)(s-2)} \\
+    \frac{A}{s} + \frac{B}{s^2} + \frac{C}{s+2} + \frac{D}{s-2} &= \frac{3}{s^2(s^2 - 4)} \\
+   s(s^2-4)A + (s^2-4)B + s^2(s-2)C + s^2(s+2)D &= 3 \\ 
+   s^3A-4sA + s^2B-4B + s^3C-2s^2C + s^3D+2s^2D &= 3 \\ 
+   \left(\begin{array}{cccc|c}
+            0 & 1 & 0 & 0 & -\frac{3}{4} \\
+            -4 & 0 & 0 & 0 & 0 \\
+            0 & 1 & -2 & 2 & 0 \\
+            1 & 0 & 1 & 1 & 0
+        \end{array}\right) &= 
+        \left(\begin{array}{cccc|c}
+            0 & 1 & 0 & 0 & -\frac{3}{4} \\
+            1 & 0 & 0 & 0 & 0 \\
+            0 & 0 & -2 & 2 & \frac{3}{4} \\
+            0 & 0 & 1 & 1 & 0
+        \end{array}\right) \\
+        \left(\begin{array}{cccc|c}
+            0 & 1 & 0 & 0 & -\frac{3}{4} \\
+            1 & 0 & 0 & 0 & 0 \\
+            0 & 0 & 0 & 1 & \frac{3}{16} \\
+            0 & 0 & 1 & 0 & -\frac{3}{16}
+        \end{array}\right)
+\end{align*}
+Thus we have
+\begin{align*}
+    X &=\frac{1}{16}\left( -12 \cdot \frac{1}{s^2} + -3\cdot \frac{1}{s+2} + 3\cdot \frac{1}{s-2}\right) \\
+    \lap^{-1}(X) &= \frac{1}{16}\lap^{-1}\left( -12 \cdot \frac{1}{s^2} + -3\cdot \frac{1}{s+2} + 3\cdot \frac{1}{s-2}\right) \\
+    &= \frac{1}{16}\left( -12t + -3e^{-2t} + 3e^{2t}\right) \\
+    &= \frac{1}{8}\left( -6t + 3\sinh(2t)\right)  
+\end{align*}
+\subsection*{37}
+\( x'' + 4x' + 13x = te^{-t}, \ x(0) = 0, x'(0) = 2 \)
+We have
+\begin{align*}
+    \lap(x'' + 4x' + 13x ) &= \lap(te^{-t}) \\
+    s^2X - 2 + 4sX + 13X &= \frac{1}{(s+1)^2}\\
+    X(s^2  + 4s + 13) &= \frac{1}{(s+1)^2} + 2\\
+    X&= \frac{1}{((s+2)^2 + 3^2)(s+1)^2} + \frac{2}{(s+2)^2 + 3^2}
+\end{align*}
+We have
+\begin{align*}
+    \frac{A}{s+2} + \frac{B}{(s+2)^2} + \frac{Cs +D}{(s+2)^2 + 3^2} &= \frac{1}{((s+2)^2 + 3^2)(s+1)^2} \\
+\end{align*}
+Using an online calculator we get
+\begin{align*}
+    \frac{1}{50}\left(-\frac{1}{s+1} + \frac{5}{(s+1)^2} + \frac{s-2}{(s+2)^2 + 3^2}\right)
+\end{align*}
+We then get \(\left(  \frac{s-2}{(s+2)^2 + 3^2} = \frac{s + 2 - 4}{(s+2)^2 + 3^2} = \frac{s + 2 }{(s+2)^2 + 3^2} - \frac{4}{3}\cdot \frac{3}{(s+2)^2 + 3^2}\right)\)
+\begin{align*}
+    x(t) &= \frac{1}{50}\left(-e^{-t} + 5te^{-t} + \cos(3t)e^{-2t} -\frac{4}{3}\sin(3t)e^{-2t}\right) + \frac{2}{3}\sin(3t) \\
+    &= \frac{1}{50}\left(-e^{-t} + 5te^{-t} + \cos(3t)e^{-2t} -\frac{5}{3}\sin(3t)e^{-2t}\right) + \frac{1}{50} \cdot \frac{100}{3}\sin(3t) \\
+     &= \frac{1}{50}\left(-e^{-t} + 5te^{-t} + \cos(3t)e^{-2t} + \frac{96}{3}\sin(3t)e^{-2t}\right) \\
+     &= \frac{1}{50}\left(-e^{-t} + 5te^{-t} + \cos(3t)e^{-2t} +32\sin(3t)e^{-2t}\right) 
+\end{align*}
+\section{7.4}  
+\subsection*{1}
+\( f(t) = t, \ g(t) = 1 \). We have 
+\begin{align*}
+    f \ast g &= \int_0^t f(\tau)g(t - \tau) \, d\tau \\
+    &= \int_0^t \tau \, d\tau \\
+    &= \frac{\tau^2}{2}\bigg|_0^t \\
+    &= \frac{t^2}{2}
+\end{align*}
+\subsection*{5}
+\( f(t) = g(t) = e^{at} \). Thus
+\begin{align*}
+    f \ast g &= \int_0^t f(\tau)g(t - \tau) \, d\tau \\
+    &= \int_0^t  e^{a\tau}e^{a(t-\tau)} \, d\tau \\
+    &= \int_0^t  e^{a\tau}e^{at}e^{-a\tau} \, d\tau \\
+    &= e^{at}\int_0^t  e^{a\tau}e^{-a\tau} \, d\tau \\
+    &= e^{at}\int_0^t  e^{a\tau-a\tau} \, d\tau \\
+    &= e^{at}\int_0^t  e^{0} \, d\tau \\
+    &= te^{at}
+\end{align*}
+\subsection*{7}
+\( F(s) = \frac{1}{s(s-3)} = \frac{1}{s}\cdot\frac{1}{s-3}\). We have
+\begin{align*}
+    \lap^{-1}(F(s)) &= \lap^{-1}\left(\frac{1}{s}\cdot\frac{1}{s-3}\right) \\
+    &= \lap^{-1}\left(\frac{1}{s}\right) \ast \lap^{-1}\left(\frac{1}{s-3}\right) \\
+    &= 1 \ast e^{3t} \\
+    &= \int_0^t e^{3\tau} d\tau \\
+    &= \frac{e^{3\tau}}{3} \bigg|_0^t \\
+    &= \frac{e^{3t} - 1}{3}
+\end{align*}
+\subsection*{13}
+\( F(s) = \frac{s}{(s-3)(s^2+1)} = \frac{1}{s-3} \cdot \frac{s}{s^2 + 1} \). Thus
+\begin{align*}
+    \lap^{-1}(F(s)) &= \lap^{-1}\left(\frac{1}{s-3}\cdot\frac{s}{s^2+1}\right) \\
+    &= \lap^{-1}\left(\frac{1}{s-3}\right)\ast \lap^{-1}\left(\frac{s}{s^2+1}\right) \\
+    &= e^{3t} \ast \cos(t) \\
+    &= \int_0^t \cos(\tau)e^{a(t-\tau)} \, d\tau \\
+    &= \int_0^t \cos(\tau)e^{at}e^{-a\tau} \, d\tau \\
+    &= e^{at}\int_0^t \cos(\tau)e^{-a\tau} \, d\tau \\
+    &= e^{at}\left[\frac{e^{-a\tau}\left(\sin(\tau) - a\cos(\tau)\right)}{a^2 + 1}\right]_0^t \\
+    &= \frac{\sin(t) - a\cos(t)}{a^2 + 1} + \frac{ae^{at}}{a^2 + 1} \\
+    &= \frac{\sin(t) - 3\cos(t)}{10} + \frac{3e^{3t}}{10} \\
+    &= \frac{1}{10}\left(\sin(t) - 3\cos(t) + 3e^{3t}\right)
+\end{align*}
+\subsection*{15}
+\( f(t)= t\sin(3t) \). We have 
+\begin{align*}
+    \lap(t\sin(3t)) &= -\frac{d}{ds}\left(\lap(\sin(3t))\right) \\
+    &= -\frac{d}{ds}\left(\frac{3}{s^2+9}\right) \\
+    &= \frac{6s}{(s^2+9)^2} \\
+\end{align*}
+\subsection*{17}
+\( f(t) = te^{2t}\cos(3t) \). Thus we have
+\begin{align*}
+    \lap(te^{2t}\cos(3t)) &= -\frac{d}{ds}\left(\lap(e^{2t}\cos(3t))\right) \\
+    &= -\frac{d}{ds}\left(\frac{s-2}{(s-2)^2+9}\right) \\
+    &= -\left[\frac{(s-2)^2+9 - 2(s-2)^2}{((s-2)^2+9)^2}\right]\\
+    &= \frac{(s-2)^2 - 9}{((s-2)^2+9)^2} \\
+    &= \frac{s^2 - 4s -5}{(s^2 - 4s + 13)^2} \\
+\end{align*}
+\section{7.5}  
+\subsection*{1}
+\( F(s) = \frac{e^{-3s}}{s^2} \). We write \( G(s) = \frac{1}{s^2} \). We then have 
+\begin{align*}
+    \lap^{-1}(F(s)) &= \lap^{-1}\left(e^{-3s}G(s)\right) \\
+    &= u(t-3)(t-3) \\
+    &= \begin{cases}
+        0 & 0 \geq t > 3 \\
+        t-3 & 3 \leq t
+    \end{cases}
+\end{align*}
+\subsection*{3}
+\( F(s) = \frac{e^{-s}}{s+2} \). We write \( G(s) = \frac{1}{s+2} \). We then have 
+\begin{align*}
+    \lap^{-1}(F(s)) &= \lap^{-1}\left(e^{-s}G(s)\right) \\
+    &= u(t-1)e^{2-2t}
+\end{align*}
+\subsection*{5}
+\( F(s) = \frac{e^{-\pi s}}{s^2 + 1} \). We write \( G(s) = \frac{1}{s^2+1} \). We then have 
+\begin{align*}
+    \lap^{-1}(F(s)) &= \lap^{-1}\left(e^{-\pi s}G(s)\right) \\
+    &= u(t-\pi)\sin(t-\pi) \\
+    &= -u(t-\pi)\sin(t)
+\end{align*}
+\subsection*{7}
+\( F(s) = \frac{1-e^{-2\pi s}}{s^2 + 1} \). We split this into
+\( F(s) = \frac{1}{s^2 + 1} - \frac{e^{-2\pi s}}{s^2 + 1}  \). We then write \( G(s) = \frac{1}{s^2+1} \). We then have 
+\begin{align*}
+     \lap^{-1}(F(s)) &= \lap^{-1}\left(\frac{1}{s^2 + 1} - e^{-2\pi s}G(s)\right) \\
+     &= \sin(t) - u(t-2\pi)\sin(t-2\pi) \\
+     &= \sin(t)\left( 1 - u(t-2\pi)\right) \\
+\end{align*}
+\subsection*{9}
+\( F(s) = \frac{s(1+e^{-3 s})}{s^2 + \pi^2} \). We can write this as
+\begin{align*}
+    F(s) &= \frac{s(1+e^{-3 s})}{s^2 + \pi^2} \\
+    &= \frac{s+se^{-3 s}}{s^2 + \pi^2} \\
+    &= \frac{s}{s^2 + \pi^2} + e^{-3 s}\frac{s}{s^2 + \pi^2} \\
+    \lap^{-1}(F(s)) &= \lap^{-1}\left(\frac{s}{s^2 + \pi^2} + e^{-3 s}\frac{s}{s^2 + \pi^2} \right) \\
+    &= \cos(\pi t) + u(t-3)\cos(\pi(t-3)) \\
+    &= \cos(\pi t)\left( 1 - u(t-3) \right)
+\end{align*}
+\subsection*{11}
+\[ f(t) = \begin{cases}
+    2 & 0 \leq t < 3 \\
+    0 & t \geq 3
+\end{cases} \]
+This function looks like \( (1-u(x-3)g(x-3) \). we must simply find \( g(x) \). If \( g(2) = 2\), we get the desired function. Thus we have
+\( f(x) = 2 - 2u(x-3) \). Thus 
+\begin{align*}
+    \lap(f) &= \lap(2 - 2u(t-3)) \\
+    &= \frac{2}{s} - 2\frac{e^{-3s}}{s} \\
+    &= \frac{2}{s}\left(1 - e^{-3s}\right) \\
+\end{align*}
+\subsection*{19}
+\[ f(t) = \begin{cases}
+    0 &   t < 1 \\
+    t & t \geq 1
+\end{cases} \]
+We want to find a form of this function that looks like \( u(t-1)g(t-1) \). if \( g(t) = t + 1 \), we have \( g(t-1) = t \). Thus we have
+\begin{align*}
+    \lap(f) &= \lap(u(t-a)g(t-1)) \\
+    &= e^{-s}\left(\frac{1}{s^2} + \frac{1}{s}\right)
+\end{align*}
+\subsection*{21}
+\[ f(t) = \begin{cases}
+    t &   t \leq 1 \\
+    2 - t &  1 \leq t \leq 2 \\
+    0 & t > 2
+\end{cases} \]
+We can notice that this function looks like a single sawtooth oscillation times \( u(t-2) \). Thus we have something like
+\( f(t) =s(t)(1-u(t-2)) \). We would like to shift our "saw function" over by 2, so to have \( f(t) = s(t-2)(1-u(t-2))\). If we make the functions \( g(x) = 1 + x \) and \( h(x) = 1 - x \), we notice that \( g(x+1) = 2 + x \) and \( h(x+1) = -x \). Now if we define \( s(x) = g(x+1)(1-u(x+1)) + h(x+1)u(x+1) \), we get
+\begin{align*}
+    s(x-2)  &= g((x-2)+1)(1-u((x-2)+1)) + h((x-2)+1)u((x-2)+1) \\
+            &= g(x-1)(1-u(x-1)) + h(x-1)u(x-1) \\
+            &= x(1-u(x-1)) + (-x+1)u(x-1) \\
+\end{align*}
+We notice that this is a single saw wave starting at 0 and going to \( 2 \). This means that \( s(x-2)(1-u(x-2)) \) is our starting function!
+We then can solve this as follows
+\begin{align*}
+    \lap(f) &= \lap((1-u(x-2))s(x-2)) \\
+    &= \lap(s(x-2) - s(x-2)u(x-2)) \\
+    &= \lap(s(x-2)) - e^{-2t}\lap(s(x)) \\
+    &= \begin{matrix}
+        \lap(g(x-1)(1-u(x-1)) + h(x-1)u(x-1)) \\ - e^{-2t}\lap(g(x+1)(1-u(x+1)) + h(x+1)u(x+1))
+    \end{matrix} \\
+    &= \begin{matrix}
+        \lap(g(x-1)(1-u(x-1))) + \lap(h(x-1)u(x-1)) \\ - e^{-2t}\left(\lap(g(x+1)(1-u(x+1))) + \lap(h(x+1)u(x+1))\right)
+    \end{matrix} \\
+    &= \begin{matrix}
+        \lap(g(x-1)-\lap(u(x-1)g(x-1)) + \lap(h(x-1)u(x-1)) \\ - e^{-2t}\left(\lap(g(x+1))-\lap(u(x+1)g(x+1)) + \lap(h(x+1)u(x+1))\right)
+    \end{matrix} \\
+    &= \begin{matrix}
+        \lap(g(x-1))-e^{-t}\lap(g(x)) + e^{-t}\lap(h(x)) \\ - e^{-2t}\left(\lap(g(x+1))-e^t\lap(g(x)) + e^{t}\lap(h(x))\right)
+    \end{matrix} \\
+\end{align*}
+We have \( g(x-1) = x \) and \( g(x+1) = x + 2 \). Thus we have
+\begin{align*}
+    \lap(f) &= \begin{matrix}
+        \frac{1}{s^2}-e^{-s}\left(\frac{1}{s} + \frac{1}{s^2}\right) + e^{-t}\left(\frac{1}{s} - \frac{1}{s^2}\right) \\ - e^{-2t}\left(\left(\frac{2}{s} + \frac{1}{s^2}\right)-e^s\left(\frac{1}{s} + \frac{1}{s^2}\right) + e^{t}\left(\frac{1}{s} - \frac{1}{s^2}\right)\right)
+    \end{matrix} \\
+    &=   \frac{1}{s^2}-\frac{2e^{-s}}{s^2} - e^{-2s}\left(\frac{2}{s} + \frac{1}{s^2}-\frac{2e^{s}}{s^2}\right) \\
+    &=   \frac{1}{s^2}-\frac{2e^{-s}}{s^2} - \frac{2e^{-2s}}{s} - \frac{e^{-2s}}{s^2}+\frac{2e^{-s}}{s^2} \\
+    &=   \frac{1-e^{-2s}}{s^2} - \frac{2e^{-2s}}{s}
+\end{align*}
+\subsection*{31}
+\( x'' + 4x = f(t), \ x(0) = x'(0) = 0 \), \( f(t) = \begin{cases}
+    1 & 0 \leq t < \pi \\
+    0 t \geq \pi
+\end{cases} \). We have \( f(t) = (1-u(t-pi))g(t-\pi)\) where \( g(t) = 1 \). Thus \( f(t) = g(t-\pi)-g(t-\pi)u(t-pi) = 1 - g(t-\pi)u(t-pi)\)
+\begin{align*}
+    s^2X + 4X &= \lap(f(x)) \\
+    X(s^2 + 4) &= \lap(1) - \lap(g(t-\pi)u(t-\pi)) \\
+    X &= \frac{1-e^{-\pi s}}{s(s^2 + 4)} \\
+    X &= \frac{1}{s(s^2 + 4)} - e^{-\pi s}\frac{1}{s(s^2 + 4)}\\
+    \lap^{-1}(X) &= \lap^{-1}\left(\frac{1}{s(s^2 + 4)}\right) - \lap^{-1}\left(e^{-\pi s}\frac{1}{s(s^2 + 4)}\right)\\
+    x(t) &= \int_0^t \frac{1}{2}\sin(2\tau) \, d \tau - u(t-\pi)\frac{\sin^2(t-\pi)}{2}\\
+     x(t) &= \frac{\sin^2(t)}{2}\left(1 - u(t-\pi)\right)
+\end{align*}
+\subsection*{37}
+\( \frac{di}{dt} + 10^4\int_0^t i(\tau) d\tau = e(t), \ i(0) = 0 \), \( e(t) = \begin{cases}
+    100 & 0 \geq t  < 2\pi \\
+    0 & t \geq 1
+\end{cases} \)
+Since the laplace transform only cares about what happens above \( 0 \), we can just treat \( e(t) \) as \\ \( e(t) = \begin{cases}
+    100 & t  < 2\pi \\
+    0 & t \geq 1
+\end{cases} \). Thus \( e(t) = g(t-2\pi)-u(t-2\pi)g(t-2\pi)\) where \( g(t) = 100 \). We can then find
+\begin{align*}
+    \lap\left(\frac{di}{dt}\right) + 10^4\lap\left(\int_0^t i(\tau) d\tau\right) &= \lap(e(t)) \\
+    sI + 10^4\frac{I}{s} &= \frac{100-100e^{-2\pi t}}{s} \\
+    s^2I + 10^4I &= 100-100e^{-2\pi t} \\
+    I(s^2 + 10^4) &= 100-100e^{-2\pi t} \\
+    I &=\frac{100}{s^2 + 10^4}-\frac{100e^{-2\pi t}}{s^2 + 10^4} \\
+    \lap^{-1}(I) &=\lap^{-1}\left(\frac{100}{s^2 + 10^4}\right) -\lap^{-1} \left(\frac{100e^{-2\pi t}}{s^2 + 10^4}\right) \\
+    i(t) &= \sin(100t) - u(t-2\pi )\sin(100(t-2\pi)) \\
+     i(t) &= \sin(100t)\left(1 - u(t-2\pi) \right)
+\end{align*} 
+\end{document}

@@ -1,0 +1,223 @@
+\documentclass[12pt]{article}
+
+%basic support packages
+\usepackage{tikz}
+\usepackage{graphicx}
+\usepackage[margin=1in]{geometry}
+
+%ams packages, required, obviously
+\usepackage{amsfonts,amsmath,amssymb,amsthm}
+
+%utility packages
+\usepackage{enumerate}
+\usepackage{float}
+\usepackage{titlesec}
+\usepackage{polynom}
+\usepackage{siunitx}
+
+%rendering and graphics options
+\usepackage[T1]{fontenc}
+\usepackage{MnSymbol}
+\usepackage{mathrsfs}
+\usepackage{xcolor}
+
+%fonts:     (indented to avoid confusion; often most will be commented out)
+    %\usepackage[nomath,]{kpfonts}
+
+
+%simple set symbol shortcuts
+    \newcommand{\N}{\mathbb{N}}
+    \newcommand{\Z}{\mathbb{Z}}
+    \newcommand{\Q}{\mathbb{Q}}
+    \newcommand{\R}{\mathbb{R}}
+    \newcommand{\C}{\mathbb{C}}
+
+%quick shortcuts for certain common but annoying to typeset things
+    \newcommand{\gen}[1]{\langle #1 \rangle}
+    \newcommand{\setbuilder}[2]{\lbrace \ #1 \ \mid \ #2 \ \rbrace}
+    \newcommand{\set}[1]{\lbrace #1 \rbrace}
+    \newcommand{\st}{\text{ s.t. }}
+
+%not so simple to typeset things
+    \newcommand{\polynomial}[4]
+    {
+        #1 + #2 x + #3 x^2 + ... + #4 x^n
+    }
+    \newcommand{\indexedpolynomial}[2]
+    {
+        #1_0 + #1_1 #2 + #1_2 #2^2 + ... + #1_n #2^n
+    }
+    \newcommand{\definefunc}[3]
+    {
+        #1 \ : \ #2 \ \longrightarrow \ #3 
+    }
+    \newcommand{\definefuncspec}[5]
+    {
+        \begin{align*}
+            #1 \ : \ &#2 \ \longrightarrow \ #3 \\
+            &#4 \longmapsto #5
+        \end{align*}
+    }
+    \newcommand{\matrixtwo}[4]
+    {
+        \begin{pmatrix}
+            #1 & #2 \\
+            #3 & #4
+        \end{pmatrix}
+    }
+% Notation tools
+    \newcommand{\note}[2]
+    {
+        \underset{\text{#2}}{\underbrace{#1}}
+    }
+    \newcommand{\overnote}[2]
+    {
+        \overset{\text{#2}}{\overbrace{#1}}
+    }
+    \newcommand{\gap}{\vspace{.5cm} \\}
+
+
+%set color for use in VScode. Comment out for export
+\definecolor{bg}{RGB}{39,39,57}
+\definecolor{txt}{RGB}{251,246,254}
+
+%       ╔═════════════════════╗
+%       ║                     ║
+%       ║ Comment out for B&W ║
+%       ║          |          ║
+%       ║          V          ║
+%       ╚═════════════════════╝
+
+%  \pagecolor{bg} \color{txt}
+
+
+
+
+%    ╔════════════════════════════╗
+%    ║                            ║
+%    ║ REMEMBER TO CHANGE THESE!! ║
+%    ║             |              ║
+%    ║             V              ║
+%    ╚════════════════════════════╝
+
+\title{Modern Physics: Week 5 Homework}    
+\author{Lilly}
+\date{November 13th, 2024}      
+
+%    ╔════════════════════════════╗
+%    ║             Ʌ              ║
+%    ║             |              ║
+%    ║ REMEMBER TO CHANGE THESE!! ║
+%    ║                            ║
+%    ╚════════════════════════════╝
+
+
+\begin{document}
+
+\maketitle
+
+\begin{enumerate}
+\item
+    Is light a wave or a particle? Support your answer by citing specific experimental evidence.
+    \gap
+    It is both. The photoelectric effect supports the particle nature of light. While not in the book, the double slit experiment supports the wave nature of light.
+\item 
+    Is an electron a particle or a wave? Support your answer by citing some
+    experimental results.
+    \gap
+    Again, it is both. There are many experiments that confirm the electron behaves like a particle. The mass to charge ratio experiments work well to show that it acts like one. For the wave side of things, the Davisson-Germer experiment shows it acts like a wave
+\item
+    Calculate the de Broglie wavelength for a proton moving with a speed of \( 106 \unit{m/s} \).
+    \gap
+    using de Broglie's formula of \( \lambda = \frac{h}{mv} \), we find that 
+    \( \lambda = \frac{6.626 \times10^{-34} \unit{Js}}{1.672\times10^{-27}\unit{kg} \cdot 106 \unit{m/s}} = 3.737 \times10^{-9} \unit{m} = 3.737 \unit{\nano\meter}\)
+\item
+    Show that the de Broglie wavelength of an electron accelerated from rest through a small potential difference \( V \) is given by \(  \lambda = \frac{1.226}{\sqrt{V}} \) , where \( \lambda \) is in nanometers and \( V \) is in volts.
+    \gap
+    we know that the energy will be \( E = q_eV = \frac{1}{2}mv^2\). Thus \( v = \sqrt{\frac{2q_eV}{m}} = \sqrt{\frac{2 \cdot 1.602 \times 10^{-19} \cdot V \unit{m^2}}{9.109 \times 10^{-31}\unit{s^2}}} = 5.931 \times 10^5\unit{m/s} \cdot \sqrt{V}\). plugging this into de Broglie's equation, we get
+    \[ \lambda = \frac{h}{mv} = \frac{6.6261\times10^{-34} \unit{Js}}{9.109\times10^{-31} \unit{kg} \cdot 5.931 \times 10^5 \unit{m/s} \cdot \sqrt{V}} = \frac{1.226\times10^{-9}\unit{m}}{\sqrt{V}} \]
+    or, in nanometers,
+    \[ \lambda = \frac{1.226}{\sqrt{V}} \]
+    as desired.
+\item
+\begin{enumerate}
+    \item
+    Show that the formula for low-energy electron diffraction (LEED), when electrons are incident perpendicular to a crystal surface, may be written as 
+    \[ \sin( \phi ) = \frac{nhc}{d(2m_ec^2K)^{\frac{1}{2}}} \]
+    where \( n \) is the order of the maximum, \( d \) is the atomic spacing, \( m_e \) is the electron
+    mass, \( K \) is the electron's kinetic energy, and \( \phi \) is the angle between the incident and diffracted beams.
+    \gap
+    We will start with \( K = \frac{1}{2}m_ev^2 \). Solving for \( v \) we get \( v = \sqrt{\frac{2K}{m_e}} \). Substituting this into the equation for \( \lambda, \) we get \( \lambda = \frac{h}{m_ev} = \frac{h}{m_e\left( \sqrt{\frac{2K}{m_e}} \right)} = \frac{h}{\sqrt{2m_eK}}\). We can then substitute this into the equation \( d \sin \phi = n \lambda \) to get \\ \( d \sin \phi = n \frac{h}{\sqrt{2m_eK}} \implies \sin \phi = \frac{nh}{d\sqrt{2m_eK}} \implies \sin \phi = \frac{nhc}{dc\sqrt{2m_eK}} \implies \sin \phi = \frac{nhc}{d\sqrt{2m_ec^2K}}\).
+    \item 
+    Calculate the atomic spacing in a crystal that has consecutive diffraction maxima at \\
+    \( \phi = \ang{24.1} \) and \( \phi = \ang{54.9} \) for 100-eV electrons.
+    \gap
+    We can simply plug our values in to get \\ \( d = \frac{(1)hc}{\sin(\ang{24.1})(2m_ec^2 \cdot 100\unit{eV})^{\frac{1}{2}}} = \frac{1.240 \times 10^{6} \unit{eV.m}}{\sin(24.1)\sqrt{2\cdot511000\unit{eV}\cdot 100 \unit{eV}}} = 3.00 \times10^{-10} \unit{m}\). Likewise we get \\
+    \( \frac{2.480 \times 10^{6} \unit{eV.m}}{\sin(54.9)\sqrt{2\cdot511000\unit{eV}\cdot 100 \unit{eV}}} = 3.00 \times 10^{-10} \unit{m}\)
+\end{enumerate}
+\item
+    Show that the group velocity for a non relativistic free electron is also given by \( v_g = \frac{p}{m_e} = v_0 \), where \( v_0 \) is the electron's velocity.
+    \gap
+    We know that \( f = \frac{E}{h} \), \( \lambda = \frac{h}{p} \), \( k = \frac{2 \pi p}{h} \), and \( v_p = \frac{E}{p} = \frac{p}{2m} \). We also know that  
+    \begin{align*}
+        v_g &= v_p + k\frac{dv_p}{dk} \\
+        &= \frac{p}{2m} + \frac{2 \pi p}{h}\left(\frac{d}{dk}\left(\frac{ kh}{4 \pi m}\right)\right) \\
+        &= \frac{p}{2m} + \frac{2 \pi p}{h}\left(\frac{h}{4 \pi m}\right) \\
+        &= \frac{p}{2m} + \frac{p}{2m} \\
+        &= \frac{p}{m}.
+    \end{align*} From here it is very easy to see that \( \frac{p}{m} = \frac{mv}{m} = v \).
+\item
+    The dispersion relation for free relativistic electron waves is
+    \[ \omega(k) = \sqrt{c^2k^2 + \left( \frac{m_ec^2}{\hbar} \right)^2} \]Obtain expressions for the phase velocity \( v_p \) and group velocity \( v_g \) of these waves and show that their product is a constant, independent of \( k \). From your result, what can you conclude about
+    \[ v_p > c? \]
+    \gap
+    to find \( v_g \), we simply take the derivative of \( \omega \). Thus 
+    \( \frac{d\omega}{dk} = \frac{d}{dk}\left(c^2k^2 + \left( \frac{m_ec^2}{\hbar} \right)^2\right)^\frac{1}{2} = \frac{1}{2}\left(c^2k^2 + \left( \frac{m_ec^2}{\hbar} \right)^2\right)^{-\frac{1}{2}}\cdot 2c^2k\). We also know that \( v_p = \frac{\omega(k)}{k} = \frac{\left(c^2k^2 + \left( \frac{m_ec^2}{\hbar} \right)^2\right)^\frac{1}{2}}{k}\). Thus their product is
+    \begin{align*}
+        v_g \cdot v_p &= \frac{1}{2}\left(c^2k^2 + \left( \frac{m_ec^2}{\hbar} \right)^2\right)^{-\frac{1}{2}}\cdot 2c^2k \cdot \frac{\left(c^2k^2 + \left( \frac{m_ec^2}{\hbar} \right)^2\right)^\frac{1}{2}}{k} \\
+        &= \frac{1}{2k}\left(c^2k^2 + \left( \frac{m_ec^2}{\hbar} \right)^2\right)^{\left(\frac{1}{2} - \frac{1}{2}\right)} \cdot 2c^2k \\
+        &= \frac{1}{2k}\left(c^2k^2 + \left( \frac{m_ec^2}{\hbar} \right)^2\right)^{0} \cdot 2c^2k \\
+        &= \frac{1}{2k} \cdot 1 \cdot 2kc^2 \\
+        &= c^2
+    \end{align*}
+    Since \( v_g \) is the group velocity and thus the speed of the particle, it must be less than \( c \). We can conclude that since the product of the group and phase velocity is \( c^2 \), the phase velocity \( v_p \) must be greater than \( c \).
+\item
+    A beam of electrons is incident on a slit of variable width. If it is possible to resolve a 1\% difference in momentum, what slit width would be necessary to resolve the interference pattern of the electrons if their kinetic energy is 0.010 MeV.
+    \gap
+    We need to find what their momentum is, which can be found with \( {\rm KE} = \frac{p^2}{2m} \implies p = \sqrt{2m \cdot {\rm KE}} \). Neutrons have a mass of \( 1.6749 \times 10^{-27} \unit{kg} \). We can also convert \( 0.010 \unit{MeV}\) to Joules, getting \( 1.602 \times 10^{-15} \unit{J} \). Thus finally the momentum of the neutrons must be \( p = \sqrt{2 \cdot .6749 \times 10^{-27} \unit{kg} \cdot 1.602 \times 10^{-15} \unit{J}} = 1.4705\times10^{-21} \unit{kg.m.s^{-1}}\). We want to find \( \Delta p = p \cdot 0.01 = 1.4705\times10^{-23} \unit{kg.m.s^{-1}}\). Finally, we know that \( \Delta p \Delta x \geq \frac{\hbar}{2}\). Thus we can find that 
+    \begin{align*}
+        \Delta x &\geq \frac{\hbar}{2 \Delta p} \\
+        &= \frac{1.05457\cdot10^{-34} \unit{J.s}}{2\cdot1.4705\times10^{-23}\unit{kg.m.s^{-1}}} \\
+        &= 3.586 \times10^{-12} \unit{m}
+    \end{align*}
+    so the slit can be \(  3.586 \times10^{-12} \unit{m} \), or bigger, if you're not feeling up to making a slit so small.
+    
+\item 
+    An excited nucleus with a lifetime of 0.100ns emits a \( \gamma \) ray of energy 2.00 MeV. Can the energy width (uncertainty in energy, \( \Delta E \)) of this 2.00-MeV \( \gamma \) emission line be directly measured if the best gamma detectors can measure energies to \( \pm 5 \unit{eV} \)?
+    \gap
+    We know \( \Delta E \Delta t = \frac{\hbar}{2} \). Thus 
+    \begin{align*}
+        \Delta E &= \frac{\hbar}{2.00 \times 10^{-10} \unit{s}} \\
+        &= \frac{1.0546 \times 10^{-34} \unit{J.s}}{2.00 \times 10^{-10} \unit{s}} \\
+        &= 5.27 \times10^{-25} \unit{J}
+    \end{align*}
+    Converting to MeV, we get \( \Delta E = 3.29 \times 10^{-6} \unit{eV} \)
+\item
+    A neutron beam with a selected speed of 0.40 m/s is directed through a double slit with a 1.0-mm separation. An array of detectors is placed 10m from the slit.
+    \begin{enumerate}
+    \item
+        What is the de Broglie wavelength of the neutrons?
+        \gap
+        Neutrons have a mass of \( 1.6749 \times 10^{-27} \unit{kg}\). Thus the de Broglie wavelength of the neutron will be \( \lambda = \frac{h}{mv} = \frac{6.6261 \times10^{-34} \unit {J.s}}{1.6749 \times 10^{-27} \unit{kg} \cdot 0.40 \unit{m.s^{-1}}} = 9.89 \times10^{-7} \unit{m} = 989 \unit{nm}\)
+    \item
+        How far off the axis is the first zero-intensity point on the detector array?
+        \gap
+        We can first find the angle theta, given my \( \theta = \frac{\lambda}{2D} = \frac{9.89 \times10^{-7}\unit{m}}{2 \cdot 0.01 \unit{m}} = 4.95 \times10^{-5}\).
+        Finally to find the amount off axis, we know \( \tan \theta = \frac{y}{x} \), which means \( y = \tan ( 4.95 \times10^{-5} \unit{m} ) \cdot 10 = 4.95\times10^{-4} \unit{m} \)
+    \item
+        Can we say which slit any particular neutron passed through? Explain.
+        \gap
+        No, for the same reason as you can't tell with an electron, that is due to Heisenburg's uncertainty principle.
+    \end{enumerate}
+\end{enumerate}
+\end{document}

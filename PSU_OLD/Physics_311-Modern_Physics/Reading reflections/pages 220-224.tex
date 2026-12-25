@@ -1,0 +1,111 @@
+\documentclass[12pt]{article}
+
+%basic support packages
+\usepackage{tikz}
+\usepackage{graphicx}
+\usepackage[margin=1in]{geometry}
+
+%ams packages, required, obviously
+\usepackage{amsfonts,amsmath,amssymb,amsthm}
+
+%utility packages
+\usepackage{enumerate}
+\usepackage{float}
+\usepackage{titlesec}
+\usepackage{polynom}
+\usepackage{siunitx}
+\usepackage{hyperref}
+
+%rendering and graphics options
+\usepackage[T1]{fontenc}
+\usepackage{MnSymbol}
+\usepackage{mathrsfs}
+\usepackage{xcolor}
+
+%       ╔═══════╗
+%       ║ fonts ║
+%       ╚═══════╝
+%       \usepackage[nomath,]{kpfonts}
+
+%set color for use in VScode. Comment out for export
+\definecolor{bg}{RGB}{39,39,57}
+\definecolor{txt}{RGB}{251,246,254}
+
+%       ╔═════════════════════╗
+%       ║                     ║
+%       ║ Comment out for B&W ║
+%       ║          |          ║
+%       ║          V          ║
+%       ╚═════════════════════╝
+%      \pagecolor{bg} \color{txt}
+
+
+%simple set symbol shortcuts
+    \newcommand{\N}{\mathbb{N}}
+    \newcommand{\Z}{\mathbb{Z}}
+    \newcommand{\Q}{\mathbb{Q}}
+    \newcommand{\R}{\mathbb{R}}
+    \newcommand{\C}{\mathbb{C}}
+
+%quick shortcuts for certain common but annoying to typeset things
+    \newcommand{\gen}[1]{\langle #1 \rangle}
+    \newcommand{\setbuilder}[2]{\lbrace \ #1 \ \mid \ #2 \ \rbrace}
+    \newcommand{\set}[1]{\lbrace #1 \rbrace}
+    \newcommand{\st}{\text{ s.t. }}
+
+%not so simple to typeset things
+    \newcommand{\matrixtwo}[4]
+    {
+        \begin{pmatrix}
+            #1 & #2 \\
+            #3 & #4
+        \end{pmatrix}
+    }
+% Notation tools
+    \newcommand{\note}[2]
+    {
+        \underset{\text{#2}}{\underbrace{#1}}
+    }
+    \newcommand{\overnote}[2]
+    {
+        \overset{\text{#2}}{\overbrace{#1}}
+    }
+    \newcommand{\gap}{\vspace{.5cm} \\}
+
+
+
+\begin{document} 
+
+\noindent{\huge{Name: Lilly}} 
+\vspace{.5cm} \\
+\noindent{\Large{Modern Physics Quantum Mechanics in 1-D
+Reading Worksheet P 220-224}}
+
+\begin{enumerate}[1.]
+    \item What is the difference between sharp and fuzzy observables? What is an
+    eigenfunction of an operator? What is an eigenvalue?
+    \gap
+    A sharp observable is one that is always measured as the same value (the standard deviation is 0), while a fuzzy observable might change if you observe it again. An eigenfunction of an operator \( Q \) is a function \( f \)such that 
+    \[ [Q]f = kf, \] for some constant \( k \), which is called the eigenvalue.
+
+    \item How does one find the average (expectation value) of an observable? What are the operators for position, momentum, kinetic energy, potential energy, Hamiltonian, and total energy?
+    \gap 
+    the average of an observable \( Q \) can be found by  \[ \gen{Q} = \int_{-\infty}^{\infty} \Psi^* [Q] \Psi \, dx \]
+    the operators are:
+    \begin{align*}
+        &\text{position} &&x \\
+        &\text{momentum} &&\frac{\hbar}{i}\frac{\partial}{\partial x} \\
+        &\text{kinetic energy} && -\frac{\hbar^2}{2m}\frac{\partial^2}{\partial x^2}\\
+        &\text{potential energy} && U(x)\\
+        &\text{Hamiltonian} && -\frac{\hbar^2}{2m}\frac{\partial^2}{\partial x^2} + U(x) \\
+        &\text{total energy} && i\hbar \frac{\partial}{\partial t}\\
+    \end{align*}
+    \item How do you find the uncertainty in an observable?
+    \gap
+    the uncertainty of an observable is \( \Delta Q = \sqrt{\gen{Q^2} - \gen{Q}^2} \)
+    \item What did you find confusing/frustrating/counter-intuitive in this section? If nothing fits those categories, what did you find interesting?
+    \gap 
+    I find the continued abstraction of quantum mechanics very cool. There wasn't much to this section, but seeing eigenvalues and the subtle introduction of functional spaces was nice. 
+\end{enumerate}
+
+\end{document}

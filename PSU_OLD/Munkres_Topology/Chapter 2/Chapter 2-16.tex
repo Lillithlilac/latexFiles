@@ -1,0 +1,186 @@
+\documentclass[12pt]{article}
+
+%basic support packages
+\usepackage{tikz}
+\usepackage{graphicx}
+\usepackage[margin=1in]{geometry}
+
+%ams packages, required, obviously
+\usepackage{amsfonts,amsmath,amssymb,amsthm}
+
+%utility packages
+\usepackage{enumerate}
+\usepackage{float}
+\usepackage{titlesec}
+\usepackage{polynom}
+
+%rendering and graphics options
+\usepackage[T1]{fontenc}
+\usepackage{MnSymbol}
+\usepackage{mathrsfs}
+\usepackage{xcolor}
+
+%       ╔═══════╗
+%       ║ fonts ║
+%       ╚═══════╝
+%       \usepackage[nomath,]{kpfonts}
+
+%set color for use in VScode. Comment out for export
+\definecolor{bg}{RGB}{39,39,57}
+\definecolor{txt}{RGB}{251,246,254}
+
+%       ╔═════════════════════╗
+%       ║                     ║
+%       ║ Comment out for B&W ║
+%       ║          |          ║
+%       ║          V          ║
+%       ╚═════════════════════╝
+
+       \pagecolor{bg} \color{txt}
+
+
+%                        ██▓▓                    ███▓▓░         
+%                     █████▓▓▓                  █████▓▓▓▓       
+%                   ░██████▓▓▒                 ███████▓▓▓▓      
+%                  ████████▓▓                  ████████▓▓▓      
+%                  ██████████                 █████████▓▓▓▒     
+%                 ██████████  ▒▓████████▓▒▒   ████████▓▓▓█      
+%                 █████████████████████████████████████▓▓█      
+%                 ████▓   ███████████████████████████████       
+%                 ██░      █████████        ▓████████████       
+%                 █        ████████          ▒██████████        
+%                █▒       ████████           ░███▓▓▓▓██         
+%              ▒██        ███████            ░█▓▓▓▓▓▓██         
+%             ███▒       ████████            ▒▓▓▓▓▓▓▓▓█         
+%            ███░     ██████████           ▓▓▓▓▓▓▓▓▓▓▓█        
+%             ██████████▒   ▒▓███▓        ░▓▓▓▓▓▓▓▓▓▓▒▒█        
+%             █████▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▒▒▒▒▒▓       
+%              ███▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▒▒▒▒▒█       
+%                ██▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▒▒▒▒▒▒▒▒▓       
+%                 ███▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▒▒▒▒▒▒▒▒▒▒▒▒▒▒▓       
+%                  ████▓▓▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▓       
+%                 ████▓▓▓▓▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▓       
+%               ██████▓▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒       
+%               ▓███████▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒       
+%              ▒██████▓▓▓▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒       
+%             ▒▓▓▓▓▓▓▓▓▓▓▓▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒░░░░░░▒        
+%            ▒▓▓▓▓▓▓▓▓▓▓▓▓▓▒▒▒▒▒▒▒▒▒▒▒▒▒▒░░░░░░░░░░░░▒▒        
+%           ▒▓▓▓▓▓▓▓▓▓▓▓▓▒▒▒▒▒▒▒▒▒▒▒▒░░░░░░░░░░░░░░░░▒▒         
+%         ░▓▓▓▓▓▓▓▓▓▓▓▒▒▒▒▒▒▒▒▒▒▒░░░░░░░░░░░░░░░░░░░▒▒         
+%	┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+%	┃  ███████╗██╗     ██╗   ██╗ ██████╗  ██████╗ █████╗ ████████╗ ┃
+%	┃  ██╔════╝██║     ██║   ██║██╔════╝ ██╔════╝██╔══██╗╚══██╔══╝ ┃
+%	┃  ███████╗██║     ██║   ██║██║  ███╗██║     ███████║   ██║    ┃
+%	┃  ╚════██║██║     ██║   ██║██║   ██║██║     ██╔══██║   ██║    ┃
+%	┃  ███████║███████╗╚██████╔╝╚██████╔╝╚██████╗██║  ██║   ██║    ┃
+%	┃  ╚══════╝╚══════╝ ╚═════╝  ╚═════╝  ╚═════╝╚═╝  ╚═╝   ╚═╝    ┃
+%	┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛
+%               .  . .-. .-. . .   .-. .-. .  . .-.
+%               |\/| |-|  |  |-|    |   |  |\/| |- 
+%               '  ` ` '  '  ' `    '  `-' '  ` `-' 
+
+
+%simple set symbol shortcuts
+    \newcommand{\N}{\mathbb{N}}
+    \newcommand{\Z}{\mathbb{Z}}
+    \newcommand{\Q}{\mathbb{Q}}
+    \newcommand{\R}{\mathbb{R}}
+    \newcommand{\C}{\mathbb{C}}
+    \newcommand{\T}{\mathcal{T}}
+
+%quick shortcuts for certain common but annoying to typeset things
+    \newcommand{\gen}[1]{\langle #1 \rangle}
+    \newcommand{\setbuilder}[2]{\lbrace \ #1 \ \mid \ #2 \ \rbrace}
+    \newcommand{\set}[1]{\lbrace #1 \rbrace}
+    \newcommand{\st}{\text{ s.t. }}
+
+%not so simple to typeset things
+    \newcommand{\polynomial}[4]
+    {
+        #1 + #2 x + #3 x^2 + ... + #4 x^n
+    }
+    \newcommand{\indexedpolynomial}[2]
+    {
+        #1_0 + #1_1 #2 + #1_2 #2^2 + ... + #1_n #2^n
+    }
+    \newcommand{\definefunc}[3]
+    {
+        #1 \ : \ #2 \ \longrightarrow \ #3 
+    }
+    \newcommand{\definefuncspec}[5]
+    {
+        \begin{align*}
+            #1 \ : \ &#2 \ \longrightarrow \ #3 \\
+            &#4 \longmapsto #5
+        \end{align*}
+    }
+    \newcommand{\matrixtwo}[4]
+    {
+        \begin{pmatrix}
+            #1 & #2 \\
+            #3 & #4
+        \end{pmatrix}
+    }
+    \theoremstyle{definition}
+    \newtheorem*{thm}{Theorem}
+    \newtheorem*{lem}{Lemma}
+
+
+%    ╔════════════════════════════╗
+%    ║                            ║
+%    ║ REMEMBER TO CHANGE THESE!! ║
+%    ║             |              ║
+%    ║             V              ║
+%    ╚════════════════════════════╝
+
+\title{Munkre's topology Chapter 2}    
+\author{Lilly}
+\date{June 2, 2024}      
+
+%    ╔════════════════════════════╗
+%    ║             Ʌ              ║
+%    ║             |              ║
+%    ║ REMEMBER TO CHANGE THESE!! ║
+%    ║                            ║
+%    ╚════════════════════════════╝
+
+
+\begin{document} 
+
+\maketitle
+
+%Homework numbering formatting
+\titleformat{\section}
+  {\centering\Large\bfseries} % format
+  {}% label
+  {0pt} % sep
+  {\Large}  
+
+%chapter section
+\section*{Chapter 2.16}
+
+\subsection*{1}
+Show that if \( Y \) is a subspace of \( X \), and \( A \) is a subset of \( Y \) , then the topology \( A \) inherits as a subspace of \( Y \) is the same as the topology it inherits as a subspace of \( X \).
+\begin{proof}
+    Let \( \T_{Y} \) be the topology \( Y \) inherits from \( X \) and \( \T \) be the topology on \( X \). The topology \( A \) inherits from \( Y \) will look like \( A \cap V \) for some \( V \) in \( T_Y \), however V will be of the form \( Y \cap U \) for some \( U \in \T \). Thus an element of the topology of \( A \) will be of the form \( A \cap Y \cap U \), and since \( A \subset Y \), \( A \cap Y = A \). Thus the elements of \( A \)'s topology inherited from \( Y \) are of the form \( A \cap U \) for some \( U \) in \( X \). Now note that this is the definition of the topology \( A \) inherits directly from \( X \). 
+\end{proof}
+
+\subsection*{2}
+If \( \T \) and \( \T' \) are topologies on \( X \)and \( \T' \) is strictly finer than \( \T \), what can you say about the corresponding subspace topologies on the subset \( Y \) of \( X \)?
+\begin{proof}
+    since \( \T' \) is strictly finer, there must be at least one open set \( U \) in \( \T' \) that is not in \( \T \). Thus the subspace topology \( \T'_Y \) will contain the element \( Y \cap U \), while the \( \T_Y \) may or may not. This is true for every element only in \( \T' \). Thus we can say that \( \T'_Y \) is finer than \( \T_A \)
+\end{proof}
+
+\subsection*{3}
+Consider the set \( Y = [-1,1] \) as a subspace of \( \R \). Which of the following are open in \( Y \)? Which are open in \( \R \)?
+\begin{align*}
+    &A = \setbuilder{X}{\frac{1}{2}<|X|<1} \\
+    &B = \setbuilder{X}{\frac{1}{2}<|X|\leq1} \\
+    &C = \setbuilder{X}{\frac{1}{2}\leq|X|<1} \\
+    &D = \setbuilder{X}{\frac{1}{2}\leq|X|\leq1} \\
+    &E = \setbuilder{X}{\frac{1}{2}<|X|<1\text{ and  } \frac{1}{x} \notin \Z_+}
+\end{align*}
+\begin{proof}
+    A is a subspace of both \( Y \) and \( \R \), as it is just the set \( (-1,\frac{-1}{2}) \cup (\frac{1}{2},1) \), which is the union of two open intervals of both \( Y \) and \( \R \). B is a subspace of \( Y \), but not of \( \R \), as it is the set \( Y \cap ((-\infty,\frac{-1}{2}) \cup (\frac{1}{2},\infty))) \). Neither \( C \) nor \( D \) are open in \( Y \) or \( \R \). The special condition of \( E \) states that \( \frac{1}{x} \) is not a positive integer. When is this true for \( X \)? It is true when \( x = 1 \) obviously. It is also true when \( x = \frac{1}{2} \), and in fact it is true when \( x = \frac{1}{n} \) for some \( n \in \Z_+ \). However, our first condition excludes \( \frac{1}{2} \), and all fractions smaller than it, so it is functionally the same as \( A \). 
+\end{proof}
+\end{document}

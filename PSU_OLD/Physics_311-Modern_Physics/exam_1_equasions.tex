@@ -1,0 +1,165 @@
+\documentclass[11pt]{article}
+
+%basic support packages
+\usepackage{tikz}
+\usepackage{graphicx}
+\usepackage[margin=1in]{geometry}
+
+%ams packages, required, obviously
+\usepackage{amsfonts,amsmath,amssymb,amsthm}
+
+%utility packages
+\usepackage{enumerate}
+\usepackage{float}
+\usepackage{titlesec}
+\usepackage{polynom}
+\usepackage{multicol}
+\usepackage{siunitx}
+%rendering and graphics options
+\usepackage[T1]{fontenc}
+\usepackage{MnSymbol}
+\usepackage{mathrsfs}
+\usepackage{xcolor}
+
+%fonts:     (indented to avoid confusion; often most will be commented out)
+    %\usepackage[nomath,]{kpfonts}
+
+
+%simple set symbol shortcuts
+    \newcommand{\N}{\mathbb{N}}
+    \newcommand{\Z}{\mathbb{Z}}
+    \newcommand{\Q}{\mathbb{Q}}
+    \newcommand{\R}{\mathbb{R}}
+    \newcommand{\C}{\mathbb{C}}
+
+%quick shortcuts for certain common but annoying to typeset things
+    \newcommand{\gen}[1]{\langle #1 \rangle}
+    \newcommand{\setbuilder}[2]{\lbrace \ #1 \ \mid \ #2 \ \rbrace}
+    \newcommand{\set}[1]{\lbrace #1 \rbrace}
+    \newcommand{\st}{\text{ s.t. }}
+
+%not so simple to typeset things
+    \newcommand{\polynomial}[4]
+    {
+        #1 + #2 x + #3 x^2 + ... + #4 x^n
+    }
+    \newcommand{\indexedpolynomial}[2]
+    {
+        #1_0 + #1_1 #2 + #1_2 #2^2 + ... + #1_n #2^n
+    }
+    \newcommand{\definefunc}[3]
+    {
+        #1 \ : \ #2 \ \longrightarrow \ #3 
+    }
+    \newcommand{\definefuncspec}[5]
+    {
+        \begin{align*}
+            #1 \ : \ &#2 \ \longrightarrow \ #3 \\
+            &#4 \longmapsto #5
+        \end{align*}
+    }
+    \newcommand{\matrixtwo}[4]
+    {
+        \begin{pmatrix}
+            #1 & #2 \\
+            #3 & #4
+        \end{pmatrix}
+    }
+% Notation tools
+    \newcommand{\note}[2]
+    {
+        \underset{\text{#2}}{\underbrace{#1}}
+    }
+    \newcommand{\overnote}[2]
+    {
+        \overset{\text{#2}}{\overbrace{#1}}
+    }
+    \newcommand{\gap}{\vspace{.5cm} \\}
+
+
+%set color for use in VScode. Comment out for export
+\definecolor{bg}{RGB}{39,39,57}
+\definecolor{txt}{RGB}{251,246,254}
+
+%       ╔═════════════════════╗
+%       ║                     ║
+%       ║ Comment out for B&W ║
+%       ║          |          ║
+%       ║          V          ║
+%       ╚═════════════════════╝
+
+%   \pagecolor{bg} \color{txt}
+
+
+
+
+%    ╔════════════════════════════╗
+%    ║                            ║
+%    ║ REMEMBER TO CHANGE THESE!! ║
+%    ║             |              ║
+%    ║             V              ║
+%    ╚════════════════════════════╝
+
+\title{Modern Physics exam notes}    
+
+%    ╔════════════════════════════╗
+%    ║             Ʌ              ║
+%    ║             |              ║
+%    ║ REMEMBER TO CHANGE THESE!! ║
+%    ║                            ║
+%    ╚════════════════════════════╝
+
+
+\begin{document}
+\subsection*{Modern Physics exam notes (equasions)}
+    \begin{align*}
+        &\gamma = \frac{1}{\sqrt{1 - u^2/c^2}} &&\text{Gamma} \\
+        &\Delta t = \gamma \Delta t_p  &&\text{time dilation} \\
+        &L = L_p \left( 1 - \frac{u^2}{c^2} \right)^{\frac{1}{2}} &&\text{length contraction} \\
+        &f_{\rm obs} = \frac{\sqrt{1 + (v/c)}}{\sqrt{1 - (v/c)}} &&\text{relativistic doppler shift} \\
+        &\begin{pmatrix}
+        x' & = & \gamma(x-vt) \\
+        y' & = & y \\
+        z' & = & z \\
+        t' & = & \gamma \left(t - \frac{vx}{c^2}\right) 
+        \end{pmatrix} &&\text{lorentz transformation}\\
+        &\begin{pmatrix}
+        u'_x & = & \frac{u_x - v}{1 - (u_xv/c^2)} \\
+        u'_y & = & \frac{u_y}{\gamma[1 - (u_yv/c^2)]} \\
+        u'_z & = & \frac{u_z}{\gamma[1 - (u_zv/c^2)]}
+        \end{pmatrix} &&\text{Lorentz velocity transformation} \\
+        &u_x = \frac{u'_x + v}{1 + (u'_xv/c^2)} &&\text{Inverse Lorentz velocity transformation} \\
+        &p = mu\gamma &&\text{momentum} \\
+        &F = \frac{dp}{dt} = m \frac{d(u\gamma)}{dt}  &&\text{Force} \\
+        &K = mc^2\gamma - mc^2 &&\text{kinetic energy} \\
+        &E^2 = p^2c^2 + m^2c^4  && \text{relativistic energy in terms of momentum} \\
+        &E = K + mc^2  &&\text{relativistic energy in terms of kinetic} energy  \\
+        &E = hf &&\text{for photons} \\
+        &E = pc &&\text{for massless objects, useful for photons} \\
+        &e_f = J(f,T)A_f &&\text{emitted power vs absorbed power} \\
+        &e_{\rm total} = a \sigma T^4 &&\text{Stefans law, where a is a `blackbody coefficient'} \\
+        &\lambda_{\rm max}T = 2.898 \times 10^{-3}\unit{mK} &&\text{Wein's displacement law} \\
+        &u(f,T) = \frac{8 \pi h f^3}{c^3}\left(\frac{1}{e^{\frac{hf}{K_BT}}-1}\right) &&\text{Plank version} \\
+        &E_{\rm resonator} = nhf &&\text{where h is planck's constant} \\
+        &K_{\rm max} = eV_s &&\text{for the photoelectric effect} \\
+        &k_{\rm max} = hf - \phi &&\text{useful!} \\
+        &n\lambda = 2d \sin \theta &&\text{for light scattering in a crystal}
+        \\ 
+        &\lambda_{\rm min} = \frac{hc}{eV} &&\text{for light hitting crystal} \\
+        &\lambda' - \lambda_0 = \frac{h}{m_ec}(1 - \cos \theta) &&\text{compton effect shift} \\
+        &E = nhf &&\text{quantum energy}
+    \end{align*}
+    \subsection*{Modern Physics exam notes (explanations) - Lilly}
+    \( 1 \unit{eV} = 1.60217663310^{-19} \unit{J} \) \\
+    for a spring: \( U = \frac{1}{2}kx^2 \), \( f = \frac{\sqrt{\frac{k}{m}}}{2 \pi} \) \\
+    \( \frac{h}{m_ec} = 0.00243 \unit{nm} \)
+    \subsubsection*{michelson-morley experiment}
+    They shot a beam of light at a beam splitter, so it the light would travel cross wind and downwind (or so they thought), and thus they should see interference patterns. But this was wrong.
+    \subsubsection*{Hertz's experiment}
+    Hertz showed that an oscillating electric current produced electromagnetic radiation. He used a spark gap oscillator to produce a spark which emitted radiation at a target which could then be detected. This also ended up showing the photoelectric effect via corrosion on metal ends
+    \subsubsection*{the photoelectric effect}
+    They found that the maximum kinetic energy of the electron does not depend on intensity of the light. The setup for the experiment consisted of a light beam that would be shown onto a metallic emitter, which emitted electrons which would be collected by a collector. A sensitive ammeter was used to detect the current and a volt meter to measure the volt. A retarding voltage is applied to the circuit. 
+    \subsubsection*{The compton effect}
+    X-rays are shot at a crystal with atomic spacing on the same order of magnitude as the wavelength. The photons hit electrons and scatter, giving some of their energy to the electron and thus shifting slightly. We see two peaks. One peak is at the shifted wavelength, but the other is at the original, which can be explained by the photon hitting the nucleus of the atom. We do see a continuous distribution of wavelength, but with two clear peaks
+
+\end{document}

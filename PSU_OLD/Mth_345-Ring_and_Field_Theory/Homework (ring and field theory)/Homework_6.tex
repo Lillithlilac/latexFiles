@@ -1,0 +1,234 @@
+\documentclass[12pt]{article}
+
+%basic support packages
+\usepackage{tikz}
+\usepackage{graphicx}
+\usepackage[margin=1in]{geometry}
+
+%ams packages, required, obviously
+\usepackage{amsfonts,amsmath,amssymb,amsthm}
+
+%utility packages
+\usepackage{enumerate}
+\usepackage{float}
+\usepackage{titlesec}
+\usepackage{polynom}
+
+%rendering and graphics options
+\usepackage[T1]{fontenc}
+\usepackage{MnSymbol}
+\usepackage{mathrsfs}
+\usepackage{xcolor}
+
+%fonts:     (indented to avoid confusion; often most will be commented out)
+    \usepackage[nomath,]{kpfonts}
+
+%set color for use in VScode. Comment out for export
+\definecolor{bg}{RGB}{39,39,57}
+\definecolor{txt}{RGB}{251,246,254}
+
+
+%       ╔═════════════════════╗
+%       ║                     ║
+%       ║ Comment out for B&W ║
+%       ║          |          ║
+%       ║          V          ║
+%       ╚═════════════════════╝
+
+
+   \pagecolor{bg} \color{txt}
+
+
+
+%simple set symbol shortcuts
+    \newcommand{\N}{\mathbb{N}}
+    \newcommand{\Z}{\mathbb{Z}}
+    \newcommand{\Q}{\mathbb{Q}}
+    \newcommand{\R}{\mathbb{R}}
+    \newcommand{\C}{\mathbb{C}}
+
+%quick shortcuts for certain common but annoying to typeset things
+    \newcommand{\gen}[1]{\langle #1 \rangle}
+    \newcommand{\setbuilder}[2]{\lbrace \ #1 \ \mid \ #2 \ \rbrace}
+    \newcommand{\set}[1]{\lbrace #1 \rbrace}
+    \newcommand{\st}{\text{ s.t. }}
+
+%not so simple to typeset things
+    \newcommand{\polynomial}[4]
+    {
+        #1 + #2 x + #3 x^2 + ... + #4 x^n
+    }
+    \newcommand{\indexedpolynomial}[2]
+    {
+        #1_0 + #1_1 #2 + #1_2 #2^2 + ... + #1_n #2^n
+    }
+    \newcommand{\definefunc}[3]
+    {
+        #1 \ : \ #2 \ \longrightarrow \ #3 
+    }
+    \newcommand{\definefuncspec}[5]
+    {
+        \begin{align*}
+            #1 \ : \ &#2 \ \longrightarrow \ #3 \\
+            &#4 \longmapsto #5
+        \end{align*}
+    }
+    \newcommand{\matrixtwo}[4]
+    {
+        \begin{pmatrix}
+            #1 & #2 \\
+            #3 & #4
+        \end{pmatrix}
+    }
+
+
+%    ╔════════════════════════════╗
+%    ║                            ║
+%    ║ REMEMBER TO CHANGE THESE!! ║
+%    ║             |              ║
+%    ║             V              ║
+%    ╚════════════════════════════╝
+
+\title{Homework 6}    
+\author{Lilly Yael More Imboden}
+\date{May 30, 2024}      
+
+%    ╔════════════════════════════╗
+%    ║             Ʌ              ║
+%    ║             |              ║
+%    ║ REMEMBER TO CHANGE THESE!! ║
+%    ║                            ║
+%    ╚════════════════════════════╝
+
+\begin{document}
+
+\maketitle
+
+%Homework numbering formatting
+\titleformat{\section}
+  {\centering\Large\bfseries} % format
+  {}% label
+  {0pt} % sep
+  {\Large}  
+
+%chapter section
+\section*{Chapter 27}
+
+%Individual problem section (useful for navigating)
+\subsection*{(B1.a)}
+Find the minimal polynomial of \( 1 + 2i \) over \( \Q \)
+\begin{proof}
+    \begin{align*}
+        c = 1 + 2i  &\implies c - 1 = 2i \\
+                    &\implies (c -1)^2 = (2i)^2 \\
+                    &\implies c^2 - 2c + 1 = -4 \\
+                    &\implies c^2 - 2c + 5 = 0
+    \end{align*}    
+    Thus \( x^2 - 2x + 5\) has \( 1 + 2i \) as a root and is monic. Since it is a degree two polynomial, we must only check that it doesn't have roots in \( \Q \). Clearly \( 1 + 2i\) isn't a root in \( \Q \), and the other root must be \( 1 - 2i\), which isn't in \( \Q \) either. Thus it must be the minimal polynomial for \( 1 + 2i \) over \( \Q \).
+\end{proof}
+
+\subsection*{(B1.c)}
+Find the minimal polynomial of \( 1 + \sqrt{2i}\) over \( \Q \)
+\begin{proof}
+    First, let us rewrite \( 1 + \sqrt{2i}\) in the form \( a + bi\). We can see that
+    \begin{align*}
+        1 + \sqrt{2i}   &= 1 + \sqrt{(i + 1)^2} \\
+                        &= 1 + i + 1 \\
+                        &= 2 + i 
+    \end{align*}
+    Now we can find the minimal polynomial easily. 
+    \begin{align*}
+        c = 2 + i   &\implies c - 2 = i \\
+                    &\implies (c - 2)^2 = -1 \\
+                    &\implies c^2 - 4c + 4 = -1 \\
+                    &\implies c^2 -4c + 5 = 0
+    \end{align*}
+    So \(1 + \sqrt{2i} = 2 + i\) is the root of \(x^2 - 4x + 5\), which is monic. Clearly this root is not in \(\Q\). Since it is a complex root, it's conjugate \( 2 - i\) must be a root as well, which is also clearly not in \(\Q\). Thus since the polynomial is degree 2 and neither of its roots are in \(\Q\), it is irreducible over \(\Q\). Thus it is the minimal polynomial for \(1 + \sqrt{2}\) over \(\Q\)
+\end{proof}
+
+\subsection*{(B1.e)}
+Find the minimal polynomial of \( \sqrt{3} + \sqrt{5} \) over \( \Q \)
+\begin{proof}
+    \begin{align*}
+        c = \sqrt{3} + \sqrt{5} &\implies c - \sqrt{3} = \sqrt{5} \\
+                                &\implies (c- \sqrt{3})^2 = 5 \\
+                                &\implies c^2 - 2\sqrt{3}c + 3 = 5 \\
+                                &\implies c^2 - 2 = 2\sqrt{3}c \\
+                                &\implies (c^2 - 2) = (2\sqrt{3}c)^2 \\
+                                &\implies c^4 - 4c^2 + 4 = 12c^2 \\
+                                &\implies c^4 - 16c^2 + 4 = 0
+    \end{align*}
+    so \( x^4 - 16x^2 + 4\) has \( \sqrt{3} + \sqrt{5} \) and is monic. We now need to show that it is irreducible. By the rational root test, we can check to see if \(1, 2, 4\) are roots, and: \\
+    \( 1 - 16 + 4 \neq 0 \), \\
+    \( 2^4 - 16(2)^2 + 4 = 16 - 64 + 4 \neq 0 \), \\
+    \( 4^4 - 16(4)^2 + 4 = 256 - 256 + 4 \neq 0\). \\
+    So the polynomial has no roots in \( \Q \). We now must make sure it isn't the product of two degree two polynomials. Suppose \((x^2 + ax + b)(x^2 + cx + d) = x^4 - 16x^2 + 4\). Thus
+    We can expand the left hand side to get \(x^4 + cx^3 + ax^3 + acx^2 + bx^2 + dx^2 + adx + bcx + bd \). We can note that since there is no \(x^3\) term, \( c = -a\). Thus we can simplify a little, getting \(x^4 - a^2x^2 + bx^2 + dx^2 + adx - abx + bd\). Since the original polynomial has no degree 1 term, \(adx - abx = 0 \implies a(dx - bx) = 0 \), So either \(a = 0\) or \( b = d\). 
+
+    For the a = 0 case, we can simply down to \(x^4 + bx^2 + dx^2 + bd\), and we can note that \(bd = 4\).
+    and \( b + d = - 16\). Let us now see if there exists a solution. \(b + d = - 16 \implies b = - 16 - d\), thus 
+    \((-16 - d)d = 4 \implies -d^2 -16 d - 4 = 0 \). By the quadratic formula, we can see that \(d = -8 \pm 2\sqrt{15} \), which is clearly not in \(\Q\), so we are done with this case.
+
+    For the case in which \(b = d\), we get \(x^4 + a^2x^2 + 2bx^2 + b^2\). Note that this implies that \(b^2 = 4\), so \(b = \pm 2\). we can then simply further, getting \(x^4 - a^2x^2 \pm 4x^4 + 4\). Thus we can see that either \(a^2 = 12\) or \(a^2 = 20\), which is impossible in \( \Q \), since it implies \(a = 2\sqrt{3}\) or
+    \(a = 2\sqrt{5}\). We can finally conclude that the polynomial \( x^4 - 16x^2 + 4\) is irreducible over \(\Q\), so it is the minimal polynomial for \( \sqrt{3} + \sqrt{5} \) over \(\Q\). 
+\end{proof}
+
+\subsection*{(C5)}
+Describe \(\Z_2[x]/\gen{x^3 + x + 1}\)
+\begin{proof}
+    let \(c\) denote a root of \(x^3 + x + 1\) and \(\Z_2[x]/\gen{x^3 + x + 1} =  \Z_2(c)\). Let \(a(x)\) be in \(  \Z_2(c)\). \\
+    By the division algorithm, we can say that for some monic \(q(x), r(x) \in \Z_2[x]\) where \(r(x)\) has degree less than \(x^3 + x + 1\), \(a(x) = (x^3 + x + 1)q(x) + r(x)\). Plugging in \(x = c\), we get \(a(c) = (c^3 + c +1)q(c) + r(c) = 0q(c) + r(c) = r(c)\). Since \(r(x)\) must have degree less than \(x^3 + x + 1\), it is either a degree 0, 1, or 2 polynomial. The polynomials with those degrees in \(\Z_2[x]\) are:
+    \( \set{0,1,x, x + 1, x^2, x^2 + 1, x^2 + x, x^2 + x + 1}\), so we can say that the elements of \(\Z_2(c)\)  are
+    \[\Z_2(c) \ = \ \set{0, 1, c, c + 1, c^2, c^2 + 1, c^2 + c, c^2 + c + 1} \]
+    We can see some facts about \( \Z_2(c)\). We can see that since \(\Z_2[x]\) is a commutative ring with unity, and \(x^3 + x + 1\) is maximal, \(\Z_2[x]/\gen{x^3 + x + 1}\) is a field. \\
+    Here are some expressions in \(\Z_2(c)\)
+    \begin{align*}
+        c + c   &= 2c = 0 \\ \\ 
+        c^2 + 1 &= cc^{-1}(c^2 + 1) \\
+                &= c(c^2+1)c^{-1} \\
+                &= (c^3 + c + 1 - 1)c^{-1} \\
+                &= (c^3 + c + 1)c^{-1} -c^{-1} \\
+                &= (0)c^{-1} - c^{-1} \\
+                &= -c^{-1} \\
+                &= c^{-1}
+    \end{align*}
+    Which is pretty neat. We can check to make sure,
+    \begin{align*}
+        c(c^2 + 1)  &= c^3 + c \\
+                    &= c^3 + c + 1 - 1 \\
+                    &= 0 - 1 \\
+                    &= -1 \\
+                    &= 1 \\
+    \end{align*}
+    Like we expect.
+\end{proof}
+
+\subsection*{(C6)}
+Describe \(\Z_3[x]/\gen{x^3 + x^2 + 2}\)  
+\begin{proof}
+    Once again, let \(c\) denote a root of \(x^3 + x^2 + 2\) and \(\Z_3[x]/\gen{x^3 + x^2 + 2} = \Z_3(c)\). Let \(a(x)\) be in \(\Z_2(c)\). \\
+    By the division algorithm, we can see that for some \(q(x), r(x) \in \Z_3[x]\) where \(r(x)\) has degree less than \(x^3 + x^2 + 2\), \(a(x) = (x^3 + x^2 + 2)q(x) + r(x)\). Plugging in \(x = c\), we gt \(a(x) = (c^3 + c^3 + 2)q(x) + r(x) = (0)q(x) + r(x) = r(x)\). Since \(r(x)\) has degree less than \(x^3 + x^2 + 2\), it has degree either 0, 1, or 2. In \(\Z_3[x]\), those polynomials are \\ \(\set{0,1,2,x,2x,x + 1, x+2, 2x + 1, 2x+2, x^2, x^2 + 1, x^2 + 2, x^2 + x, x^2 + x + 1, x^2 + x + 2, x^2 + 2x + 1, x^2 + 2x + 2, 2x^2, 2x^2 + 1, 2x^2 + 2, 2x^2 + x, 2x^2 + x + 1, 2x^2 + x + 2, 2x^2 + 2x + 1, 2x^2 + 2x + 2, }\). Thus in \(\Z_2(c)\), the elements are 
+    \[\{ \ 0,1,2,c,2c,c + 1, c+2, 2c + 1, 2c+2, c^2, c^2 + 1, c^2 + 2, c^2 + c, c^2 + c + 1, c^2 + c + 2, c^2 + 2c + 1, c^2 + 2c + 2, \] \[2c^2, 2c^2 + 1, 2c^2 + 2, 2c^2 + c, 2c^2 + c + 1, 2c^2 + c + 2, 2c^2 + 2c + 1, 2c^2 + 2c + 2, \ \}\]
+    Now we can investigate the properties of this field (we know it is by the same logic as the last problem). \\
+    Let us first search for \(c^{-1}\). 
+    \begin{align*}
+        1   &= 0 + 1 \\
+            &= c^3 +  c^2 + 2 + 1 \\
+            &= c^3 + c^2 \\
+            &= c(c^2 + c)
+    \end{align*}
+    so \(c^2 + c\) is the inverse of \(c\). Lets also just check to see what happens when we square \(c^2\)
+    \begin{align*}
+        (c^2)^2 &= c^{4} \\
+                &= c^3(c) \\
+                &= (c^3 + c^2 - c^2 + 2 - 2)c \\
+                &= (-c^2 - 2)c \\
+                &= (2c^2 + 1)c \\
+                &= 2c^3 + c \\
+                &= 2c^3 + 2c^2 - 2c^2 + 2(2) - 2(2) + c \\
+                &= 2(c^3 + c^2 + 2) - 2c^2 - 2(2) + c \\
+                &= c^2 + c + 2 \\
+    \end{align*}
+\end{proof}
+
+\end{document}

@@ -1,0 +1,104 @@
+\documentclass[12pt]{article}
+
+%basic support packages
+\usepackage{tikz}
+\usepackage{graphicx}
+\usepackage[margin=1in]{geometry}
+
+%ams packages, required, obviously
+\usepackage{amsfonts,amsmath,amssymb,amsthm}
+
+%utility packages
+\usepackage{enumerate}
+\usepackage{float}
+\usepackage{titlesec}
+\usepackage{polynom}
+\usepackage{siunitx}
+\usepackage{hyperref}
+
+%rendering and graphics options
+\usepackage[T1]{fontenc}
+\usepackage{MnSymbol}
+\usepackage{mathrsfs}
+\usepackage{xcolor}
+
+%       ╔═══════╗
+%       ║ fonts ║
+%       ╚═══════╝
+%       \usepackage[nomath,]{kpfonts}
+
+%set color for use in VScode. Comment out for export
+\definecolor{bg}{RGB}{39,39,57}
+\definecolor{txt}{RGB}{251,246,254}
+
+%       ╔═════════════════════╗
+%       ║                     ║
+%       ║ Comment out for B&W ║
+%       ║          |          ║
+%       ║          V          ║
+%       ╚═════════════════════╝
+
+%        \pagecolor{bg} \color{txt}
+
+
+%simple set symbol shortcuts
+    \newcommand{\N}{\mathbb{N}}
+    \newcommand{\Z}{\mathbb{Z}}
+    \newcommand{\Q}{\mathbb{Q}}
+    \newcommand{\R}{\mathbb{R}}
+    \newcommand{\C}{\mathbb{C}}
+
+%quick shortcuts for certain common but annoying to typeset things
+    \newcommand{\gen}[1]{\langle #1 \rangle}
+    \newcommand{\setbuilder}[2]{\lbrace \ #1 \ \mid \ #2 \ \rbrace}
+    \newcommand{\set}[1]{\lbrace #1 \rbrace}
+    \newcommand{\st}{\text{ s.t. }}
+
+%not so simple to typeset things
+    \newcommand{\matrixtwo}[4]
+    {
+        \begin{pmatrix}
+            #1 & #2 \\
+            #3 & #4
+        \end{pmatrix}
+    }
+% Notation tools
+    \newcommand{\note}[2]
+    {
+        \underset{\text{#2}}{\underbrace{#1}}
+    }
+    \newcommand{\overnote}[2]
+    {
+        \overset{\text{#2}}{\overbrace{#1}}
+    }
+    \newcommand{\gap}{\vspace{.5cm} \\}
+
+
+
+\begin{document} 
+
+\noindent{\huge{Name: Lilly}} 
+\vspace{.5cm} \\
+\noindent{\Large{Modern Physics: Relativity 1 Guided Reading Pages 173-187}}
+
+\begin{enumerate}[1.]
+    \item 
+        What does Heisenberg's uncertainty principle state? How can you link it to the concept of wave packets?
+        \gap Heisenberg's uncertainty principle states that it is impossible to determine simultaneously with unlimitedprecision the position and momentum of a particle. More specifically, it states that the product of the two uncertainties of position and momentum must be less than \( \frac{\hbar}{2} \). We can link this to the concept of wave packets by understanding that to know the frequency of a wave (and thus its momentum), it must be spread out over time, which makes its position less clear.
+    \item 
+    The wave function \( \Psi(x,y,z,t) \) represents a particle? What does the wavefunction represent? Is it a complex number or a real number?
+    \gap
+    The wave function \( \Psi \) represents (when squared) the probablity of finding a particle in a small region of space. Its codomain is the field of complex numbers. 
+    \item 
+        For two numbers \( a \) and \( b \), \( (a+b)^2 \neq a^2 + b^2\). Instead \( (a+b)^2 = a^2 + 2ab + b^2 \); there is an extra cross term \( 2ab \). \\
+        Let \( a = \Psi_1 \) and \( b = \Psi_2 \) represent the wave functions of two particles. What happened when you combine them \( \Psi = \Psi_1 + \Psi_2 \) . How do you find the total probability? What is the physical interpretation of the cross term?
+        \gap
+        Since physicists seem so reluctant to work in a field of characteristic not equal to 2 (so arbitrary), we do find a term of \( 2ab \). Since \( \Psi \) is now a composition of two other wavefunctions, the probability of finding a particle will be \[ |\Psi|^2 = | \Psi_1 + \Psi_2 |^2 = \Psi_1^2 + \Psi_2^2 + 2\Psi_1\Psi_2.\]
+        the \( 2\Psi_1\Psi_2 \) term can be viewed as an interference term. 
+
+    \item What did you find confusing/frustrating/counter-intuitive in this section? If nothing fits those categories, what did you find interesting?
+    \gap
+    I find it so cool to see more abstract (well, at least somewhat abstract) mathematical ideas used in physics. Complex numbers are amazing and seeing them used here is so fascinating. I also hear tell of more interesting objects such as Lie groups and spinors used, and differential geometry seems to crop up everywhere. As someone who is primarily interested in math, I love seeing my main focus have uses beyond simply producing more math (although I do love that too). I just sometimes wish physics would be a bit kinder with it and do things formally, but alas one can't have everything.
+\end{enumerate}
+
+\end{document}

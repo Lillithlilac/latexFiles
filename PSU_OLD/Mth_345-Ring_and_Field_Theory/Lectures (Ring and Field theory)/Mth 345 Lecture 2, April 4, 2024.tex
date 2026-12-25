@@ -1,0 +1,78 @@
+\documentclass[12pt]{article}
+\usepackage{graphicx} % Required for inserting images
+\usepackage{amsfonts,amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage{enumerate}
+\usepackage{float}
+\usepackage{MnSymbol}
+\usepackage{xcolor}
+\usepackage{multicol}
+
+\pagecolor[rgb]{0.152941176470588,0.152941176470588,0.223529411764706} \color[rgb]{1,1,1}
+
+\title{Week 10 Homework}
+\author{Lilly Yael More Imboden}
+\date{\today}
+
+\newcommand{\gen}[1]{\langle #1 \rangle}
+\newcommand{\setbuilder}[2]{\lbrace \ #1 \ \mid \ #2 \ \rbrace}
+\newcommand{\definefunc}[3]
+{
+    \[ #1 \ : \ #2 \ \longrightarrow \ #3 \]
+}
+\newcommand{\definefuncspec}[5]
+{
+    \begin{align*}
+        #1 \ : \ &#2 \ \longrightarrow \ #3 \\
+        &#4 \longmapsto #5
+    \end{align*}
+}
+\newcommand{\set}[1]{\lbrace #1 \rbrace}
+\newtheorem{thm}{Theorem}
+
+\begin{document}
+\maketitle
+
+
+\section*{Lecture Notes}
+    \subsection*{General Chapter Notes}
+        Trivial ring is the ring over \( \set{0}\), in all non-trivial rings with unity, \( 1 \neq 0\)
+        \begin{thm}
+        Let \(A\) be a ring and \(a,b \in A\), then:
+        \begin{enumerate}[i.]
+            \item \(a \cdot 0 = 0\) 
+            \item \( a ( -b) = (-a)b = -(ab)\)
+            \item \((-a)(-b) = ab\)
+        \end{enumerate}
+        \end{thm}
+        \begin{thm}
+            If every element of nontrivial commutative ring with unity has an inverse, then we call that ring a 
+            \emph{field}
+        \end{thm}
+        \begin{thm}
+            We say an element \(a \in A\) is a zero divisor if \(\exists b \in a \) such that:
+            \begin{enumerate}[i.]
+                \item \(ab = 0\) and
+                \item \(ba = 0\)
+            \end{enumerate}
+        \end{thm}
+        \begin{thm}
+            We say a ring A has the cancellation property if forall non-zero \(a \in A\):
+            \begin{enumerate}[i.]
+                \item \(ab = ac \implies b = c\)
+                \item \(ba = ca \implies b = c\)
+            \end{enumerate}
+        \end{thm}
+        \begin{thm}
+            A ring \(A\) has the cancellation property iff. \(A\) has no zero divisors.
+        \end{thm}
+        \begin{thm}
+            A nontrivial commutative ring with unity that has no zero divisors is called an \emph{Integral Domain}
+        \end{thm}
+    \subsection*{Definitions}
+        
+    \subsection*{Examples}
+        
+\section*{Homework Questions}
+
+\end{document}

@@ -1,0 +1,117 @@
+\documentclass[12pt]{article}
+\usepackage{graphicx} % Required for inserting images
+\usepackage{amsfonts,amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage{enumerate}
+\usepackage{float}
+\usepackage{MnSymbol}
+\usepackage{xcolor}
+\usepackage{multicol}
+
+\pagecolor[rgb]{0.152941176470588,0.152941176470588,0.223529411764706} \color[rgb]{1,1,1}
+
+\title{Lecture 1}
+\author{Dr. Bracken}
+\date{April 2, 2024}
+
+\newcommand{\gen}[1]{\langle #1 \rangle}
+\newcommand{\setbuilder}[2]{\lbrace \ #1 \ \mid \ #2 \ \rbrace}
+\newcommand{\definefunc}[3]
+{
+    \[ #1 \ : \ #2 \ \longrightarrow \ #3 \]
+}
+\newcommand{\definefuncspec}[5]
+{
+    \begin{align*}
+        #1 \ : \ &#2 \ \longrightarrow \ #3 \\
+        &#4 \longmapsto #5
+    \end{align*}
+}
+\newcommand{\set}[1]{\lbrace #1 \rbrace}
+\newcommand{\linespace} {\vspace{.5cm} \\ }
+\begin{document}
+\maketitle
+
+
+\section*{Lecture Notes}
+    \subsection*{General Chapter Notes}
+        \subsubsection*{Group Theory Review}
+            In MTH 345, we only discuss abelian group operations. We will write \( a + b \)
+            Instead of using another symbol for the operation. We will also use 0 for the additive identity element, and \( -a \) for the inverse. 
+            \linespace
+            for subgroups, the subgroup ``test" can be combined into the two following rules:
+            for a group \(G\), \(H \subseteq G\) is a subgroup if:
+            \begin{enumerate}
+                \item \( 0 \in H\)
+                \item \(a,b \in H \implies a - b \in H\)
+            \end{enumerate}
+            \vspace{.5cm}
+            the kernal of a homomorphism \(\varphi\) is the set \( \ker(\varphi) = \setbuilder{x \in G}{\varphi(x) = 0}\)
+            \linespace
+            Notation: for a group \(G\) and a subgroup \(H\), the coset \(H+a\) will be written \(\Bar{a}\)
+    \subsection*{Definitions}
+        \subsubsection*{Rings}
+            Let \(+,\cdot\) be operations over a set \(A\). We call \(A\) together with the operations \(+,\cdot\) a ring if:
+            \begin{enumerate}[(i)]
+                \item \( \gen{A,+} \) is an abelian group.
+                \item \( \cdot \) is associative, i.e \( \forall a,b,c \in A, \ a(bc) = (ab)c\)
+                \item distributive laws: \(\forall a,b,c \in A, \  a(b+c) = ab + ac, \ b+c(a) = ba + ca\)
+            \end{enumerate}
+            Furthermore, if \(\cdot\) is commutative, we call \(A\) a commutative ring. \\
+            If there is an element \(1 \in A\) s.t. \(\forall a \in A, \ 1a = a1 = a\), 
+            we call \(A\) a ring with unity.
+    \subsection*{Examples}
+        \subsubsection*{Examples of additive groups}
+            \begin{enumerate}
+                \item \( \mathbb{Z, Q, R, C} \) with the usual addition
+                \item \( \mathbb{Z}_n = \set{0,1,2,...,n-1}\) with addition modulo n.
+                \item Sets of polynomials with polynomial addition. For example, 
+                    \( \mathbb{Z}[x]\), the set of \\ polynomials with integer coefficients and indeterminate \emph{(variable)} \(x\).
+                \item \( M_n(\mathbb{R}) \) denotes the set of \(n \times n \) matrices with entries
+                    from \( \mathbb{R} \)
+             \end{enumerate}
+             Examples of rings:
+             \begin{enumerate}
+                 \item \( \mathbb{Z, Q, R, C} \) with the usual \(+\) and \(\cdot\) are commutative rings with unity
+                 \item \(\mathbb{Z}_n\) is also a commutative ring with unity with \(+\) and \(\cdot\) modulo \(n\). 
+             \end{enumerate}
+            for example, consider \(\mathbb{Z}_6\). This is the set \( \set{0,1,2,3,4,5}\). \\
+                \(3 + 5 = 2\) and \( 3 \cdot 5 = 3\) \\
+             \(M_2(\mathbb{R})\) is an example of a non-commutative ring. \\
+             Consider
+             \( \left( \begin{matrix}
+                 1 & 1 \\
+                 0 & 2
+             \end{matrix}
+             \right) \)
+             \( \left( \begin{matrix}
+                 0 & 1 \\
+                 0 & 0
+             \end{matrix}
+             \right) = \)
+             \( \left( \begin{matrix}
+                 0 & 1 \\
+                 0 & 0
+             \end{matrix}
+             \right) \)
+             and
+             \( \left( \begin{matrix}
+                 0 & 1 \\
+                 0 & 0
+             \end{matrix}
+             \right) \)
+             \( \left( \begin{matrix}
+                 1 & 1 \\
+                 0 & 2
+             \end{matrix}
+             \right) = \)
+             \( \left( \begin{matrix}
+                 0 & 2 \\
+                 0 & 0
+             \end{matrix}
+             \right) \)
+             
+             
+\section*{Homework Questions}
+    \definefuncspec{\varphi}{\mathbb{R}}{\mathbb{R}}{x}{x^2}
+\end{document}

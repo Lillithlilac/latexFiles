@@ -1,0 +1,125 @@
+\documentclass[12pt]{article}
+
+%basic support packages
+\usepackage{tikz}
+\usepackage{graphicx}
+\usepackage[margin=1in]{geometry}
+
+%ams packages, required, obviously
+\usepackage{amsfonts,amsmath,amssymb,amsthm}
+
+%utility packages
+\usepackage{enumerate}
+\usepackage{float}
+\usepackage{titlesec}
+\usepackage{polynom}
+
+%rendering and graphics options
+\usepackage[T1]{fontenc}
+\usepackage{MnSymbol}
+\usepackage{mathrsfs}
+\usepackage{xcolor}
+
+%       ╔═══════╗
+%       ║ fonts ║
+%       ╚═══════╝
+%       \usepackage[nomath,]{kpfonts}
+
+%set color for use in VScode. Comment out for export
+\definecolor{bg}{RGB}{39,39,57}
+\definecolor{txt}{RGB}{251,246,254}
+
+%       ╔═════════════════════╗
+%       ║                     ║
+%       ║ Comment out for B&W ║
+%       ║          |          ║
+%       ║          V          ║
+%       ╚═════════════════════╝
+
+    \pagecolor{bg} \color{txt}
+
+
+%simple set symbol shortcuts
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+
+%quick shortcuts for certain common but annoying to typeset things
+\newcommand{\gen}[1]{\langle #1 \rangle}
+\newcommand{\setbuilder}[2]{\lbrace \ #1 \ \mid \ #2 \ \rbrace}
+\newcommand{\set}[1]{\lbrace #1 \rbrace}
+\newcommand{\st}{\text{ s.t. }}
+
+%not so simple to typeset things
+\newcommand{\matrixtwo}[4]
+{
+    \begin{pmatrix}
+        #1 & #2 \\
+        #3 & #4
+    \end{pmatrix}
+}
+% Notation tools
+\newcommand{\note}[2]
+{
+    \underset{\text{#2}}{\underbrace{#1}}
+}
+\newcommand{\overnote}[2]
+{
+    \overset{\text{#2}}{\overbrace{#1}}
+}
+\newcommand{\gap}{\vspace{.5cm} \\}
+
+
+
+\begin{document} 
+
+\noindent{\huge{Name: Lilly}} 
+\vspace{.5cm} \\
+\noindent{\Large{Modern Physics: Relativity 1 Guided Reading Pages }}
+
+\begin{enumerate}[1.]
+    \item List the experiments that showed that an atom was further divisible into positivelycharged particles and negatively charged particles and their distribution withinthe atom. 
+    \gap
+    The discovery of the law of electrolysis in 1833 by Michael Faraday.
+
+    The identification of cathode rays as electrons and the measurement of the charge-tomass ratio (e/me) of these particles by Joseph John ( J. J.) Thomson in 1897.
+
+    The precise measurement of the electronic charge (e) by Robert Millikan in 1909.
+
+    The establishment of the nuclear model of the atom by Ernest Rutherford and coworkers Hans Geiger and Ernest Marsden in 1913.
+
+    \item What were the main conclusions of Faraday's experiments of electrolysis. 
+    \gap
+    Charge passes through the molten solution in the form of
+    ions, which possess an excess or deficiency of one or more electrons. Under
+    the influence of the electric field produced by the battery, these ions move to
+    the anode or cathode, where they respectively lose or gain electrons and are
+    liberated as neutral atoms.
+
+
+    \item Describe in a few sentences (no math) how Thomson used a cathode tube to igure out the e/m ratio. Did this ratio depend on the type of discharge gas? Whatconclusion did Thomson arrive at from his observation? 
+    \gap
+    Electrons are accelerated from the cathode to the
+    anode, collimated by slits in the anodes, and then allowed to drift into a
+    region of crossed (perpendicular) electric and magnetic fields. The simultaneously
+    applied E and B fields are first adjusted to produce an
+    undeflected beam. If the B field is then turned off, the E field alone
+    produces a measurable beam deflection on the phosphorescent screen.
+    From the size of the deflection and the measured values of E and B, the
+    charge-to-mass ratio, e/me, may be determined.
+
+    \item Using the set-up used by Millikan in Figure 4.8 list the steps involved in Millikan's experiment. 
+    blah 
+
+    \item What was the model of the atom before Rutherford's experiments? What werethe main conclusions of Rutherford's scattering of \( \alpha \) particle's experiments? Werethe conclusions supported by observations? 
+    blah 
+
+    \item How did Rutherford find a way to estimate the size of a nucleus? 
+    blah 
+
+    \item What did you find confusing/frustrating/counter-intuitive in this section? If nothingfits those categories, what did you find interesting?
+\end{enumerate}
+
+\end{document}

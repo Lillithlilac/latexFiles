@@ -1,0 +1,299 @@
+\documentclass[12pt]{article}
+
+%basic support packages
+\usepackage{tikz}
+\usepackage{graphicx}
+\usepackage[margin=1in]{geometry}
+
+%ams packages, required, obviously
+\usepackage{amsfonts,amsmath,amssymb,amsthm}
+
+%utility packages
+\usepackage{enumerate}
+\usepackage{float}
+\usepackage{titlesec}
+\usepackage{polynom}
+\usepackage{siunitx}
+
+%rendering and graphics options
+\usepackage[T1]{fontenc}
+\usepackage{MnSymbol}
+\usepackage{mathrsfs}
+\usepackage{xcolor}
+
+%fonts:     (indented to avoid confusion; often most will be commented out)
+    %\usepackage[nomath,]{kpfonts}
+
+
+%simple set symbol shortcuts
+    \newcommand{\N}{\mathbb{N}}
+    \newcommand{\Z}{\mathbb{Z}}
+    \newcommand{\Q}{\mathbb{Q}}
+    \newcommand{\R}{\mathbb{R}}
+    \newcommand{\C}{\mathbb{C}}
+
+%quick shortcuts for certain common but annoying to typeset things
+    \newcommand{\gen}[1]{\langle #1 \rangle}
+    \newcommand{\setbuilder}[2]{\lbrace \ #1 \ \mid \ #2 \ \rbrace}
+    \newcommand{\set}[1]{\lbrace #1 \rbrace}
+    \newcommand{\st}{\text{ s.t. }}
+
+%not so simple to typeset things
+    \newcommand{\polynomial}[4]
+    {
+        #1 + #2 x + #3 x^2 + ... + #4 x^n
+    }
+    \newcommand{\indexedpolynomial}[2]
+    {
+        #1_0 + #1_1 #2 + #1_2 #2^2 + ... + #1_n #2^n
+    }
+    \newcommand{\definefunc}[3]
+    {
+        #1 \ : \ #2 \ \longrightarrow \ #3 
+    }
+    \newcommand{\definefuncspec}[5]
+    {
+        \begin{align*}
+            #1 \ : \ &#2 \ \longrightarrow \ #3 \\
+            &#4 \longmapsto #5
+        \end{align*}
+    }
+    \newcommand{\matrixtwo}[4]
+    {
+        \begin{pmatrix}
+            #1 & #2 \\
+            #3 & #4
+        \end{pmatrix}
+    }
+% Notation tools
+    \newcommand{\note}[2]
+    {
+        \underset{\text{#2}}{\underbrace{#1}}
+    }
+    \newcommand{\overnote}[2]
+    {
+        \overset{\text{#2}}{\overbrace{#1}}
+    }
+    \newcommand{\gap}{\vspace{.5cm} \\}
+
+
+%set color for use in VScode. Comment out for export
+\definecolor{bg}{RGB}{39,39,57}
+\definecolor{txt}{RGB}{251,246,254}
+
+%       ╔═════════════════════╗
+%       ║                     ║
+%       ║ Comment out for B&W ║
+%       ║          |          ║
+%       ║          V          ║
+%       ╚═════════════════════╝
+
+%  \pagecolor{bg} \color{txt}
+
+
+
+
+%    ╔════════════════════════════╗
+%    ║                            ║
+%    ║ REMEMBER TO CHANGE THESE!! ║
+%    ║             |              ║
+%    ║             V              ║
+%    ╚════════════════════════════╝
+
+\title{Modern Physics: Week 4}    
+\author{Lilly}
+\date{Oct 30, 2024}      
+
+%    ╔════════════════════════════╗
+%    ║             Ʌ              ║
+%    ║             |              ║
+%    ║ REMEMBER TO CHANGE THESE!! ║
+%    ║                            ║
+%    ╚════════════════════════════╝
+
+
+\begin{document}
+
+\maketitle
+\begin{enumerate}
+    \item 
+    Weighing a copper atom in an electrolysis experiment. A standard experiment involves passing a current of several amperes through a copper sulfate solution \( \rm (CuSO_4) \) for a period of time and determining the mass of copper plated onto the cathode. If it is found that a current of \( 1.00 \unit{A} \) flowing for \( 3600 \unit{s} \) deposits \( 1.185\unit{g} \) of
+    copper, find
+    \begin{enumerate}
+        \item
+        the number of copper atoms deposited,
+        \gap
+        First we can plug our known values \( (q = It = 1\unit{C/s}\cdot 3600s = 3600C) \) into Faraday's law of electrolysis equasion, giving
+        \begin{align*}
+            1.185\unit{g} &= \frac{3600\unit{C}\cdot({\rm molar \ mass})}{96500 \unit{C} \cdot 2 }  \\
+            \implies \frac{1.185\unit{g} \cdot 96500 \unit{C} \cdot 2}{3600\unit{C}} &= ({\rm molar \ mass}) \\
+            \implies 63.53 \unit{g} &= ({\rm molar \ mass})
+        \end{align*}
+        Then we can divide by the weight of the deposited copper to get the number of atoms. in other words, \( \frac{1}{63.53} mol/g * 1.185g = 0.01865 mol = 0.01865 * 6.022 \times 10^{23} =  1.123 \times10^{22} \rm \ atoms  \)
+        \item
+        the weight of a copper atom, and
+        \gap
+        we already have the molar mass so we can just do \( \frac{63.53g}{6.022 \times 10^{23}} = 1.055\times10^{-22}\unit{g}\) 
+        \item 
+        the molar mass of copper.
+        \gap
+        (see part A) \( 63.53 \unit {g} \)
+    \end{enumerate}
+    
+    \item
+    A mystery particle enters the region between the plates of a Thomson apparatus as shown in Figure below. The deflection angle \( \theta \) is measured to be 0.20 radians (downwards) for this particle when \( V=2000 \unit{V}\), \( \ell =10.0\unit{cm} \), and \( d=2.00\unit{cm} \). If a perpendicular magnetic field of magnitude \( 4.57 \times 10^{-2} \unit{T} \) is applied simultaneously with the electric field, the particle passes through the plates without deflection.
+    \begin{enumerate}
+        \item Find \( q/m \) for this particle.
+        \gap 
+        we know that \( q/m = \frac{ V \theta}{B^2 \ell d} = \frac{2000V \cdot 0.20}{(4.57 \times 10^{-2}T)^2 \cdot .100m \cdot 0.0200m} = 9.576\ \times \ 10^{7} \ \frac{\unit{kgm^2s^{-3}A^{-1}}}{\unit{kg^2s^{-4}A^{-2}m^2}} = 9.576\ \times \ 10^{7} \ \unit{C/kg} \)
+        \item Identify the particle.
+        \gap the particle must be a proton, since a proton has a known charge mass value of \( 9.58 \times 10^7 \)
+        \item Find the horizontal speed at which the particle entered the plates.
+        \gap
+        \( v_x = \frac{V}{Bd} = \frac{2000V}{4.57 \times 10^{-2}T \cdot .0200m} = 2.18 * 10^6 \unit{m/s} \)
+        \item Must we use relativistic mechanics for this particle?
+        \gap
+        This particle is moving at \( 0.00730c \), which is slow enough to be treated classically. 
+    \end{enumerate}
+
+    \item
+    In a Millikan oil-drop experiment, the condenser plates are spaced
+    2.00cm apart, the potential across the plates is 4000 V, the rise or fall distance is 4.00 mm, the density of the oil droplets is \( 0.800 \unit{g/cm^3} \), and the viscosity of the air is \( 1.81 \times 10^{-5} \unit{kg.m^{-1}.s^{-1}} \). The average time of fall in the absence of an electric field is 15.9s. The following different rise times in seconds are observed when the field is turned on: 36.0, 17.3, 24.0, 11.4, 7.54.
+    \begin{enumerate}
+        \item Find the radius and mass of the drop used in this experiment.
+        \gap 
+        We can find the radius, \( a \), by \( a = \sqrt{\frac{9\eta v}{2 \rho g}} \). Here, \( \eta = 1.81 \times 10^{-5}\unit{kgm^{-1}s^{-1}} \), \( \rho = 0.800 \unit{g/cm^3} = 800 \unit{kg/m^3}\), we can assume \( g = 9.8 \unit{m/s^2} \), and finally \\ \( v = .00400m/15.9s = 0.000251 \unit{m/s} \). Thus \( a = \sqrt{\frac{9\cdot1.81 \times 10^{-5}\cdot 0.000251}{2 \cdot 800 \cdot 9.8}} = 1.61 \times 10^{-6}\unit{m} \). \\ The volume will be \( \frac{4}{3}\pi r^3 = \frac{4}{3}\pi (1.61 \times 10^{-6})^3 = 1.75\times10^{-17} \unit{m^3} \). Then the mass is \( \rho \cdot V = 800 \cdot 1.75\times10^{-17} = 1.40 \times10^{-14} \unit{kg}\).
+        \item 
+        Calculate the charge on each drop and show that charge is
+        quantized by considering both the size of each charge and the
+        amount of charge gained (lost) when the rise time changes.
+        \gap
+        First we can find \( E \), which is going to be \( 4000V/0.02m = 200000 \unit{V/m} \). Then we can calculate the speeds for each of the drops, giving
+        \begin{enumerate}[\( v_1 \)]  
+            \item = 0.000556 \unit{m/s}
+            \item = 0.001156 \unit{m/s}
+            \item = 0.000833 \unit{m/s}
+            \item = 0.001754 \unit{m/s}
+            \item = 0.002653 \unit{m/s}
+        \end{enumerate}    
+        Now we can get the charges of each of these,
+        \begin{enumerate}[\( q_1 \)]
+            \item = \( 2.21\times 10^{-18} \unit{C} \)
+            \item = \( 3.85\times 10^{-18} \unit{C} \)
+            \item = \( 2.96\times 10^{-18} \unit{C} \)
+            \item = \( 5.48\times 10^{-18} \unit{C} \)
+            \item = \( 7.94\times 10^{-18} \unit{C} \)
+        \end{enumerate}
+        I do not know how to show they are quantized
+        \item
+        Determine the electronic charge from these data. You may assume
+        that e lies between 1.5 and \( 2 \times 10^{-19} \unit{C} \).
+        \gap
+        They are roughly 14,24,18,34, and 50 respectively
+    \end{enumerate}
+    Hint: Use Excel or a programming language for repetitive calculations.
+    \item 
+    A parallel beam of \( \alpha \) particles with fixed kinetic energy is normally incident on a piece of gold foil.
+    \begin{enumerate}
+        \item 
+        If 100 particles per minute are counted at \( \ang{20} \), how many will be counted at \( \ang{40} \).
+        \gap
+        we can treat all the other values in equaion (4.16) from the textbook and find that \( k=\sin\left(\frac{20}{2}\right)^{4}\cdot100 \), so we can find that \( \Delta n = \frac{k}{\sin\left(20\right)^{4}} = 12.6 \approx 13\)
+        \item If the kinetic energy of the incident \( \alpha \) particles is doubled, how many
+        scattered \( \alpha \) particles will be observed at 20°?
+        \gap
+        Since kinetic energy is on the bottom of the equasion, we would see only 50 particles
+        \item If the original \( \alpha \) particles were incident on a copper foil of the same thickness, how many scattered \( \alpha \) particles would be detected at \( \ang{20} \)? Note
+        that \( \rho_{\rm Cu}=8.9 \unit{g/cm^3} \) and \( \rho_{\rm Au}= 19.3 \unit{g/cm^3}\).
+    \end{enumerate}
+
+    \item 
+    It is observed that \( \alpha \) particles with kinetic energies of 13.9 MeV and higher, incident on Cu foils, do not obey Rutherford's 
+    \( (\sin \phi/2)^{-4} \) law. Estimate the nuclear size of copper from this observation, assuming that the Cu nucleus remains fixed in a head-on collision with an \( \alpha \) particle.
+    \gap
+    we know copper has an atomic number of 29, so we can say that  \\
+    \begin{align*}
+        13.9 \unit{MeV} &= 8.988 \times 10^9 \unit{Nm^2C^{-2}}\frac{29e \cdot 2e}{d} \\
+        \implies d &= 8.988 \times 10^9 \unit{Nm^2C^{-2}}\frac{58e^2}{13.9 \unit{MeV}} \\
+        &= 8.988 \times 10^9 \unit{Nm^2C^{-2}}\frac{58e}{13.9 \unit{MV}} \\
+        &= 8.988 \times 10^9 \unit{Nm^2C^{-2}}\frac{9.2926 \times 10^{-18} \unit{C}}{13.9 \unit{MV}} \\
+        &= 8.988 \times 10^9 \unit{JmC^{-2}}\frac{9.2926 \times 10^{-18} \unit{C^2}}{13.9 \times 10^6 \unit{J}} \\
+        &= 6.01\times10^{-15}\unit{m}
+    \end{align*}
+    \item
+    What value of \( n \) is associated with the Lyman series line in hydrogen whose wavelength is 102.6nm? 
+    \gap
+    Using equasion (4.21), we can find that
+    \begin{align*}
+        \frac{1}{1.026 \times 10^{-7} \unit{m}} &= 1.097 \times 10^7\unit{m^{-1}}\left(1 - \frac{1}{n^2}\right) \\
+        \implies 0.9747 \times 10^7 \unit{m^{-1}} &= 1.097 \times 10^7\unit{m^{-1}}\left(1 - \frac{1}{n^2}\right) \\
+        \implies 0.8885 &= 1  - \frac{1}{n^2} \\
+        \implies 0.1115 &= \frac{1}{n^2} \\
+        \implies n^2 &= \frac{1}{0.1115} \\
+        \implies n &= \sqrt{\frac{1}{0.1115}} \\
+        &= 2.995 \\
+        &\approx 3
+    \end{align*}
+    \item
+    A photon is emitted from a hydrogen atom that undergoes an electronic transition from the state \( n = 3 \) to the state \( n = 2 \). Calculate
+    \begin{enumerate}
+        \item
+        the energy,
+        \gap
+        we can use the equasion \( \frac{E}{hc} = R\left(\frac{1}{n_f^2} - \frac{1}{n_i^2}\right) \). Plugging in our known values, we get
+        \begin{align*}
+            \frac{E}{1.240 \times10^{-6} \unit{eV.m}} &= 1.097 \times 10^7\unit{m^{-1}}\left(\frac{1}{4} - \frac{1}{9}\right) \\
+            \implies E &= 1.240 \times10^{-6} \unit{eV.m} \cdot 1.097 \times 10^7\unit{m^{-1}} \left(\frac{5}{36}\right) \\
+            &= 1.889 \unit{eV}
+        \end{align*}
+        \item
+        the wavelength, and     
+        \gap \( E = \frac{hc}{\lambda} \implies \lambda = \frac{hc}{E} = \frac{1.240 \times10^{-6} \unit{eV.m}}{1.889 eV} = 656.4 \unit{nm}\) 
+
+        \item
+        the frequency of the emitted photon
+        \gap
+        \( \lambda f = c \implies f = \frac{c}{\lambda} = \frac{2.998 \times 10^8 \unit{m/s}}{6.564\times10^{-7} \unit{m}} = 4.567\times10^{14}\unit{Hz}\)
+    \end{enumerate}
+    \item
+    A hydrogen atom initially at rest in the \( n=3 \) state decays to the ground state with the emission of a photon.
+    \begin{enumerate}
+        \item
+        Calculate the wavelength of the emitted photon.
+        \gap
+        We can use \( \frac{1}{\lambda} = R\left(\frac{1}{n_f^2} - \frac{1}{n_i^2}\right) \). Plugging in our known quantities, we get 
+        \begin{align*}
+            \frac{1}{\lambda} &= 1.097 \times 10^7\unit{m^{-1}}\left(1 - \frac{1}{9}\right) \\
+            &= 9.751 \times 10^6 \unit{m^{-1}} \\
+            \implies \lambda &= 1.026\times10^{-7} \unit{m} = 102.6 \unit{nm}
+        \end{align*}
+        \item
+        Estimate the recoil momentum of the atom and the kinetic energy of the recoiling atom. Where does this energy come from? Assume that the atom is nonrelativistic.
+        \gap
+        since momentum must be conserved, the momentum of the photon is \\
+        \( \frac{h}{\lambda} = \frac{4.136 \times 10^{-15} \unit{kg.m^2.s^{-1}}}{1.026\times10^{-7} \unit{m}} = 4.031\times10^{-8} \unit{kg.m/s}\), and thus the momentum of the atom must be the same magnitude (although negative). 
+    \end{enumerate}
+
+    \item
+    \begin{enumerate}
+        \item
+        Calculate the frequency of revolution and the orbit radius of the electron in the Bohr model of hydrogen for \( n = 100, \ n=1000 \), and \( n= 10,000 \).
+        \gap
+        for n = 100, we can find the angular momentum via the equasion \( L = n\hbar = 100\hbar = 1.05\times10^{-32} \unit{J.s} \).and the radius is going to be given by \( r = \frac{n^2\hbar^2}{m_e k e^2} =  5.29\times10^{-7} \unit{m}\). To find the velocity, note that \( v = \frac{L}{m_e r} = 2.18 \times 10^4 \unit{m/s}\). The circumference of the orbit is \( C = 2\pi r = 3.32 \times 10^{-6} \unit{m} \). Thus the frequency of revolution is going to be \( v/C = 6.58 \times10^{9} \unit{Hz}\). For the other values of n we get \\
+        n = 1000: \( L = 1.05\times10^{-31} \unit{J.s}, \ f = 6.58 \times 10^6 \unit{Hz}\), \\
+        n = 10000: \( L = 1.05\times10^{-30} \unit{J.s}, \ f = 6.58 \times 10^3 \unit{Hz}\)
+        \item
+        Calculate the photon frequency for transitions from the \( n \) to \( n-1 \) states for the same values of \( n \) as in part (a) and compare with the revolution frequencies found in part a. 
+        \gap
+        n = 100: \( f = 6.68\times10^{9} \unit {Hz}\) \\
+        n = 1000: \( f = 6.59 \times 10^{6} \unit{Hz} \) \\
+        n = 10000: \( f = 6.58\times 10^{3} \unit{Hz}\) \\
+        As n becomes larger, the two values approach one another.  
+        \item
+        Explain how your results verify the correspondence principle.
+        \gap 
+        As \( n \) becomes large, the classical idea of an electron vibrating results in the same value as the quantum understanding.
+    \end{enumerate}
+\end{enumerate}
+
+\end{document}

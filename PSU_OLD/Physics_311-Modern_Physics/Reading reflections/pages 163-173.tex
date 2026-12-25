@@ -1,0 +1,138 @@
+\documentclass[12pt]{article}
+
+%basic support packages
+\usepackage{tikz}
+\usepackage{graphicx}
+\usepackage[margin=1in]{geometry}
+
+%ams packages, required, obviously
+\usepackage{amsfonts,amsmath,amssymb,amsthm}
+
+%utility packages
+\usepackage{enumerate}
+\usepackage{float}
+\usepackage{titlesec}
+\usepackage{polynom}
+\usepackage{hyperref}
+\usepackage{siunitx}
+
+%rendering and graphics options
+\usepackage[T1]{fontenc}
+\usepackage{MnSymbol}
+\usepackage{mathrsfs}
+\usepackage{xcolor}
+
+%       ╔═══════╗
+%       ║ fonts ║
+%       ╚═══════╝
+%       \usepackage[nomath,]{kpfonts}
+
+%set color for use in VScode. Comment out for export
+\definecolor{bg}{RGB}{39,39,57}
+\definecolor{txt}{RGB}{251,246,254}
+
+%       ╔═════════════════════╗
+%       ║                     ║
+%       ║ Comment out for B&W ║
+%       ║          |          ║
+%       ║          V          ║
+%       ╚═════════════════════╝
+
+%     \pagecolor{bg} \color{txt}
+
+
+%simple set symbol shortcuts
+    \newcommand{\N}{\mathbb{N}}
+    \newcommand{\Z}{\mathbb{Z}}
+    \newcommand{\Q}{\mathbb{Q}}
+    \newcommand{\R}{\mathbb{R}}
+    \newcommand{\C}{\mathbb{C}}
+
+%quick shortcuts for certain common but annoying to typeset things
+    \newcommand{\gen}[1]{\langle #1 \rangle}
+    \newcommand{\setbuilder}[2]{\lbrace \ #1 \ \mid \ #2 \ \rbrace}
+    \newcommand{\set}[1]{\lbrace #1 \rbrace}
+    \newcommand{\st}{\text{ s.t. }}
+
+%not so simple to typeset things
+    \newcommand{\matrixtwo}[4]
+    {
+        \begin{pmatrix}
+            #1 & #2 \\
+            #3 & #4
+        \end{pmatrix}
+    }
+% Notation tools
+    \newcommand{\note}[2]
+    {
+        \underset{\text{#2}}{\underbrace{#1}}
+    }
+    \newcommand{\overnote}[2]
+    {
+        \overset{\text{#2}}{\overbrace{#1}}
+    }
+    \newcommand{\gap}{\vspace{.5cm} \\}
+
+
+
+\begin{document} 
+
+\noindent{\huge{Name: Lilly}} 
+\vspace{.5cm} \\
+\noindent{\Large{Modern Physics: Relativity 1 Guided Reading Pages 163-173}}
+
+\begin{enumerate}[1.]
+    \item 
+        Review of sinusoidal traveling waves. The mathematical representation of a sinusoidal wave traveling with a velocity \( v_p \) and having a frequency \( f \) and wavelength \( \lambda \) is
+        \[ y(x,t) = A \cos \left( \frac{2\pi x }{\lambda} - 2 \pi f t\right), \] 
+        where \( y \) is the displacement of the medium particle at \( x \) at time \( t \). Note \( y \) could be an electric or magnetic field in the case of EM waves. \( A \) is the amplitude.
+    \begin{enumerate}
+    \item 
+        Does this wave travel in the positive or negative \( x \) direction. How did you figure that out? The velocity of this wave, known as the phase velocity, is \( v_p = f \lambda \). For a more compact notation, let \( \omega = 2\pi f \) and \( k = \frac{2 \pi}{\lambda} \). \( \omega \) is known as the angular frequency and \( k \) is the wavenumber.
+        \gap
+        the wave travels in the positive \( x \) direction, since as \( t \) increases, the input for the cos becomes smaller, and thus the output of cos increases.
+    \item
+        What are the SI units of \( \omega \) and \( k \)? The wave equation can now be written as: \( y = A \cos (kt - \omega t)\).
+        \gap
+        \( \omega \) has units of \unit{Hz} and \( k \) has units of \( \unit{m^{-1}} \)
+    \item
+        Show that \( v_p = \frac{\omega}{k} \)
+        \gap
+        \( \frac{\omega}{k} = \frac{2 \pi f }{\frac{2\pi}{\lambda}} = f \lambda \) which is the definition of \( v_p \)
+    \item 
+        Is the wave represented above localized in space or defined everywhere in space?
+        \gap
+        it is everywhere in space
+    \end{enumerate}
+    
+    \item
+        A particle is localized in space and is better represented by a pulse or a wave packet or a wave group. How can you generate a wave group using sinusoidal plane waves? The velocity of the particle is represented by what property of the wave packet?
+        \gap
+        we must sum across a continuous distribution of wavelengths to produce a wave packet. The velocity is represented by the derivative of \( \omega \) with respect to \( k \) evaluated at the central wavenumber. This is the group velocity
+    \item
+    One way of creating a wave packet is to add sinusoidal waves with their harmonics (Discrete
+    Fourier transformation). In the figure below \( F(x) \) is generated using sine waves and their harmonics. Each sine wave has an amplitude \( A_n \) that you can choose to increase or decrease the contribution of that particular sine wave. Use the phet simulation:
+    \href{https://phet.colorado.edu/sims/html/fourier-making-waves/latest/fourier-making-waves_all.html}{here} to explore how to create wave packets.
+    \begin{figure}[H]
+        \includegraphics[scale=.5]{pg163.png}
+    \end{figure}    
+    I looked at the website. I don't really understand if I'm supposed to do more than toy around with it
+    \item
+    Two parameters important in wave packets are the pulse with \( \Delta x \) and \( \Delta k \) the spread in the \( k \) values of the different sinusoidal waves used in the construction of the wave packet. To localize the particle more (decrease \( \Delta x \)) how many waves to you need? What happened to \( \Delta k \) when you try to make \( \Delta x \) smaller?
+    \gap you need more waves to decrease \( \Delta x \). If you make \( \Delta x \) smaller, \( \Delta k \) will increase
+
+    \item
+    Explain the phenomenon of dispersion of a wave packet.
+    \gap
+    For certain mediums, the phase velocity will be different from the group velocity and importantly the phase velocity for a given wavelength will be different from the phase velocity of another given wavelength. Thus they will spread out over time, which is dispersion. The result of this is the position of the packet spreads out more over time leading to more uncertainty about where it is.
+    \item
+    How can one interpret phase velocity and group velocity of a wave packet? Which velocity corresponds to the particle's velocity?
+    \gap
+    the group velocity can be interpreted as the velocity of the particle. the phase velocity I don't really understand the intuition for, other than it's related to the energy and momentum of a particle.
+    \item
+    What did you find confusing/frustrating/counter-intuitive in this section? If nothing fits those categories, what did you find interesting?
+    \gap
+    I found understanding the intuition behind what \( \omega \) and \( k \) represented a bit difficult and I still don't think I fully understand.
+\end{enumerate}
+
+\end{document}

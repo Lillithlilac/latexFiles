@@ -1,0 +1,100 @@
+\documentclass[12pt]{article}
+\usepackage{graphicx} % Required for inserting images
+\usepackage{amsfonts,amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage{enumerate}
+\usepackage{float}
+\usepackage{MnSymbol}
+\usepackage{xcolor}
+\usepackage{multicol}
+
+\pagecolor[rgb]{0.152941176470588,0.152941176470588,0.223529411764706} \color[rgb]{1,1,1}
+
+\title{Lecture \#}
+\author{Julie Bracken}
+\date{Month day, 2024}
+
+\newcommand{\gen}[1]{\langle #1 \rangle}
+\newcommand{\setbuilder}[2]{\lbrace \ #1 \ \mid \ #2 \ \rbrace}
+\newcommand{\definefunc}[3]
+{
+     #1 \ : \ #2 \ \longrightarrow \ #3 
+}
+\newcommand{\definefuncspec}[5]
+{
+    \begin{align*}
+        #1 \ : \ &#2 \ \longrightarrow \ #3 \\
+        &#4 \longmapsto #5
+    \end{align*}
+}
+\newcommand{\set}[1]{\lbrace #1 \rbrace}
+\newcommand{\st}{\text{ s.t. }}
+\newcommand{\matrixtwo}[4]
+{
+    \begin{pmatrix}
+        #1 & #2 \\
+        #3 & #4
+    \end{pmatrix}
+}
+
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\R}{\mathbb{R}}
+
+\newtheorem{thm}{Theorem}
+
+\begin{document}
+\maketitle
+
+\section*{Lecture Notes}
+    \begin{thm}
+        Division Algorithm \\
+        Let \( m,n \in Z\) and \(n > 0\). Then there exists a unique \(q,r \in \Z\) such that 
+        \[ m = nq + r, \ 0 \leq r < n\]
+        
+    \end{thm}
+    \subsection*{Chapter 22 - Factoring into Primes}
+        An integral domain \(A\) is called a principal ideal domain if every ideal of \(A\) is principal.
+        \[\gen{a} = \setbuilder{ra}{r \in A}\]
+        Examples of PIDs: \(\Z, \Z_n\), fields, polynomial rings \(F[x]\) where \(F\) is a field.
+       \begin{thm}
+           the ring \(\Z\) is a PID.
+       \end{thm}
+        \begin{proof}
+            Let \(J \in \Z\) be an ideal. If \(J = \set{0}\), then \(J = \gen{0}\). Lets assume from now on that \(J \neq \set{0}\). Let \(n \in J\) be the least positive element of \(J\). We'll show \( \gen{n} = J\). \\
+            Since \(n \in J\) and \(J\) absorbs products, all multiples of \(n\) are in \(J\), hence \(\gen{n} \subseteq J\). \\
+            Take any \(m \in J\). By the division algorithm, there exists \(q,r \in \Z\) such that \(m = nq+r\). Thus \(r = m - nq\). We know \(m \in J, nq \in J\), so \(r \in J\) We chose \(n\) to be the least positive element of \(J\). Since \(0 \leq r < n\), \(r = 0 \). Thus \(m = nq + 0 = nq\), so \(m \in \gen{n}\). \\ Thus \(J \subseteq \gen{n} \implies J = \gen{n}\)
+        \end{proof}
+        \begin{thm}
+            Let \(A\) be a commutative ring. Let \(a \in A\), \(a \neq 0\). We say \(a\) divides \(b \in A\) or \(a\) is a factor of \(b\) if
+            \[\exists k \in A \st b= ka\]
+            i.e. \(a\) divides \(b\) if \(a\) is a multiple of \(b\). \\ We use the notation \(a \divides b\) if they divide and \( a \ndivides b\) if they don't
+        \end{thm}
+        \pagebreak
+        \begin{thm}
+            Two nonzero elements of an integral domain \(a,b \in A\) are called associates if they divide each other. i.e. for some \(k,l \in A\)
+            \[ a \divides b \text{ and } \ b \divides a \iff b = ak \text{ and } a = bl\]
+            in other words,
+            \begin{align*}
+                b &= ak \\
+                &= blk \\
+                \implies 1 &= lk \\
+                \implies b &= ak \text{ and } a = bk^{-1}
+            \end{align*}
+        \end{thm}
+        \begin{thm}
+            in \(\Z\), \(a\) and \(b\) are associates iff \(b = \pm a\)
+        \end{thm}
+        \begin{thm}
+            An element \(d \in \Z\) is called a greatest common divisor (gcd) of \(a,b \in \Z\) if 
+            \begin{enumerate}[i.]
+                \item \( d \divides a \) and \( d \divides b \) 
+                \item If \(c \divides a \) and \(c \divides b\), then \(c \divides d\)
+            \end{enumerate}
+        \end{thm}
+        In \( \Z \) we'll choose the positive gcd and call it the gcd.
+
+        Left off here, after she talks more about gcds. 
+\section*{Definitions}
+\section*{Homework Questions}
+18G2: don't need to show \( -2\Z \ncong 2\Z\)
+\end{document}

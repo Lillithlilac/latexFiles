@@ -1,0 +1,187 @@
+\documentclass[12pt]{article}
+
+%basic support packages
+\usepackage{tikz}
+\usepackage{graphicx}
+\usepackage[margin=1in]{geometry}
+
+%ams packages, required, obviously
+\usepackage{amsfonts,amsmath,amssymb,amsthm}
+
+%utility packages
+\usepackage{enumerate}
+\usepackage{float}
+\usepackage{titlesec}
+\usepackage{polynom}
+\usepackage{siunitx}
+\usepackage{hyperref}
+
+%rendering and graphics options
+\usepackage[T1]{fontenc}
+\usepackage{MnSymbol}
+\usepackage{mathrsfs}
+\usepackage{xcolor}
+
+%       ╔═══════╗
+%       ║ fonts ║
+%       ╚═══════╝
+%       \usepackage[nomath,]{kpfonts}
+
+%set color for use in VScode. Comment out for export
+\definecolor{bg}{RGB}{39,39,57}
+\definecolor{txt}{RGB}{251,246,254}
+
+%       ╔═════════════════════╗
+%       ║                     ║
+%       ║ Comment out for B&W ║
+%       ║          |          ║
+%       ║          V          ║
+%       ╚═════════════════════╝
+
+        % \pagecolor{bg} \color{txt}
+
+
+%simple set symbol shortcuts
+    \newcommand{\N}{\mathbb{N}}
+    \newcommand{\Z}{\mathbb{Z}}
+    \newcommand{\Q}{\mathbb{Q}}
+    \newcommand{\R}{\mathbb{R}}
+    \newcommand{\C}{\mathbb{C}}
+
+%quick shortcuts for certain common but annoying to typeset things
+    \newcommand{\gen}[1]{\langle #1 \rangle}
+    \newcommand{\setbuilder}[2]{\lbrace \ #1 \ \mid \ #2 \ \rbrace}
+    \newcommand{\set}[1]{\lbrace #1 \rbrace}
+    \newcommand{\st}{\text{ s.t. }}
+
+%not so simple to typeset things
+    \newcommand{\matrixtwo}[4]
+    {
+        \begin{pmatrix}
+            #1 & #2 \\
+            #3 & #4
+        \end{pmatrix}
+    }
+% Notation tools
+    \newcommand{\note}[2]
+    {
+        \underset{\text{#2}}{\underbrace{#1}}
+    }
+    \newcommand{\overnote}[2]
+    {
+        \overset{\text{#2}}{\overbrace{#1}}
+    }
+    \newcommand{\gap}{\vspace{.5cm} \\}
+
+
+
+\begin{document} 
+
+\noindent{\huge{Name: Lilly}} 
+\vspace{.5cm} \\
+\noindent{\Large{Modern Physics: Tunneling Phenomena Reading
+Worksheet P 231-238}}
+
+\begin{enumerate}[1.]
+    \item What is the difference between a potential barrier and a potential well?
+    \gap
+    A potential well decreases in potential in some region while a barrier rises in potential around some area. 
+    \item The figure below shows a potential barrier for an electric charge q.
+    \begin{figure}[H]
+        \includegraphics[scale=.75]{pg231.png}
+    \end{figure}
+    \begin{enumerate}
+        \item In Figure a, mark force on q in the cylinders and the gaps between the cylinders? Where does a force act on q? Explain.
+        \gap
+        There is no force in the cylinders. For the square barriers, the force is not well defined on the boundry (\( \nabla U(x) \) DNE)
+        \item When the energy of the particle E > U, mark regions classically accessible to a and the regions forbidden to q. How did you pick the regions? 
+        \begin{center}
+            (gray is accessible) \hspace{1cm}
+            \begin{tikzpicture}
+                \draw[fill=gray!50!white] (0,0) rectangle (4.5,1.2);
+                \draw[color=blue!70!white] (0,0) -- (2,0) -- (2,1) -- (2.5,1) -- (2.5,0) -- (4.5,0); 
+            \end{tikzpicture}
+        \end{center}
+        The particle has enough energy to overcome the barrier, so it can exist everywhere classically
+        
+        \item When the energy of the particle E < U, mark regions classically accessible to a and the regions forbidden to q. How did you pick the regions? 
+        \gap
+        Hint: \( E = K + U \implies K = E - U \). K is always a positive number.
+        \begin{center}
+            (gray is accessible) \hspace{1cm}
+            \begin{tikzpicture}
+                \draw[fill=gray!50!white] (0,0) rectangle (2,1);
+                \draw[color=blue!70!white] (0,0) -- (2,0) -- (2,1) -- (2.5,1) -- (2.5,0) -- (4.5,0);
+            \end{tikzpicture}
+        \end{center}
+        if the particles energy is not above the potential of the barrier, classically it cannot cross the barrier, thus it will get reflected at the barrier and can only exist on one side
+    \end{enumerate}
+    \item A typical potential barrier is shown below. 
+    \begin{figure}[H]
+        \includegraphics[scale=.75]{pg231fig2.png}
+    \end{figure}
+    Region I and Region III have the same potential, U=0, in the case above. The particles are incident on the barrier from Region I.
+    \begin{enumerate}
+        \item When \( E < U \), can the particle penetrate the barrier? Is this possible classically?
+        \gap
+        Yes, it can, due to the wave property of particles. However, the particle cannot penetrate the barrier classically
+        \item In Region I, identify the incident and reflected waves. Write the mathematical formula for these waves.
+        \gap
+        In Region I, we have two waves with wavefunctions \( Ae^{i(kx-\omega t)} \) and \( Be^{i(-kx-\omega t)} \) that combine into a single wavefunction that can be written as \( \Psi(x,t) = Ae^{i(kx-\omega t)} + Be^{i(-kx-\omega t)}\).
+        \item In Region III, identify the incident transmitted wave. Write the mathematicalformula for the wave. Why was the coefficient \( G \) in equation 7.3 chosen to be zero? The reflection coefficient \( R \) represents the fraction of the incident wave reflected. The transmission coefficient \( T \) represents the fraction of the incident wave transmitted through the barrier. Therefore, \( R + T = 1 \).
+        \gap
+        The mathematical equasion would be \( \Psi(x,t) = Fe^{i(kx-\omega t)} + Ge^{i(-kx-\omega t)}\), where \( F \) is the coefficient for the transmitted waves and \( G \) for any reflected waves. However there's no reflected waves after the particle penetrates the barrier, so we set \( G \) to 0.
+        \item At \( x = 0 \) and \(  x=L \), why must the wavefunctions on either side of the boundary match?
+        \gap
+        Because we require that \( \Psi(x,t) \) be continuous everywhere.
+        \item At \( x = 0 \) and \( x=L \), why must the first derivatives of the wavefunctions on either side of the boundary match?
+        \gap
+        Because we require that \( \frac{\partial\Psi(x,t)}{\partial x} \) be continuous everywhere.
+        \item Derive the boundary conditions in equations 7.8.
+        \gap
+        Since we require that \( \Psi(x,t) \) be continuous at the boundaries, we must have (for \( x = 0 \)) 
+        \begin{align*}
+            Ae^{i(kx - \omega t)} + Be^{i(-kx - \omega t)} &= Ce^{(-\alpha x - i\omega t)} + De^{(+\alpha x - i\omega t)} \\
+            Ae^{i(- \omega t)} + Be^{i(- \omega t)} &= Ce^{( - i\omega t)} + De^{( - i\omega t)} &&\text{because } x = 0 \\
+            \implies A + B &= C + D &&\text{By dividing by } e^{-i\omega t}
+        \end{align*}
+        Likewise for the derivitives, we have 
+        \begin{align*}
+            ikAe^{i(kx - \omega t)} - ikBe^{i(-kx - \omega t)} &= -\alpha Ce^{(-\alpha x - i\omega t)} + \alpha De^{(+\alpha x - i\omega t)} \\
+            ikAe^{i(- \omega t)} - ikBe^{i(- \omega t)} &= -\alpha Ce^{( - i\omega t)} + \alpha De^{( - i\omega t)} &&\text{because } x = 0 \\
+            \implies ikA - ikB &= \alpha D - \alpha C &&\text{By dividing by } e^{-i\omega t}
+        \end{align*}
+        Now, for \( x = L \)
+        \begin{align*}
+            Ce^{(-\alpha x - i\omega t)} + De^{(+\alpha x - i\omega t)} &= Fe^{i(kx - \omega t)} \\
+            Ce^{(-\alpha x)}e^{( - i\omega t)} + De^{(+\alpha x)}e^{( - i\omega t)} &= Fe^{(ikx)}e^{( -i \omega t)} \\
+            Ce^{(-\alpha x)} + De^{(+\alpha x)} &= Fe^{(ikx)} &&\text{ by dividing by } e^{( -i \omega t)}
+        \end{align*}
+        and the derivitive
+        \begin{align*}
+            -\alpha Ce^{(-\alpha x - i\omega t)} + \alpha De^{(+\alpha x - i\omega t)} &= ikFe^{i(kx - \omega t)} \\
+            -\alpha Ce^{(-\alpha x)}e^{( - i\omega t)} +  \alpha De^{(+\alpha x)}e^{( - i\omega t)} &= ikFe^{(ikx)}e^{( -i \omega t)} \\
+            \alpha De^{(+\alpha x)} -\alpha Ce^{(-\alpha x)}  &= ikFe^{(ikx)} &&\text{ by dividing by } e^{( -i \omega t)}
+        \end{align*}
+    \end{enumerate}
+    \item Define penetration depth.
+    \gap
+    The \( \psi(x) \) part of the wavefunction can be written as \( e^{\alpha x} \), where \( \alpha = \frac{\sqrt{2m(U-E)}}{\hbar} \). The penetrating depth \( \delta \) is defined as \( \delta = \frac{1}{\alpha} \)
+    \item 
+    \begin{enumerate}
+        \item Figure 7.3 represents, the transmission coefficient as a function of \( E \). Describe \( T(E) \) when \( E < U \). Classically what must \( T(E) \) be when \( E < U \).
+        \gap
+        when \( E < U \), \( T(E) \) slowly increases as \( E \) approaches \( U \). Classically, when \( E < U \), \( T(E) \) must be \( 0 \)
+        \item Describe \( T(E) \) when \( E > U \). Classically what must \( T(E) \) be when \( E < U \). Why is \( T(E) = 1 \) at \( E_1 \) and \( E_2 \)? Why is it less than one when \( E > U \) but not \( E_1 \) and \( E_2 \). See example 7.3.
+        \gap
+        When \( E > U \), \( T(E) \) rapidly approaches \( 1 \) and then oscilates between \( 1 \) and a little less than \( 1 \), the gap getting smaller as \( E_n \) increases. Classically, We would say \( T(E) \) would be 1. After some work done in example 7.3, we have \( \frac{1}{T} = 1 + \frac{1}{4}\left(\frac{U^2}{E(E-U)}\right)\sin^2 k' L\). We want \( T = 1 \), which means the \( \frac{1}{4}\left(\frac{U^2}{E(E-U)}\right)\sin^2 k' L \) term must be 0. This is only true when \( k'L = n\pi \), where \( n \in \Z \). With \( k' = (2m(E-U)/\hbar^2)^{1/2} \), we find \( E = U + n^2\frac{\pi^2\hbar^2}{2mL^2} \) which gives us our \( E_1, E_2, \dots \)
+    \end{enumerate}
+    \item Scattering by a step potential example 7.4. What is \( R \) in this case? Is it in agreement with the classical prediction. What happens to the wave inside the step potential?
+    \gap
+    \( R \) here is 1, which is in agreement with the classical predicition. There is a nonzero wave in the step, but it is not propagating
+    \item What did you find confusing/frustrating/counter-intuitive in this section? If nothing fits those categories, what did you find interesting?
+    \gap
+    I think I'm still shaky on understanding exactly how to use the schrödinger equasion
+\end{enumerate}
+
+\end{document}

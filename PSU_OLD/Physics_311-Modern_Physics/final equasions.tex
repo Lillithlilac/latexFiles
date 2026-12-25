@@ -1,0 +1,177 @@
+\documentclass[11pt]{article}
+
+%basic support packages
+\usepackage{tikz}
+\usepackage{graphicx}
+\usepackage[margin=.75in]{geometry}
+
+%ams packages, required, obviously
+\usepackage{amsfonts,amsmath,amssymb,amsthm}
+
+%utility packages
+\usepackage{enumerate}
+\usepackage{float}
+\usepackage{titlesec}
+\usepackage{polynom}
+\usepackage{siunitx}
+
+%rendering and graphics options
+\usepackage[T1]{fontenc}
+%\usepackage{MnSymbol}
+\usepackage{mathdesign}
+\usepackage{mathrsfs}
+\usepackage{xcolor}
+
+%fonts:     (indented to avoid confusion; often most will be commented out)
+    %\usepackage[nomath,]{kpfonts}
+
+
+%simple set symbol shortcuts
+    \newcommand{\N}{\mathbb{N}}
+    \newcommand{\Z}{\mathbb{Z}}
+    \newcommand{\Q}{\mathbb{Q}}
+    \newcommand{\R}{\mathbb{R}}
+    \newcommand{\C}{\mathbb{C}}
+
+%quick shortcuts for certain common but annoying to typeset things
+    \newcommand{\gen}[1]{\langle #1 \rangle}
+    \newcommand{\setbuilder}[2]{\lbrace \ #1 \ \mid \ #2 \ \rbrace}
+    \newcommand{\set}[1]{\lbrace #1 \rbrace}
+    \newcommand{\st}{\text{ s.t. }}
+
+%not so simple to typeset things
+    \newcommand{\polynomial}[4]
+    {
+        #1 + #2 x + #3 x^2 + ... + #4 x^n
+    }
+    \newcommand{\indexedpolynomial}[2]
+    {
+        #1_0 + #1_1 #2 + #1_2 #2^2 + ... + #1_n #2^n
+    }
+    \newcommand{\definefunc}[3]
+    {
+        #1 \ : \ #2 \ \longrightarrow \ #3 
+    }
+    \newcommand{\definefuncspec}[5]
+    {
+        \begin{align*}
+            #1 \ : \ &#2 \ \longrightarrow \ #3 \\
+            &#4 \longmapsto #5
+        \end{align*}
+    }
+    \newcommand{\matrixtwo}[4]
+    {
+        \begin{pmatrix}
+            #1 & #2 \\
+            #3 & #4
+        \end{pmatrix}
+    }
+% Notation tools
+    \newcommand{\note}[2]
+    {
+        \underset{\text{#2}}{\underbrace{#1}}
+    }
+    \newcommand{\overnote}[2]
+    {
+        \overset{\text{#2}}{\overbrace{#1}}
+    }
+    \newcommand{\gap}{\vspace{.5cm} \\}
+
+
+%set color for use in VScode. Comment out for export
+\definecolor{bg}{RGB}{39,39,57}
+\definecolor{txt}{RGB}{251,246,254}
+
+%       ╔═════════════════════╗
+%       ║                     ║
+%       ║ Comment out for B&W ║
+%       ║          |          ║
+%       ║          V          ║
+%       ╚═════════════════════╝
+
+%    \pagecolor{bg} \color{txt}
+
+
+
+
+%    ╔════════════════════════════╗
+%    ║                            ║
+%    ║ REMEMBER TO CHANGE THESE!! ║
+%    ║             |              ║
+%    ║             V              ║
+%    ╚════════════════════════════╝
+
+\title{Modern Physics: Week \# Homework}    
+\author{Lilly}
+\date{Month Day, Year}      
+
+%    ╔════════════════════════════╗
+%    ║             Ʌ              ║
+%    ║             |              ║
+%    ║ REMEMBER TO CHANGE THESE!! ║
+%    ║                            ║
+%    ╚════════════════════════════╝
+
+
+\begin{document}
+\begin{align*}
+    &k = \frac{p}{\hbar} &&\text{wavenumber} \\
+    &\omega = \frac{E}{\hbar}, \ \omega(k) =  \frac{\hbar k^2}{2m} &&\text{frequency} \\
+    &\Psi_k(x,t) = Ae^{i(kx - \omega t)}, \ E = \hbar \omega =  \frac{\hbar^2k^2}{2m} &&\text{plane wave} \\
+    &\Psi(x,0) = \int_{-\infty}^\infty a(k) e^{ikx} \, dx &&\text{wave group} \\
+    &- \frac{\hbar^2}{2m} \frac{\partial^2 \Psi}{\partial x^2} + U(x)\Psi = i\hbar \frac{\partial \Psi}{\partial t}, \ F = -\frac{dU(x)}{dx} &&\text{schrödinger's equasion} \\
+    &- \frac{\hbar^2}{2m} \frac{d^2 \psi}{d x^2} + U(x)\psi = E \psi(x) &&\text{time independant schrödinger} \\
+    &\phi(x) = A \sin (kx) = \sqrt{\frac{2}{L}} \sin \left(\frac{n \pi x}{L}\right) &&\text{infinite square well function} \\
+    &E_n =n^2 \frac{\pi^2 \hbar^2}{2mL^2} &&\text{infinite square well energy} \\
+    &\begin{matrix}
+        \psi(x) = Ae^{+\alpha x} \hspace{.5cm} &\text{for } x < 0 \\
+        \psi(x) = Be^{-\alpha x} \hspace{.5cm} &\text{for } x > 0
+    \end{matrix} \ \  {\rm with} \  \alpha = \frac{\sqrt{2m(U-E)}}{\hbar} &&\text{finite square well function} \\
+    &\delta = \frac{1}{\alpha} = \frac{\hbar}{\sqrt{2m(U-E)}} &&\text{penetration depth} \\
+    &E_n \approx \frac{ n^2\pi^2 \hbar^2}{2m(L + 2 \delta)^2} &&\text{energy for finite square well }\\
+    &F = -Kx, \ U(x) = \frac{1}{2}Kx^2 &&\text{quantum oscillator force/potential } \\
+    &\omega = \sqrt{\frac{K}{m}} &&\text{angular frequency} \\
+    &\psi_0(x) = \left(\frac{m \omega}{\pi \hbar}\right)^{\frac{1}{4}}e^{-m\omega x^2 / 2\hbar} &&\text{quantum oscillator function} \\
+    &E_n = (n + \frac{1}{2})\hbar \omega &&\text{quantum oscillator energies} \\
+    &\gen{Q} = \int_{-\infty}^{\infty}\Psi^* [Q] \Psi \, dx &&\text{expectation value} \\
+    &\Delta Q = \sqrt{\gen{Q^2} - \gen{Q}^2} &&\text{uncertainty } \\
+    &[x] = x &&\text{position operator} \\
+    &[p] = \frac{\hbar}{i}\frac{\partial}{\partial x} &&\text{momentum operator} \\
+    &[U] = U(x) &&\text{potential operator} \\
+    &[K] = -\frac{\hbar^2}{2m}\frac{\partial^2}{\partial^2 x}  &&\text{kinetic operator} \\
+    &[H] = [K] + [U] &&\text{hamiltonian operator} \\
+    &[E] = i\hbar \frac{\partial}{\partial t} &&\text{energyx operator} \\
+\end{align*}
+\begin{align*}
+    &\Delta p_x \Delta x \geq \frac{\hbar}{2}, \ \Delta E \Delta t \geq \frac{\hbar}{2} &&\text{uncertainty principles} \\
+    &\lambda = \frac{h}{p} = \frac{2\pi}{k} &&\text{de Broglie wavelength} \\
+    &R = \frac{|B|^2}{|A|^2}, \ T = \frac{|F|^2}{|A|^2} &&\text{reflection transmission coefficients} \\
+    &R + T = 1 &&\text{sum rule} \\ 
+    &T(E) = \left(1 + \frac{1}{4}\left(\frac{U^2}{E(U-E)}\right)\sinh^2\alpha L\right)^{-1} &&\text{Transmission coefficient} \\
+    &\sinh(x) = \frac{e^x - e^{-x}}{2} &&\text{sinh} \\
+    &T(E) \approx \exp \left(\frac{-2}{\hbar}\sqrt{2m} \int \sqrt{U-E}_i \, dx \right) &&\text{approx}\\
+    &E_q = \frac{kq}{r^2} &&\text{charge energy} \\
+    &F = q\mathcal{E} &&\text{force for test charge} \\
+    &V = -\int_C E \cdot \, ds &&\text{voltage} \\
+    &E = - \nabla V &&\text{energy given voltage} \\
+    &|E| = \frac{Q}{2A\epsilon_0} &&\text{field for plate with charge} \\
+    &e/s = \frac{I}{q} &&\text{electrons per second} \\
+    &T(E) \approx \exp \left(\left(-\frac{4\sqrt{2m}|E|^{\frac{3}{2}}}{3e\hbar}\right)\frac{1}{\mathcal{E}}\right), \ U(x) = -e\mathcal{E}x &&\text{Field emission} \\
+    &\mathcal{E}_c = -\frac{4\sqrt{2m}|E|^{\frac{3}{2}}}{3e\hbar} &&\text{characteristic field strength} \\
+    &\begin{matrix}
+        T(E) = \exp \left(-4\pi Z \sqrt{\frac{E_0}{E}} + 8\sqrt{\frac{ZR}{r_0}}\right) \\
+        r_0 = \frac{\hbar^2}{m_{\alpha} ke^2} = 7.25 \times 10^{-15} \unit{m}, \ E_0 = \frac{ke^2}{2r_0} = 0.0993 \unit{\mega \electronvolt}
+    \end{matrix} &&\text{alpha decay} \\
+    &U(r) = \frac{kq_1q_2}{r} = \frac{2kZe^2}{r} &&\text{alpha potential} \\
+    &\begin{matrix}
+        \text{inside of nucleus there is nuclear force} \\
+        \text{inducing potential well, outside only coulombic}
+    \end{matrix} \\
+    &f = \frac{v}{2R}, \ v = \alpha\text{ speed}, \ R = T(E) \cdot \# \text{ electrons} &&\text{frequency} \\
+    &\lambda = fT(E) \approx 10^{21} \exp \left(-4\pi Z \sqrt{\frac{E_0}{E}} + 8\sqrt{\frac{ZR}{r_0}}\right) &&\text{decay rate for } \alpha \\
+    &t_{1/2} = \frac{\ln 2}{\lambda} = \frac{0.693}{\lambda} &&\text{half life} \\
+    &U(x) = \frac{1}{2}M \omega^2(|x|-a)^2 &&\text{potential for ammonia thing} \\
+    &T = e^{-(\sinh(2y_0) - 2y_0)} &&\text{ammonia tunneling coefficient} \\
+    &\cosh(y_0) = \frac{a}{A} &&y_0 \text{ (ammonia)}
+\end{align*}
+\end{document}

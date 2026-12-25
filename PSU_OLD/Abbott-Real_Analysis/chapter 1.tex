@@ -1,0 +1,113 @@
+\documentclass[12pt]{article}
+
+%basic support packages
+\usepackage{graphicx}
+\usepackage[margin=1in]{geometry}
+
+%ams packages, required, obviously
+\usepackage{amsfonts,amsmath,amssymb,amsthm}
+
+%utility packages
+\usepackage{enumerate}
+\usepackage{float}
+\usepackage{titlesec}
+\usepackage{polynom}
+
+%rendering and graphics options
+\usepackage[T1]{fontenc}
+\usepackage{MnSymbol}
+\usepackage{mathrsfs}
+\usepackage{xcolor}
+
+%fonts:     (indented to avoid confusion; often most will be commented out)
+    %\usepackage[nomath,]{kpfonts}
+
+%set color for use in VScode. Comment out for export
+    \definecolor{bg}{HTML}{272739}
+    \definecolor{txt}{HTML}{FFFFFF}
+
+    \pagecolor{bg} \color{txt}
+
+%simple set symbol shortcuts
+    \newcommand{\N}{\mathbb{N}}
+    \newcommand{\Z}{\mathbb{Z}}
+    \newcommand{\Q}{\mathbb{Q}}
+    \newcommand{\R}{\mathbb{R}}
+    \newcommand{\C}{\mathbb{C}}
+
+%quick shortcuts for certain common but annoying to typeset things
+    \newcommand{\gen}[1]{\langle #1 \rangle}
+    \newcommand{\setbuilder}[2]{\lbrace \ #1 \ \mid \ #2 \ \rbrace}
+    \newcommand{\set}[1]{\lbrace #1 \rbrace}
+    \newcommand{\st}{\text{ s.t. }}
+
+%not so simple to typeset things
+    \newcommand{\polynomial}[4]
+    {
+        #1 + #2 x + #3 x^2 + ... + #4 x^n
+    }
+    \newcommand{\indexedpolynomial}[2]
+    {
+        #1_0 + #1_1 #2 + #1_2 #2^2 + ... + #1_n #2^n
+    }
+    \newcommand{\definefunc}[3]
+    {
+        #1 \ : \ #2 \ \longrightarrow \ #3 
+    }
+    \newcommand{\definefuncspec}[5]
+    {
+        \begin{align*}
+            #1 \ : \ &#2 \ \longrightarrow \ #3 \\
+            &#4 \longmapsto #5
+        \end{align*}
+    }
+    \newcommand{\matrixtwo}[4]
+    {
+        \begin{pmatrix}
+            #1 & #2 \\
+            #3 & #4
+        \end{pmatrix}
+    }
+
+
+% REMEMBER TO CHANGE THESE!!%
+%           |               %
+%           |               %
+%           V               %
+\title{Week \# Homework}    %
+\author{Lilly Yael More Imboden}
+\date{Month Day, Year}      %
+%           ^               %
+%           |               %
+%           |               %
+% REMEMBER TO CHANGE THESE!!%
+
+\begin{document}
+
+\maketitle
+
+%Homework numbering formatting
+\titleformat{\section}
+  {\centering\Large\bfseries} % format
+  {}% label
+  {0pt} % sep
+  {\Large}  
+
+%chapter section
+\section*{1.3}
+
+%Individual problem section (useful for navigating)
+\subsection*{1.2.1}
+    \begin{enumerate}[(a)]
+        \item Prove that \(\sqrt{3}\) is irrational. Does a similar argument work to show that \(\sqrt{6}\) is irrational?
+        \begin{proof}
+            suppose there exists some rational number \(\frac{a}{b}\) such that \(\left( \frac{a}{b} \right)^2 = 3\). In other words, 
+            \(a^2 = 3b^2\) since \(3\) is not a perfect square. 
+        \end{proof}
+
+        \item Where does the proof of Theorem 1.1.1 break down if we try to use it to prove \(\sqrt{4}\) is irrational?
+        \begin{proof}
+            
+        \end{proof}
+    \end{enumerate}
+\end{document}

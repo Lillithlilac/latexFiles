@@ -1,0 +1,134 @@
+\documentclass[12pt]{article}
+
+%basic support packages
+\usepackage{tikz}
+\usepackage{graphicx}
+\usepackage[margin=1in]{geometry}
+
+%ams packages, required, obviously
+\usepackage{amsfonts,amsmath,amssymb,amsthm}
+
+%utility packages
+\usepackage{enumerate}
+\usepackage{float}
+\usepackage{titlesec}
+\usepackage{polynom}
+\usepackage{siunitx}
+
+%rendering and graphics options
+\usepackage[T1]{fontenc}
+%\usepackage{MnSymbol}
+\usepackage{mathrsfs}
+\usepackage{xcolor}
+
+%fonts:     (indented to avoid confusion; often most will be commented out)
+    %\usepackage[nomath,]{kpfonts}
+
+
+%simple set symbol shortcuts
+    \newcommand{\N}{\mathbb{N}}
+    \newcommand{\Z}{\mathbb{Z}}
+    \newcommand{\Q}{\mathbb{Q}}
+    \newcommand{\R}{\mathbb{R}}
+    \newcommand{\C}{\mathbb{C}}
+
+%quick shortcuts for certain common but annoying to typeset things
+    \newcommand{\gen}[1]{\langle #1 \rangle}
+    \newcommand{\setbuilder}[2]{\lbrace \ #1 \ \mid \ #2 \ \rbrace}
+    \newcommand{\set}[1]{\lbrace #1 \rbrace}
+    \newcommand{\st}{\text{ s.t. }}
+
+%not so simple to typeset things
+    \newcommand{\polynomial}[4]
+    {
+        #1 + #2 x + #3 x^2 + ... + #4 x^n
+    }
+    \newcommand{\indexedpolynomial}[2]
+    {
+        #1_0 + #1_1 #2 + #1_2 #2^2 + ... + #1_n #2^n
+    }
+    \newcommand{\definefunc}[3]
+    {
+        #1 \ : \ #2 \ \longrightarrow \ #3 
+    }
+    \newcommand{\definefuncspec}[5]
+    {
+        \begin{align*}
+            #1 \ : \ &#2 \ \longrightarrow \ #3 \\
+            &#4 \longmapsto #5
+        \end{align*}
+    }
+    \newcommand{\matrixtwo}[4]
+    {
+        \begin{pmatrix}
+            #1 & #2 \\
+            #3 & #4
+        \end{pmatrix}
+    }
+% Notation tools
+    \newcommand{\note}[2]
+    {
+        \underset{\text{#2}}{\underbrace{#1}}
+    }
+    \newcommand{\overnote}[2]
+    {
+        \overset{\text{#2}}{\overbrace{#1}}
+    }
+    \newcommand{\gap}{\vspace{.5cm} \\}
+
+
+%set color for use in VScode. Comment out for export
+\definecolor{bg}{RGB}{39,39,57}
+\definecolor{txt}{RGB}{251,246,254}
+
+%       ╔═════════════════════╗
+%       ║                     ║
+%       ║ Comment out for B&W ║
+%       ║          |          ║
+%       ║          V          ║
+%       ╚═════════════════════╝
+
+   \pagecolor{bg} \color{txt}
+
+
+
+
+%    ╔════════════════════════════╗
+%    ║                            ║
+%    ║ REMEMBER TO CHANGE THESE!! ║
+%    ║             |              ║
+%    ║             V              ║
+%    ╚════════════════════════════╝
+
+\title{Chapter 6 Exercise 12}    
+\author{Lilly More Imboden}
+\date{Jan 13, 2025}      
+
+%    ╔════════════════════════════╗
+%    ║             Ʌ              ║
+%    ║             |              ║
+%    ║ REMEMBER TO CHANGE THESE!! ║
+%    ║                            ║
+%    ╚════════════════════════════╝
+
+
+\begin{document}
+
+\maketitle
+
+Prove that \[ \lim \limits_{x \rightarrow 0^+} f\left(\frac{1}{x} \right) = \lim \limits_{x \rightarrow \infty} f(x)\]
+\begin{proof}
+    Our task is equivolent to saying \[\lim \limits_{x \rightarrow 0^+} f\left(\frac{1}{x}\right) = L \iff  \lim \limits_{x \rightarrow \infty} f(x) = L\]
+    So, for the forward direction (\( \implies \)), a direct proof will work. We start by assuming \( \lim \limits_{x \rightarrow 0^+} f\left(\frac{1}{x}\right) = L \), that is: \vspace{.5cm} \\
+    Given any arbitrary \( \epsilon > 0 \), there exists some \( \delta > 0 \) such that for any \( x > 0 \), \\ \( |x-0| < \delta \implies |f\left(\frac{1}{x}\right) - L | < \epsilon \). \\
+    Since \( x > 0 \), we can simplify the left side of the implication to \( |x - 0| = |x| = x < \delta \). This means that \( \frac{1}{x} > \frac{1}{\delta} \). Now, we wish to show that \( \lim \limits_{x \rightarrow \infty} f(x) = L \), which means we must show that given any \( \epsilon ' > 0 \), \( \exists N > 0 \) such that for any \( x' > N \), \( |f(x') - L| < \epsilon' \). Let \( x' = \frac{1}{x} \), \( N = \frac{1}{\delta} \), and \( \epsilon = \epsilon' \). Our assumption lets us say that \( \frac{1}{x} > \frac{1}{\delta} \implies x' > N \), which meets one of the requirements. This implies that \( |f\left(\frac{1}{x}\right) - L | < \epsilon \), which can be rewritten as \( |f(x') - L| < \epsilon' \), and we are done. \vspace{.5cm} \\
+    For the other direction (\( \impliedby \)), we will prove it by contraposition. We will assume \[ \lim \limits_{x \rightarrow 0^+} f\left(\frac{1}{x}\right) \neq L \]
+    and we wish to show that \( \lim \limits_{x \rightarrow \infty} f(x) \neq L \). Our assumption can be stated as: \vspace{.5cm} \\
+    There exists some \( \epsilon > 0 \) such that for any \( \delta > 0 \), there exists some \( x \) (where \( x > 0 \)) such that \( |x-0|<\delta \), but not \( |f\left(\frac{1}{x}\right) - L| < \epsilon \), in other words, \( |f\left(\frac{1}{x}\right) - L| \geq \epsilon \). Since we assume \( x > 0 \) (because the limit is one sided), we can say
+    \( |x-0|=|x| = x < \delta \). From here, we know \( \frac{1}{x} > \frac{1}{\delta} \), and we can pull the same trick as the other direction. Simply let \( x' = \frac{1}{x} \), \( N = \frac{1}{\delta} \), and let the epsilons be the same. One small note is that we require all \( N > 0 \) to work for the ``approaches infinity'' case. But since we know this works for all \( \delta > 0 \), and we have \( N = \frac{1}{\delta} \), given any number, say, \( y > 0 \), I can simply chose \( \delta = \frac{1}{y} \) and \( N = \frac{1}{\frac{1}{y}} = y \), so this is \( N \) is valid for our proof. We finally have, for the original arbitrary \( \epsilon \), and for any \( \frac{1}{x} > \frac{1}{\delta} \implies x' > N \),
+    \( |f\left(\frac{1}{x}\right) - L | = |f(x') - L| \geq \epsilon \), which means 
+    \( \neg \left( \lim \limits_{x \rightarrow 0^+} f\left(\frac{1}{x}\right) = L \right) \implies \neg \left(  \lim \limits_{x \rightarrow \infty} f(x) = L \right)\), or in other words, \( \lim \limits_{x \rightarrow \infty} f(x) = L \implies \lim \limits_{x \rightarrow 0^+} f\left(\frac{1}{x}\right) = L  \), which completes the proof
+\end{proof}
+\end{document}
+
+

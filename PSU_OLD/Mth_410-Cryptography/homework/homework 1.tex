@@ -1,0 +1,133 @@
+\documentclass[12pt]{article}
+
+%basic support packages
+\usepackage{tikz}
+\usepackage{graphicx}
+\usepackage[margin=1in]{geometry}
+
+%ams packages, required, obviously
+\usepackage{amsfonts,amsmath,amssymb,amsthm}
+
+%utility packages
+\usepackage{enumerate}
+\usepackage{float}
+\usepackage{titlesec}
+\usepackage{polynom}
+\usepackage{siunitx}
+
+%rendering and graphics options
+\usepackage[T1]{fontenc}
+\usepackage{MnSymbol}
+\usepackage{mathrsfs}
+\usepackage{xcolor}
+
+%fonts:     (indented to avoid confusion; often most will be commented out)
+    %\usepackage[nomath,]{kpfonts}
+
+
+%simple set symbol shortcuts
+    \newcommand{\N}{\mathbb{N}}
+    \newcommand{\Z}{\mathbb{Z}}
+    \newcommand{\Q}{\mathbb{Q}}
+    \newcommand{\R}{\mathbb{R}}
+    \newcommand{\C}{\mathbb{C}}
+
+%quick shortcuts for certain common but annoying to typeset things
+    \newcommand{\gen}[1]{\langle #1 \rangle}
+    \newcommand{\setbuilder}[2]{\lbrace \ #1 \ \mid \ #2 \ \rbrace}
+    \newcommand{\set}[1]{\lbrace #1 \rbrace}
+    \newcommand{\st}{\text{ s.t. }}
+
+%not so simple to typeset things
+    \newcommand{\polynomial}[4]
+    {
+        #1 + #2 x + #3 x^2 + ... + #4 x^n
+    }
+    \newcommand{\indexedpolynomial}[2]
+    {
+        #1_0 + #1_1 #2 + #1_2 #2^2 + ... + #1_n #2^n
+    }
+    \newcommand{\definefunc}[3]
+    {
+        #1 \ : \ #2 \ \longrightarrow \ #3 
+    }
+    \newcommand{\definefuncspec}[5]
+    {
+        \begin{align*}
+            #1 \ : \ &#2 \ \longrightarrow \ #3 \\
+            &#4 \longmapsto #5
+        \end{align*}
+    }
+    \newcommand{\matrixtwo}[4]
+    {
+        \begin{pmatrix}
+            #1 & #2 \\
+            #3 & #4
+        \end{pmatrix}
+    }
+% Notation tools
+    \newcommand{\note}[2]
+    {
+        \underset{\text{#2}}{\underbrace{#1}}
+    }
+    \newcommand{\overnote}[2]
+    {
+        \overset{\text{#2}}{\overbrace{#1}}
+    }
+    \newcommand{\gap}{\vspace{.5cm} \\}
+
+
+%set color for use in VScode. Comment out for export
+\definecolor{bg}{RGB}{39,39,57}
+\definecolor{txt}{RGB}{251,246,254}
+
+%       ╔═════════════════════╗
+%       ║                     ║
+%       ║ Comment out for B&W ║
+%       ║          |          ║
+%       ║          V          ║
+%       ╚═════════════════════╝
+
+   \pagecolor{bg} \color{txt}
+
+
+
+
+%    ╔════════════════════════════╗
+%    ║                            ║
+%    ║ REMEMBER TO CHANGE THESE!! ║
+%    ║             |              ║
+%    ║             V              ║
+%    ╚════════════════════════════╝
+
+\title{Modern Physics: Week \# Homework}    
+\author{Lilly}
+\date{Month Day, Year}      
+\newtheorem{thm}{Theorem}
+%    ╔════════════════════════════╗
+%    ║             Ʌ              ║
+%    ║             |              ║
+%    ║ REMEMBER TO CHANGE THESE!! ║
+%    ║                            ║
+%    ╚════════════════════════════╝
+
+
+\begin{document}
+
+\maketitle
+We are asked to prove the division theorem at some point. 
+\begin{thm}
+    let \( a,b \in \Z \), then \( \exists q,r \in \Z \) such that \( a = qb + r \) where \( 0 \leq r < b \)
+\end{thm}
+\begin{proof}
+    there are three cases here 
+    case 1: \( a = b \). Let \( q = 1 \) and \( r = 0 \). Then \( a = 1(b) + 0 \)).  \\
+    case 1: \( a < b \). Simply let \( q = 0 \) and \( r = a \), giving \( a = (0)b + a \). \\
+    case 2: \( a > b \). We will recursively define \( q \) and \( r \). Let \( r_0 \) be defined as \( r_0 = a - b \). Since \( a > b \), \( r_0 > 0 \). Thus we have \( a = b + r_0 \). If \( r_0 < b \), we are done, however, if it is not, let \( r_1 = r_0 - b\). We then have \( a = 2b + r_1 \). We can continue, each time having (for \( i \in \Z_{\geq 0} \)) \( a = (i+1)b + r_i \). Note that \( a,b \), while being arbitrarily chosen, are finite, by the well ordering theorem(?), this process will eventually terminate, as eventually after subtracting \( b \) enough times from \( r_{i-1} \), we will get an \( r_i \) such that \( r_i < b \), and thus we are done. We note that \( r_i \) will never be less than 0, since at each point, \( r_{i-1} \geq b\). 
+\end{proof}
+proof two
+we want to find a remainder, I.e. after dividing b into a some amoubt of times, how much is left over. Suppose \( b \) goes into \( a \) \( n \) times. Then \( a - bn = r \). Well, we don't know \( n \), but we know it is some integer. Thus consider the set \\ \( R \ = \ \setbuilder{a - bn}{ \text{no condition yet, hold your horses}} \). Well, this has all the possible candidates for \( r \). We also know that \( r \) is suppose to be greater than or equal to 0, so we can restrict \( R \), finally letting you let go of your poor horses. Let \( R = \setbuilder{a - nb}{a - nb \geq 0} \)
+\begin{proof}
+    
+\end{proof}
+\end{document}

@@ -1,0 +1,202 @@
+\documentclass[12pt]{article}
+
+%basic support packages
+\usepackage{tikz}
+\usepackage{graphicx}
+\usepackage[margin=1in]{geometry}
+
+%ams packages, required, obviously
+\usepackage{amsfonts,amsmath,amssymb,amsthm}
+
+%utility packages
+\usepackage{enumerate}
+\usepackage{float}
+\usepackage{titlesec}
+\usepackage{polynom}
+
+%rendering and graphics options
+\usepackage[T1]{fontenc}
+%\usepackage{MnSymbol}
+\usepackage{mathrsfs}
+\usepackage{tcolorbox}
+\usepackage{xcolor}
+
+%       ╔═══════╗
+%       ║ fonts ║
+%       ╚═══════╝
+%       \usepackage[nomath,]{kpfonts}
+
+%set color for use in VScode. Comment out for export
+\definecolor{bg}{RGB}{39,39,57}
+\definecolor{txt}{RGB}{251,246,254}
+
+%       ╔═════════════════════╗
+%       ║                     ║
+%       ║ Comment out for B&W ║
+%       ║          |          ║
+%       ║          V          ║
+%       ╚═════════════════════╝
+
+        \pagecolor{bg} \color{txt}
+
+
+%                        ██▓▓                    ███▓▓░         
+%                     █████▓▓▓                  █████▓▓▓▓       
+%                   ░██████▓▓▒                 ███████▓▓▓▓      
+%                  ████████▓▓                  ████████▓▓▓      
+%                  ██████████                 █████████▓▓▓▒     
+%                 ██████████  ▒▓████████▓▒▒   ████████▓▓▓█      
+%                 █████████████████████████████████████▓▓█      
+%                 ████▓   ███████████████████████████████       
+%                 ██░      █████████        ▓████████████       
+%                 █        ████████          ▒██████████        
+%                █▒       ████████           ░███▓▓▓▓██         
+%              ▒██        ███████            ░█▓▓▓▓▓▓██         
+%             ███▒       ████████            ▒▓▓▓▓▓▓▓▓█         
+%            ███░     ██████████           ▓▓▓▓▓▓▓▓▓▓▓█        
+%             ██████████▒   ▒▓███▓        ░▓▓▓▓▓▓▓▓▓▓▒▒█        
+%             █████▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▒▒▒▒▒▓       
+%              ███▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▒▒▒▒▒█       
+%                ██▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▒▒▒▒▒▒▒▒▓       
+%                 ███▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▒▒▒▒▒▒▒▒▒▒▒▒▒▒▓       
+%                  ████▓▓▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▓       
+%                 ████▓▓▓▓▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▓       
+%               ██████▓▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒       
+%               ▓███████▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒       
+%              ▒██████▓▓▓▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒       
+%             ▒▓▓▓▓▓▓▓▓▓▓▓▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒░░░░░░▒        
+%            ▒▓▓▓▓▓▓▓▓▓▓▓▓▓▒▒▒▒▒▒▒▒▒▒▒▒▒▒░░░░░░░░░░░░▒▒        
+%           ▒▓▓▓▓▓▓▓▓▓▓▓▓▒▒▒▒▒▒▒▒▒▒▒▒░░░░░░░░░░░░░░░░▒▒         
+%         ░▓▓▓▓▓▓▓▓▓▓▓▒▒▒▒▒▒▒▒▒▒▒░░░░░░░░░░░░░░░░░░░▒▒         
+%	┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+%	┃  ███████╗██╗     ██╗   ██╗ ██████╗  ██████╗ █████╗ ████████╗ ┃
+%	┃  ██╔════╝██║     ██║   ██║██╔════╝ ██╔════╝██╔══██╗╚══██╔══╝ ┃
+%	┃  ███████╗██║     ██║   ██║██║  ███╗██║     ███████║   ██║    ┃
+%	┃  ╚════██║██║     ██║   ██║██║   ██║██║     ██╔══██║   ██║    ┃
+%	┃  ███████║███████╗╚██████╔╝╚██████╔╝╚██████╗██║  ██║   ██║    ┃
+%	┃  ╚══════╝╚══════╝ ╚═════╝  ╚═════╝  ╚═════╝╚═╝  ╚═╝   ╚═╝    ┃
+%	┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛
+%               .  . .-. .-. . .   .-. .-. .  . .-.
+%               |\/| |-|  |  |-|    |   |  |\/| |- 
+%               '  ` ` '  '  ' `    '  `-' '  ` `-' 
+
+
+%simple set symbol shortcuts
+    \newcommand{\N}{\mathbb{N}}
+    \newcommand{\Z}{\mathbb{Z}}
+    \newcommand{\Q}{\mathbb{Q}}
+    \newcommand{\R}{\mathbb{R}}
+    \newcommand{\C}{\mathbb{C}}
+
+%quick shortcuts for certain common but annoying to typeset things
+    \newcommand{\gen}[1]{\langle #1 \rangle}
+    \newcommand{\setbuilder}[2]{\lbrace \ #1 \ \mid \ #2 \ \rbrace}
+    \newcommand{\set}[1]{\lbrace #1 \rbrace}
+    \newcommand{\st}{\text{ s.t. }}
+
+%not so simple to typeset things
+    \newcommand{\matrixtwo}[4]
+    {
+        \begin{pmatrix}
+            #1 & #2 \\
+            #3 & #4
+        \end{pmatrix}
+    }
+% Notation tools
+    \newcommand{\note}[2]
+    {
+        \underset{\text{#2}}{\underbrace{#1}}
+    }
+    \newcommand{\overnote}[2]
+    {
+        \overset{\text{#2}}{\overbrace{#1}}
+    }
+
+%    ╔════════════════════════════╗
+%    ║                            ║
+%    ║ REMEMBER TO CHANGE THESE!! ║
+%    ║             |              ║
+%    ║             V              ║
+%    ╚════════════════════════════╝
+
+\title{Lecture}    
+\author{Dr. Gerardo Lafferriere}
+\date{}         
+
+%    ╔════════════════════════════╗
+%    ║             Ʌ              ║
+%    ║             |              ║
+%    ║ REMEMBER TO CHANGE THESE!! ║
+%    ║                            ║
+%    ╚════════════════════════════╝
+
+\newtheorem{thm}{Theorem}
+\newtheorem{rem}{Remark}
+\newtheorem{lem}{Lemma}
+
+\newcommand{\gap}{\vspace{.5cm} \\}
+\newtcolorbox{boxthm}[1]{colback=green!5!bg, coltext = white,
+colframe=green!75!black,fonttitle=\bfseries,
+title={Theorem #1},attach title to upper={{\bf :} \ },coltitle=white}
+\newtcolorbox{boxdef}[1]{colback=blue!5!bg,
+colframe=blue!75!black, coltext=white, fonttitle=\bfseries,
+title={Definition #1},attach title to upper={{\bf :} \ },coltitle=white}
+\newtcolorbox{boxlem}[1]{colback=violet!10!bg,
+colframe=violet!80!white, coltext=white, fonttitle=\bfseries,
+title={Lemma #1},attach title to upper={{\bf :} \ },coltitle=white}
+\newtcolorbox{boxexample}[1]{colback=orange!5!bg,
+colframe=orange!75!black, coltext=white, fonttitle=\bfseries,
+title={Example #1},attach title to upper={{\bf :} \ },coltitle=white}
+
+\begin{document} 
+
+\maketitle
+
+
+\section*{Lecture Notes}
+    \subsection*{General Chapter Notes}
+    \begin{boxthm}{}
+        Let \( A \) be a nonempty subset of \( \R \) which is bounded above. Then \( \alpha = \sup(A) \) if and only if:
+        \begin{enumerate}[(1)]
+            \item \( x \leq \alpha \) for all \( x \in A \). 
+            \item For all \( \epsilon > 0 \), there is \( a \in A \) such that \( \alpha - \epsilon < a \)
+        \end{enumerate}
+        \begin{proof}
+            (\( \implies \)) Suppose \( \alpha = \sup(A) \). clearly (1) holds by definition of supremums. To prove (2), let \( \epsilon > 0 \). Then \( \alpha - \epsilon < \alpha \). Then \( \alpha - \epsilon \) cannot be an upper bound. Thus this means there is at least one \( a \in A \) such that \( a > \alpha - \epsilon \). \\
+            (\( \impliedby \)) Suppose (1) and (2) hold for \( \alpha \). Then clearly \( \alpha \) is an upper bound. We must now show it is the least upper bound. Suppose for sake of contradiction \( M \) is an upper bound such that \( M < \alpha \). Let \( \epsilon = \alpha - M \). Then by (2), \( \alpha - \epsilon < a \in A \). But notice that \( \alpha - \epsilon = \alpha - (\alpha - M) = M < a \in A\)! So \( M \) is not an upper bound. 
+        \end{proof}
+    \end{boxthm}
+    \subsection*{Definitions}
+        Let \( A \subseteq \R \) exist. A number \( M \) is a upper bound of \( A \) if:
+        \[ \forall x \in A, \ x \leq M  \]
+        Similarly, a A number \( L \) is a lower bound of \( A \) if:
+        \[ \forall x \in A, \ x \geq M  \]
+        A set is bounded if it has a lower and upper bound. 
+        \begin{boxdef}{1}
+            Let \( A \subseteq \R, \ A \neq \varnothing, \ A \) is bounded above. We call a number \( \alpha \) the supremum or least upper bound of \( A \) if the following holds:
+        \begin{enumerate}
+            \item \( x \leq \alpha \) for all \( x \in A \).
+            \item If \( M \) is an upper bound of \( A \), then \( \alpha \leq M \).
+        \end{enumerate}
+        and we write \( \alpha = \sup (A) \).
+        \end{boxdef}
+        \begin{boxdef}{Completeness axiom}
+            Every nonempty subset \( A \) of \( \R \) which is bounded above has a supremum, that is, that \( \sup(A) \) exists and is in \( \R \).
+        \end{boxdef}
+    \subsection*{Examples}
+        \begin{boxexample}{1}
+            Prove \( \sup([0,3]) = 3 \).
+        \begin{proof}
+            By its definition, \( 3 \) is an upper bound. Suppose \( M \) is an upper bound, Since \( 3 \in [0,3] \), we get \( 3 \leq M \), so 3 is the least upper bound.
+        \end{proof}
+        \end{boxexample}
+        \begin{boxexample}{2}
+            Prove \( \sup((0,3)) = 3 \).
+            \tcblower
+        \begin{proof}
+            By its definition, \( 3 \) is an upper bound. Suppose \( M \) is an upper bound of \( A \). Suppose for sake of contradiction that \( M < 3 \) is the least upper bound. We have two cases. Case 1: \( M \leq 0 \), this immediately means \( M \) cannot be an upper bound so this is a contradiction. Case 2: \( M > 0 \). This means \( M \in A \). Let \( M' = \frac{M+3}{2}\). Note that \( 0 < M < M' < 3 \) which means \( M' \in A \), so \( M \) cannot be an upper bound.
+        \end{proof}
+        \end{boxexample}
+\section*{Homework Questions}
+
+\end{document}

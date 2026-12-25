@@ -1,0 +1,122 @@
+\documentclass[12pt]{article}
+
+%basic support packages
+\usepackage{tikz}
+\usepackage{graphicx}
+\usepackage[margin=1in]{geometry}
+
+%ams packages, required, obviously
+\usepackage{amsfonts,amsmath,amssymb,amsthm}
+
+%utility packages
+\usepackage{enumerate}
+\usepackage{float}
+\usepackage{titlesec}
+\usepackage{polynom}
+\usepackage{siunitx}
+\usepackage{hyperref}
+
+%rendering and graphics options
+\usepackage[T1]{fontenc}
+\usepackage{MnSymbol}
+\usepackage{mathrsfs}
+\usepackage{xcolor}
+
+%       ╔═══════╗
+%       ║ fonts ║
+%       ╚═══════╝
+%       \usepackage[nomath,]{kpfonts}
+
+%set color for use in VScode. Comment out for export
+\definecolor{bg}{RGB}{39,39,57}
+\definecolor{txt}{RGB}{251,246,254}
+
+%       ╔═════════════════════╗
+%       ║                     ║
+%       ║ Comment out for B&W ║
+%       ║          |          ║
+%       ║          V          ║
+%       ╚═════════════════════╝
+
+% \pagecolor{bg} \color{txt}
+
+
+%simple set symbol shortcuts
+    \newcommand{\N}{\mathbb{N}}
+    \newcommand{\Z}{\mathbb{Z}}
+    \newcommand{\Q}{\mathbb{Q}}
+    \newcommand{\R}{\mathbb{R}}
+    \newcommand{\C}{\mathbb{C}}
+
+%quick shortcuts for certain common but annoying to typeset things
+    \newcommand{\gen}[1]{\langle #1 \rangle}
+    \newcommand{\setbuilder}[2]{\lbrace \ #1 \ \mid \ #2 \ \rbrace}
+    \newcommand{\set}[1]{\lbrace #1 \rbrace}
+    \newcommand{\st}{\text{ s.t. }}
+
+%not so simple to typeset things
+    \newcommand{\matrixtwo}[4]
+    {
+        \begin{pmatrix}
+            #1 & #2 \\
+            #3 & #4
+        \end{pmatrix}
+    }
+% Notation tools
+    \newcommand{\note}[2]
+    {
+        \underset{\text{#2}}{\underbrace{#1}}
+    }
+    \newcommand{\overnote}[2]
+    {
+        \overset{\text{#2}}{\overbrace{#1}}
+    }
+    \newcommand{\gap}{\vspace{.5cm} \\}
+
+
+
+\begin{document} 
+
+\noindent{\huge{Name: Lilly}} 
+\vspace{.5cm} \\
+\noindent{\Large{Modern Physics: Quantum Mechanics in 1-D Reading Worksheet Pages 200-212}}
+
+\begin{enumerate}[1.]
+\item 
+    Particle in an infinite potential well.
+    \begin{enumerate}
+        \item
+            Show that \( \phi(x) = A\sin(kx) + B\cos(kx) \ 0 < x < L\)
+            Is a solution to Schrodinger's equation for a particle in an infinite well, where,
+            \[ U(x) = 0 \text{ for } 0 < x < L \]
+            \[ U(x) = \infty \text{ otherwise}\]
+            When \( U(x) = 0, \) the Schrodinger equation becomes \( - \frac{\hbar}{2m} \frac{d^2 \phi}{dx^2} = E\phi(x) \), we also have \( \frac{2mE}{\hbar^2} = k^2  \) from the book, so we get \( - \frac{d^2 \phi}{dx^2} = k^2\phi(x) \). We can then simply plug in our choice of \( \phi \) to get
+            \begin{align*}
+                k^2(A\sin(kx) + B\cos(kx)) &= -\frac{d}{dx^2}(A\sin(kx) + B\cos(kx)) \\
+                \implies k^2A\sin(kx) + k^2B\cos(kx) &= -\frac{d}{dx}(kA\cos(kx) - kb\sin(kx)) \\
+                \implies k^2A\sin(kx) + k^2B\cos(kx) &= -(-k^2A\sin(kx) - k^2b\cos(kx)) \\
+                \implies k^2A\sin(kx) + k^2B\cos(kx) &= \implies k^2A\sin(kx) + k^2B\cos(kx)
+            \end{align*}
+        \item
+            Why do we apply boundary condition for the wavefunctions?
+            \gap
+            To find one equasion for the given situation. They're boundry conditions, you need them for ODEs/PDEs
+        \item
+            What are the boundary conditions for any general situation? What are the boundary conditions for this situation?
+            \gap
+            The wavefunction and its derivative must be continuous at the boundaries. That's what it is for this one too, they must be 0 at the boundaries
+        \item
+            Write the formula for the energy states in an infinite well. How does the formula depend on the mass of the particle and the L of the potential well. Is \( E=0 \) allowed? What is the zero point energy? Can the particle ever be at rest?
+            \gap
+            \( E_n = \frac{n^2\pi^2\hbar^2}{2mL^2} \). the formula is inversly proportional to the mass and \( L \). \( E=0 \) is not allowed. All particles must have some energy. The zero point energy is the least energy a particle can have.
+        \item 
+            Write the formula for the normalized wavefunctions for a particle in an infinite potential well. Are there regions where there is no possibility of finding the particle?
+            \( \psi_n(x) =  \sqrt{\frac{2}{L}}\sin \left(\frac{n \pi x }{L}\right)\). Yes there are regions with a 0 probability of finding a particle. 
+    \end{enumerate}
+\item
+    What did you find confusing/frustrating/counter-intuitive in this section? If nothing fits those categories, what did you find interesting?
+    \gap
+    Potential wells. I have not had intro physics so I had to go get help with that. It was explained \emph{``well'' }
+\end{enumerate}
+
+\end{document}

@@ -1,0 +1,144 @@
+\documentclass[12pt]{article}
+\usepackage{graphicx} % Required for inserting images
+\usepackage{amsfonts,amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage{enumerate}
+\usepackage{float}
+\usepackage{MnSymbol}
+\usepackage{xcolor}
+\usepackage{multicol}
+\usepackage{polynom}
+\usepackage{longdivision}
+
+\definecolor{bg}{RGB}{39,39,57}
+\definecolor{txt}{RGB}{251,246,254}
+
+
+
+%_______________________________________
+%                                       |
+%     comment out for black & white     | 
+%                   |                   |
+%                   V                   |
+%_______________________________________|
+
+    \pagecolor{bg} \color{txt}
+
+\title{Lecture 7}
+\author{Julie Bracken}
+\date{April 25, 2024}
+
+\newcommand{\gen}[1]{\langle #1 \rangle}
+\newcommand{\setbuilder}[2]{\left \{ \ #1 \ \mid \ #2 \ \right \}}
+\newcommand{\definefunc}[3]
+{
+     #1 \ : \ #2 \ \longrightarrow \ #3 
+}
+\newcommand{\definefuncspec}[5]
+{
+    \begin{align*}
+        #1 \ : \ &#2 \ \longrightarrow \ #3 \\
+        &#4 \longmapsto #5
+    \end{align*}
+}
+\newcommand{\set}[1]{\lbrace #1 \rbrace}
+\newcommand{\st}{\text{ s.t. }}
+\newcommand{\polynomial}[4]{#1 + #2 x + #3 x^2 + ... + #4 x^n}
+\newcommand{\indexedpolynomial}[2]{#1_0 + #1_1 #2 + #1_2 #2^2 + ... + #1_n #2^n}
+\newcommand{\matrixtwo}[4]
+{
+    \left( 
+    \begin{matrix}
+        #1 & #2 \\
+        #3 & #4
+    \end{matrix}
+    \right) 
+}
+
+
+
+\newcommand\showdiv[1]{\overline{\smash{)}#1}}
+
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\R}{\mathbb{R}}
+
+\newtheorem{thm}{Theorem}
+
+\begin{document}
+\maketitle
+
+
+\section*{Lecture Notes}
+    \subsection*{General Chapter Notes}
+        \subsection*{Chapter 24 - polynomial rings}
+            Let \(A\) be a commutative ring with unity and \(x\) is an arbitrary symbol. The set of all polynomials in \(X\) is written \(A[x]\). Note that \(x \notin A\). \vspace{.5cm} \\
+            The zero polynomial is the polynomial with all coefficients equal to zero and is written 0. \vspace{.5cm} \\
+            The degree of a nonzero \(a(x) \in A[x]\) is the largest \(n \geq 0\) such that the coefficient of \(x^n \) is nonzero. \\
+            Notation: \(\deg (a(x))\) \vspace{.5cm} \\
+            Let \(a(x) = \indexedpolynomial{a}{x}\). If \(\deg(a(x)) = n\), then \(a_n\) is called the leading coefficient. We call \(a_0\) the constant term.  \vspace{.5cm} \\
+            Two polynomials are equal if they have the same degree and same coefficients. (this may be different than them being equal as functions.) \vspace{.5cm} \\
+            Ex: Let \(a(x) = x^3 + 1\) and \(b(x) = x - 2\) in \(\Z_3[x]\). We can check these are the same functions. \vspace{.5cm} \\
+            Note: The degree of the zero polynomial is undefined. The zero polynomials are the nonzero constants. \vspace{.5 cm} \\
+            Let \(a(x) = \indexedpolynomial{a}{x}\) and \(b(x) = \indexedpolynomial{b}{x}\).
+            \[a(x) + b(x) = \polynomial{(a_0 + b_0)}{(a_1 + b_1)}{(a_2 + b_2)}{(a_n + b_n)} \]
+            \[(a(x)(b(x) = \polynomial{(a_0b_0)}{(a_1b_0 + b_1a_0)}{(a_0b_2 + b_1a_1 + a_2b_0)}{(a_nb_n)}\]
+            We can also write this as 
+            \[a(x)b(x) = \sum \limits_{k=0}^{2n}(\sum \limits_{i+j=k} a_ib_i)x^k\]
+            \begin{thm}
+                If \(A\) is a commutative ring with unity, so is \(a[x]\) \\
+                Operation : Polynomial addition + multiplication. \\
+                additive identity : 0 \\
+                Unity : 1 \\
+                additive inverse of \(a(x)\) is \(-a(x) = \indexedpolynomial{-a}{x} \) \\
+                Distributive laws : 
+                \begin{align*}
+                a(x)[b(x) + c(x)] &= \sum\limits_{k=0}^{2n}(\sum \limits_{i+j=k} (a_i(b_j+c_j)x^k  \\
+                &= \sum\limits_{k=0}^{2n}(\sum \limits_{i+j=k}(a_ib_j+a_ic_j)x^k \\
+                &= \sum\limits_{k=0}^{2n}(\sum \limits_{i+j=k}(a_ib_j) + \sum \limits_{i+j=k}(a_ic_j))x^k \\
+                &= \sum\limits_{k=0}^{2n}(\sum \limits_{i+j=k}(a_ib_j)x^k + \sum\limits_{k=0}^{2n}(\sum \limits_{i+j=k}(a_ic_j)x^k \\
+                &= a(x)b(x) + a(x)c(x)
+                \end{align*} 
+            \end{thm}
+            \begin{thm}
+                If \(A\) is an integral domain, so is \(A[x]\)
+            \end{thm}
+            \begin{proof}
+                Let \(a(x),b(x) \in A[x]\) be nonzero. Let 
+                \[a(x) = \indexedpolynomial{a}{x}\]
+                \[\text{and } b(x) = \indexedpolynomial{b}{x}\]
+                where \(a_m,b_m \in A\) are nonzero. Then \(a_mb_m \neq 0\) since \(A\) is an integral domain. So
+                \[a(x)b(x) = a_0b_0 + (a_0b_1 + b_1a+0)x +(a_2b_0 +a_1b_1 + b_2a_0)x^2 + a_mb_mx^{m+n}\]
+            \end{proof}
+            Question: If \(F\) is a field, is \(F[x]\) a field? \\
+            No! the only invertible elements of \(F[x]\) are elements of degree 0. \(F[x] \) is an integral domain, though.
+            \begin{thm}
+                \textbf{(division algorithm)} \\
+                If \(F\) is a field \(a(x),b(x) \in F[x]\) and \(b(x) \neq 0\), then 
+                \[\exists q(x),r(x) \in F[x] \st a(x) = b(x)q(x) + r(x)\]
+                Where either \(r(x) = 0\) or \(\deg(r(x)) < \deg(b(x))\)
+            \end{thm}
+            24A2 : Find \(q(x),r(x)\) for \(a(x) = x^3 + x^2 + x + 1\) and \(b(x) = x^2 + 3x + 2\) in \(\R[x]\)
+            \[\polylongdiv{x3+x^2+x+1}{x^2+3x+2} \]\\
+            \(a(x) = (x-2)b(x) + 5x+5 \in \Z[x]\) \vspace{.5cm} \\
+            The next example is great, but you can review it on canvas. I am not typesetting this again.
+            
+            24C8 : What are the square roots of \(x^2 + x +4\) in the ring \(\Z_5[x]\)    
+            \begin{thm}
+                If \(A[x]\) is an integral domain and \(a(x)b(x) \in A[x] \) are nonzero, then \[\deg(a(x)b(x)) = \deg(a(x)) + \deg(b(x))\]
+            \end{thm}
+            So if \((a(x))^2 = x^2 + x + 4 \in \Z_5[x]\), then \(\deg(a(x)) = 1\). \\ Thus, \(a(x) = a_0 + ax\) where \(a_0,a_1 \in \Z_5\)
+            \[(a_0 + a_1x)^2 = a_0^2 + 2a_0a_1x + a_1^2x^2 = 4 + x + x ^2\]
+            So \(a_0^2 = 4\), \(2a_0a_1 = 1\), and \(a_1^2 = 1\) \\
+            \(a_0^2 = 4\implies a_0 = 2,3\) \\
+            \(a_1^2 = 1 \implies a_1 = 1, 4\) \\
+            If \(a_0 = 2, 2a_0a_1 = 1 \implies 4a_1 = 1 \implies a_1 = 4\) \\
+            If \(a_0 =3, \ 2a_0a_1 = 1 \implies 6a+1 = 1 \implies a_1 = 1\)
+            \[(2+4x)^2 = (3+x)^2 = 4 + x + x^2\]
+    \subsection*{Definitions}
+       \[\longdivision{1000}{30}\]
+        
+    \subsection*{Examples}
+        
+\section*{Homework Questions}
+
+\end{document}

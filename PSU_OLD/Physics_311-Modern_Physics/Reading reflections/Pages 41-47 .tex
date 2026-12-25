@@ -1,0 +1,167 @@
+
+\documentclass[12pt]{article}
+
+%basic support packages
+\usepackage{tikz}
+\usepackage{graphicx}
+\usepackage[margin=1in]{geometry}
+
+%ams packages, required, obviously
+\usepackage{amsfonts,amsmath,amssymb,amsthm}
+
+%utility packages
+\usepackage{enumerate}
+\usepackage{float}
+\usepackage{titlesec}
+\usepackage{polynom}
+
+%rendering and graphics options
+\usepackage[T1]{fontenc}
+\usepackage{MnSymbol}
+\usepackage{mathrsfs}
+\usepackage{xcolor}
+
+%       ╔═══════╗
+%       ║ fonts ║
+%       ╚═══════╝
+%       \usepackage[nomath,]{kpfonts}
+
+%set color for use in VScode. Comment out for export
+\definecolor{bg}{RGB}{39,39,57}
+\definecolor{txt}{RGB}{251,246,254}
+
+%       ╔═════════════════════╗
+%       ║                     ║
+%       ║ Comment out for B&W ║
+%       ║          |          ║
+%       ║          V          ║
+%       ╚═════════════════════╝
+
+%       \pagecolor{bg} \color{txt}
+
+
+%                        ██▓▓                    ███▓▓░         
+%                     █████▓▓▓                  █████▓▓▓▓       
+%                   ░██████▓▓▒                 ███████▓▓▓▓      
+%                  ████████▓▓                  ████████▓▓▓      
+%                  ██████████                 █████████▓▓▓▒     
+%                 ██████████  ▒▓████████▓▒▒   ████████▓▓▓█      
+%                 █████████████████████████████████████▓▓█      
+%                 ████▓   ███████████████████████████████       
+%                 ██░      █████████        ▓████████████       
+%                 █        ████████          ▒██████████        
+%                █▒       ████████           ░███▓▓▓▓██         
+%              ▒██        ███████            ░█▓▓▓▓▓▓██         
+%             ███▒       ████████            ▒▓▓▓▓▓▓▓▓█         
+%            ███░     ██████████           ▓▓▓▓▓▓▓▓▓▓▓█        
+%             ██████████▒   ▒▓███▓        ░▓▓▓▓▓▓▓▓▓▓▒▒█        
+%             █████▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▒▒▒▒▒▓       
+%              ███▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▒▒▒▒▒█       
+%                ██▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▒▒▒▒▒▒▒▒▓       
+%                 ███▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▒▒▒▒▒▒▒▒▒▒▒▒▒▒▓       
+%                  ████▓▓▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▓       
+%                 ████▓▓▓▓▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▓       
+%               ██████▓▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒       
+%               ▓███████▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒       
+%              ▒██████▓▓▓▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒       
+%             ▒▓▓▓▓▓▓▓▓▓▓▓▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒░░░░░░▒        
+%            ▒▓▓▓▓▓▓▓▓▓▓▓▓▓▒▒▒▒▒▒▒▒▒▒▒▒▒▒░░░░░░░░░░░░▒▒        
+%           ▒▓▓▓▓▓▓▓▓▓▓▓▓▒▒▒▒▒▒▒▒▒▒▒▒░░░░░░░░░░░░░░░░▒▒         
+%         ░▓▓▓▓▓▓▓▓▓▓▓▒▒▒▒▒▒▒▒▒▒▒░░░░░░░░░░░░░░░░░░░▒▒         
+%	┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+%	┃  ███████╗██╗     ██╗   ██╗ ██████╗  ██████╗ █████╗ ████████╗ ┃
+%	┃  ██╔════╝██║     ██║   ██║██╔════╝ ██╔════╝██╔══██╗╚══██╔══╝ ┃
+%	┃  ███████╗██║     ██║   ██║██║  ███╗██║     ███████║   ██║    ┃
+%	┃  ╚════██║██║     ██║   ██║██║   ██║██║     ██╔══██║   ██║    ┃
+%	┃  ███████║███████╗╚██████╔╝╚██████╔╝╚██████╗██║  ██║   ██║    ┃
+%	┃  ╚══════╝╚══════╝ ╚═════╝  ╚═════╝  ╚═════╝╚═╝  ╚═╝   ╚═╝    ┃
+%	┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛
+%               .  . .-. .-. . .   .-. .-. .  . .-.
+%               |\/| |-|  |  |-|    |   |  |\/| |- 
+%               '  ` ` '  '  ' `    '  `-' '  ` `-' 
+
+
+%simple set symbol shortcuts
+    \newcommand{\N}{\mathbb{N}}
+    \newcommand{\Z}{\mathbb{Z}}
+    \newcommand{\Q}{\mathbb{Q}}
+    \newcommand{\R}{\mathbb{R}}
+    \newcommand{\C}{\mathbb{C}}
+
+%quick shortcuts for certain common but annoying to typeset things
+    \newcommand{\gen}[1]{\langle #1 \rangle}
+    \newcommand{\setbuilder}[2]{\lbrace \ #1 \ \mid \ #2 \ \rbrace}
+    \newcommand{\set}[1]{\lbrace #1 \rbrace}
+    \newcommand{\st}{\text{ s.t. }}
+
+%not so simple to typeset things
+    \newcommand{\matrixtwo}[4]
+    {
+        \begin{pmatrix}
+            #1 & #2 \\
+            #3 & #4
+        \end{pmatrix}
+    }
+% Notation tools
+    \newcommand{\note}[2]
+    {
+        \underset{\text{#2}}{\underbrace{#1}}
+    }
+    \newcommand{\overnote}[2]
+    {
+        \overset{\text{#2}}{\overbrace{#1}}
+    }
+
+
+
+\begin{document} 
+
+\noindent{\huge{Name: Lilly}} 
+\vspace{.5cm} \\
+\noindent{\Large{Modern Physics: Relativity 1 Guided Reading Pages }}
+
+\begin{enumerate}[1.]
+    \item \emph{ The relativistic definition of momentum is \\
+    \( \vec{p} = \frac{m\vec{u}}{\sqrt{1 - \frac{v^2}{c^2}}} = \gamma m \vec{u}  \) where \( \vec{u} \) is the velocity of the particle and \( m \) is the mass}
+    \begin{enumerate}[a.]
+        \item \emph{Explain what is meant by proper mass}
+        \item \emph{The upper limit of the speed of a particle is the speed of light, \( c \). Does that mean that the
+        momentum of the electron has an upper limit? Use the plot of \( p \) vs \( \beta = \frac{u}{c} \) shown below.
+        \\
+        \begin{figure}[h]
+            \caption{
+            A plot of \( p \) vs \( \beta = \frac{u}{c} \)}
+            \includegraphics[scale=0.2]{image1.png}
+            \centering
+        \end{figure}}
+    \end{enumerate}
+    
+    Proper mass is the mass observed by an observer that is at rest with respect to the mass. No, there is no upper limit to velocity. As the limit of \( u \) approaches \( c \), the denominator groes arbitrarily large and the numerator approaches a constant of \( mc \). Also, just based on the graph, we can see that it veers off to infinity at \( u = c \).
+
+\item \emph{The relativistic form of Newton’s Law is \( \vec{F} = \frac{ d\vec{p}}{dt} = \frac{d(\gamma m \vec{u})}{dt} \). The net force on a particle equals the rate at which the relativistic momentum changes with time}
+    \begin{enumerate}
+        \item \emph{In the equation above, we can pull \( m \) out of the derivative with respect to time. Can we pull
+        \( \gamma \) out? Why?
+        \item What happens to the relativistic momentum when the net external force on the particle or
+        system is zero.}
+    \end{enumerate}
+We can pull out \( m \) because \( m \) is not a function of time. However, \( \gamma \) is a function of velocity which is a function of time, we cannot pull it out. When the net force is 0, the momentum goes to 0 as well.
+
+ \item \emph{Classically, when a particle is acted by a constant force in the same direction as its velocity, \( u \),
+ the constant acceleration increases the particle’s velocity without a limit.
+ Using the relativistic formula show that for a particle is acted by a constant force in the same
+ direction as its velocity, \( u \), the acceleration is given by:
+ \[ a = \frac{F}{m} \left( 1 - \frac{u^2}{c^2} \right) ^{\frac{3}{2}} \] 
+ Does the acceleration remain constant, increase or decrease? What happens when \( u \rightarrow c \).}
+
+ the acceleration decreases as \( u \) grows bigger, and as it approaches \( c \) the velocity tends towards 0.
+\item \emph{ Using Example 2.2 in the textbook, describe how one can measure the momentum of acharged particle in a magnetic field? Briefly describe how equation 2.2 was derived.} \\
+
+We can simply measure the radius of curvature and therefor derive the momentum by \( p = qBR \). Equasion 2.2 was derived by taking out m, then taking the derivative of \( \gamma u \) and algebraicially simplifying, then solving for
+\( a \). You need the product rule and chain rule, I get \(F = m(u^2a\gamma^3 + a\gamma) \). Wolfram says it simplifies.
+\item \emph{ What did you find confusing/frustrating/counter-intuitive in this section? If nothing fits thosecategories, what did you find interesting? } \\
+I found the ability to measure momentum by simply knowing the charge, Radius of curvature, and the magnetic field quite cool. Nothing was too confusing in this section.
+\( \left\{ \frac{1}{2} \right\} \)
+\end{enumerate}
+
+\end{document}

@@ -1,0 +1,274 @@
+\documentclass[12pt]{article}
+\usepackage{graphicx}
+\usepackage{amsfonts,amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage{enumerate}
+\usepackage{float}
+\usepackage{MnSymbol}
+\usepackage{halloweenmath}
+\usepackage{xcolor}
+
+
+\definecolor{bg}{HTML}{272739}
+\definecolor{txt}{HTML}{FFFFFF}
+
+\pagecolor{bg} \color{txt}
+
+\title{Week 1 \& 2 Homework}
+\author{Lilly Yael More Imboden}
+\date{April 18, 2024}
+
+\newcommand{\gen}[1]{\langle #1 \rangle}
+\newcommand{\setbuilder}[2]{\lbrace \ #1 \ \mid \ #2 \ \rbrace}
+\newcommand{\definefunc}[3]
+{
+     #1 \ : \ #2 \ \longrightarrow \ #3 
+}
+\newcommand{\definefuncspec}[5]
+{
+    \begin{align*}
+        #1 \ : \ &#2 \ \longrightarrow \ #3 \\
+        &#4 \longmapsto #5
+    \end{align*}
+}
+\newcommand{\set}[1]{\lbrace #1 \rbrace}
+\newcommand{\st}{\text{ s.t. }}
+\newcommand{\matrixtwo}[4]
+{
+    \left( 
+    \begin{matrix}
+        #1 & #2 \\
+        #3 & #4
+    \end{matrix}
+    \right)
+}
+\newcommand{\Z}{\mathbb{Z}}
+
+\begin{document}
+
+\maketitle
+
+\begin{center}
+\section*{Chapter 17}
+\end{center}
+
+    (A4) 
+        \begin{proof}
+            
+            \( A = \setbuilder{ x + y \sqrt{2} }{ x,y \in \mathbb{Z} } \) \\
+            We are given that addition and multiplication are commutative, so if \( A \) is a ring, it is a commutative ring. \\
+            To prove \(A\) is a ring, note that:
+            \begin{enumerate}[a)]
+                \item \( 0 = 0 + 0 \sqrt{2} \in A, \ A \neq \varnothing \).
+                \item For some \(( a + b \sqrt{2} ), \ ( x + y \sqrt{2} ) \in A \), 
+                \begin{align*}
+                    ( a + b \sqrt{2} ) - ( x + y \sqrt{2} ) &= (a - x) + (b\sqrt{2} - y\sqrt{2}) \\
+                    &= (a - x) + (b - y) \sqrt{2} \in A.
+                \end{align*}
+                \item For some \(( a + b \sqrt{2} ), \ ( x + y \sqrt{2} ) \in A \), 
+                \begin{align*}
+                    ( a + b \sqrt{2} )( x + y \sqrt{2} ) &= a(x + y\sqrt{2}) + b \sqrt{2} ( x+ y\sqrt{2}) \\
+                    &= ax + ay \sqrt{2} + bx \sqrt{2} + by \sqrt{2} 
+                    \cdot \sqrt{2} \\
+                    & = ax + ay\sqrt{2} + bx \sqrt{2} + by2 \\
+                    &= (ax + 2by) + (ay + bx) \sqrt{2} \in A.
+                \end{align*}
+            \end{enumerate}
+            To see if \( A \) is a ring with unity, consider the element with \(x = 1, y = 0\), which is \( 1 + 0 \sqrt{2} = 1\). Note that for some \( (x + y \sqrt{2}) \in A\),
+                \[ 1 \cdot (x + y \sqrt{2}) = (x + y \sqrt{2}) \]
+            and since \(A\) is commutative, 1 must be the identity element for multiplication. Thus \(A\) is a commutative ring with unity.
+        \end{proof}
+        \pagebreak
+    (G3) \\
+        Describe carefully the divisors of zero in \( A \times B\)
+        \begin{proof}
+            First, note that the zero element of \(A \times B\) is \( (0,0) \) since for some \(a \in A, b \in B\),
+            \[ (0,0) + (a,b) =  (a,b) + (0,0) = (a+0,b+0) = (a,b).\]
+            Suppose \(a \in A, b \in B\), and that \(a,b\) are zero divisors. Therefore, there exists some \(a' \in A, \ b' \in B\) such that 
+            \[a(a') = 0 \text{ and } b(b') = 0.\]
+            Now, let \( x \in A, y \in B \) be arbitrary elements. Note that 
+            \begin{align*}
+                (a,x)(a',0) &= (a(a'), 0(x)) = (0,0) \text{ and }\\
+                (y,b)(0,b') &= (0(y),b(b')) = (0,0). \\
+            \end{align*}
+            Thus we can see that a zero divisor in \(A \times B\) is an element \( (x,y) \) where \(x\) or \(y\) is a zero divisor, possibly both. 
+            
+            \end{proof}
+    (H5) \\
+        Show that the commutative law for addition need not be assumed in defining a ring with unity: it may be
+        proved from the other axioms.
+        \begin{proof}
+            Suppose \(A\) is a ring with unity, and \(a, b \in A\). For this proof, we do not assume that \(A\) is commutative over addition.
+            Consider the element \((a + b)(1+1)\). We will expand it two ways and see what follows.
+            \begin{align*}
+                (a + b)(1+1) &= (a + b)(1) + (a + b)(1) \\
+                &= (a + b) + (a + b), \\ \\
+                (a + b)(1+1) &= (a)(1 + 1) + (b)(1 + 1) \\
+                &= (a + a) + (b + b),
+            \end{align*}
+            thus we have
+            \[  a + (b + a) + b = a + (a + b) + b,\]
+            and by left cancellation of \( a \) and right cancellation of \( b \) we find
+            \[ b + a = a + b.\]
+            Therefore we can conclude addition is commutative for a ring with unity. 
+        \end{proof}
+    \pagebreak
+    (J3) \\
+        In a commutative ring with unity, a divisor of zero cannot be invertible.
+        \begin{proof}
+            Suppose A is a commutative ring with unity and \(a \in A\) is a zero divisor, i.e. \\ \( \exists a' \in A \st a(a') = 0\). Further suppose for the sake of contradiction that \(a\) is invertible, in other words 
+            \( \exists a^{-1} \in A \st a(a^{-1}) = 1\). We can see that
+            \begin{align*}
+                a(a^{-1}) &= 1 \\
+                &= 1 + 0 \\
+                &= a(a^{-1}) + a(a') \\
+                &= a(a^{-1} + a') \\
+                \implies a^{-1} &= a^{-1} + a' \\
+                \implies 0 &= a'.
+            \end{align*}
+            However, since \( a' \) is a zero divisor, it cannot be 0, so we have a contradiction! Our assumption that \( a \) could be invertable given it was a zero divisor led to a contradiction, so it must be impossible.
+        \end{proof}
+    
+    
+\begin{center}
+    \section*{Chapter 18}
+\end{center}
+
+\vspace{.5cm}
+(A6) \\ 
+    The subset of \( M_2( \mathbb{R} ) \) consisting of all matrices of form
+    \[ \left( \begin{matrix}
+        0 & 0 \\
+        0 & x
+    \end{matrix} \right) \]
+    is a subring of \( M_2( \mathbb{R} ) \)
+    \begin{proof}
+        Write \(A\) as the set we are considering.
+        \begin{enumerate}[i.]
+            \item 
+                The element with \(x = 0\) yields \( \matrixtwo{0}{0}{0}{0} \),
+                so \(A \neq \varnothing \).
+            \item 
+                Choose some \( \matrixtwo{0}{0}{0}{a}, \matrixtwo{0}{0}{0}{b} \in A\), and note that:
+                   \[ \matrixtwo{0}{0}{0}{a} - \matrixtwo{0}{0}{0}{b} =
+                        \matrixtwo{0-0}{0-0}{0-0}{a - b} = \matrixtwo{0}{0}{0}{a - b} \in A. \]
+            \item  Choose some \( \matrixtwo{0}{0}{0}{a}, \matrixtwo{0}{0}{0}{b} \in A\), and note that 
+                   \[ \matrixtwo{0}{0}{0}{a} \matrixtwo{0}{0}{0}{b} =
+                        \matrixtwo{0(0) + 0(0)}{0(0) + 0(b)}{0(0) + a(0)}{0(0) + a(b)} = \matrixtwo{0}{0}{0}{ab} \in A. \]
+        \end{enumerate}
+        We can see that A holds for all three requirements to be a subring.
+    \end{proof}
+\vspace{.5cm}
+(B1) \\
+    Identify which of the following are ideals of \( \mathbb{Z} \times \mathbb{Z} \) , and explain 
+    \( \set
+    {
+         \setbuilder{ (n,n) }{ n \in \mathbb{Z} }; 
+         \setbuilder{ (5n, 0) }{ n \in \mathbb{Z} };
+         \setbuilder{ (n,m) }{ n + m \text{ is even }};
+         \setbuilder{ (n,m) }{ nm \text{ is even }};
+         \setbuilder{ (2n, 3m) }{ m,n \in \mathbb{Z} }
+    }  \) 
+    
+    \begin{proof}
+        For all these sets, multiplication within each component of the ordered pair is assumed to be commutative since each component is an element of a commutative ring. 
+        \begin{enumerate}[1.]
+            \item 
+                Let \(A = \setbuilder{ (n,n) }{ n \in \mathbb{Z} } \). \\
+                Notice that \( (1,1) \in A, \ (1,0) \in \Z \times \Z, \ (1,1)(1,0) = (1,0) \notin A.\), so \(A\) is not absorbing and thus is not an ideal.
+            \item 
+                Let \(B = \setbuilder{ (5n, 0) }{ n \in \mathbb{Z} } \).
+                \begin{enumerate}[i.]
+                    \item 
+                        Choosing \( n = 0 \) yields \( (0,0) \), so this subset is nonempty.
+                    \item 
+                        Choose some \( (5n,0), (5m,0) \in B \). Note that: \[ (5n,0) - (5m,0) = (5n - 5m, 0 - 0) = (5(n-m),0) \in B. \]
+                    \item
+                        Choose some \( (5n,0)\in B, (x,y) \in \mathbb{Z} \times \mathbb{Z}\). Note that:
+                        \[ (5n,0)(x,y) = (5nx,0y) = (5(nx),0) \in B\]
+                        \[ (x,y)(5n,0) = (x5n,y0) = (5(nx),0) \in B\]
+    
+                \end{enumerate}
+                So \( B \) is an ideal of \( \mathbb{Z} \times \mathbb{Z}. \)
+            \item 
+                Let \(C = \setbuilder{ (n,m) }{ n + m \text{ is even }}\) \\
+                    Not an ideal, \( (1,1)(1,0) = (1,0), \ 1 + 0 \neq 2n, \ n \in \Z \)    
+
+             \item 
+                Let \( D = \setbuilder{ (n,m) }{ nm \text{ is even }} \) \\
+                Consider the elements \( (1,2), (2,1) \in D\), and note that \((1,2) + (2,1) = (3,3)\), and \(3 \cdot 3 = 9\), which is odd, so \(D\) is not a subring, and thus also not an ideal.
+            \item
+                Let \( E = \setbuilder{ (2n, 3m) }{ m,n \in \mathbb{Z} } \)
+                \begin{enumerate}[i.]
+                    \item Choosing \(n = 0, \ m = 0\) yields \( (0,0) \), so \(E \neq \varnothing\).
+                    \item Choose some \((2n,3m),(2j,3k) \in E\) and note that:
+                    \[(2n,3m)-(2j,3k)=(2n-2j,3m-3k) = (2(n-j),3(m-k)) \in E. \]
+                    \item  Choose some \((2n,3m) \in E, (x,y) \in \mathbb{Z} \times \mathbb{Z}\). Note that:
+                    \[ (2n,3m)(x,y) = (2n(x),3m(y)) = (2(nx),3(my) \in E.\]
+                    \[ (x,y)(2n,3m) = ((x)2n,(y)3m) = (2(nx),3(my) \in E.\]
+                \end{enumerate}
+                So \(E\) is an ideal of \( \mathbb{Z} \times \mathbb{Z} \).
+        \end{enumerate}
+    \end{proof}
+\vspace{.5cm}
+(D4) \\
+    Prove that if \(J\) is an ideal of \(A\) and \(1 \in J \), then \( J = A.\)
+    \begin{proof}
+        For some \( a \in A \), since \(J\) is an ideal, and since \(1 \in J\), \(1(a) = a \in J\), so \(A \subseteq J\). Furthermore, because \(J\) is an ideal, it is also a subring, so \(J \subseteq A \implies J = A\).
+    \end{proof}
+\vspace{.5cm}
+(D5) \\
+    Prove that if \(J\) is an ideal of \(A\) and \(J\) contains an invertible element \(a\) of \(A\), then \(J = A \).
+    \begin{proof}
+        Since \(a \) is invertable, \(a^{-1} \in A \). We can see that because \(J\) is an ideal, and \(a \in J\), \(a(a^{-1}) \in J\), so \(1 \in J\). By D4, we can conclude \(J = A\).
+    \end{proof}
+\vspace{.5cm}
+(D6) Explain why a field \(F\) can have no nontrivial ideals (that is, no ideals except \(\set{0}\) and \(F\))
+    statement
+    \begin{proof}
+        By the definition of fields, every element of \(F\) is invertable except for 0. Thus it can be seen that for every ideal except \(\set{0}\), one of its elements will be invertable, and thus by D5, the ideal is equal to \(F\) itself.
+    \end{proof}
+\vspace{.5cm}
+
+
+(I1) \\
+    If \( \definefunc{f}{A}{B}\) is a homomorphism from \(A\) onto \(B\) with kernel \(K\), and \(J\) is an ideal of \(A\) such that \(K \subseteq J\) then \(f(J)\) is an ideal of \(B\)
+    \begin{proof}
+        To prove \(f(J)\) is an ideal, it must meet the three requirements.
+        \begin{enumerate}[i.]
+            \item 
+                Since homomorphisms match additive identities, \(f(0) = 0\), so \(f(0) \neq \varnothing\).
+            \item
+                for some \(a,b \in J\), \(f(a)-f(b) = f(a-b) \in f(J)\).
+            \item 
+                for some \(a \in J, x \in B\), since \(f\) is onto, \(x = f(x')\) for some \(x' \in A\). thus, 
+                \[f(a) \cdot x = f(a) \cdot (f(x')) = f(ax'), \]
+                \[ x \cdot f(a) = (f(x')) \cdot f(a) = f(x'a). \]
+                Since \(J\) is an ideal, \(ax', x'a \in J,\) so we can conclude that \(f(J)\) is absorbing and thus is an ideal.
+        \end{enumerate}
+    \end{proof}
+\vspace{.5cm}
+(I2) \\
+    2 If \( \definefunc{f}{A}{B}\) is a homomorphism from \(A\) onto \(B\), and \(B\) is a field, then the kernel of \(f\) is a maximal ideal.
+    \begin{proof}
+        First, let us verify that \(\ker (f)\) is an ideal.
+        \begin{enumerate}[i.]
+            \item
+                Since homomorphisms match additive identities, \(f(0) = 0\), so \(0 \in \ker (f)\). We can conclude that \( \ker (f) \neq \varnothing\).
+            \item 
+                For some \(a,b \in A\) such that \(f(a),f(b) \in \ker(f)\), note that:
+                \[f(a-b) = f(a) - (b) = 0 - 0 = 0.\]
+                So \(\ker(f)\) is closed under subtraction.
+            \item
+                For some \(a \in A\) such that \( f(a) \in \ker (f)\) and some \(x \in A\), note that:
+                \[f(ax) = f(a)f(x) = 0(f(x)) = 0,\]
+                \[f(xa) = f(x)f(a) = (f(x))0 = 0,\]
+                so \( \ker (f) \) is absorbing and thus an ideal.
+        \end{enumerate}
+        Now, to see if \( \ker (f) \) is a maximal ideal, suppose for sake of contradiction that there exists and ideal \(J\) such that \( \ker (f) \subsetneq J, J \subseteq A\). By I1, we know that \(f(J)\) is an ideal of \(B\), and since \(B\) is a field, by D6 we can conclude that \(f(J) = B\). We know then that \(\forall a \in A, f(a) \in f(J) \implies f(a) = f(j) \) for some \(j \in J\). Note that
+        \[f(j) = f(a) \implies  0 = f(a) - f (j) = f(a - j) \implies (a - j) \in \ker (f). \]
+        since \( \ker (f) \subsetneq J\), \((a- j) \in J\). Since \(J\) is closed under addition, and \(j \in J\), \((a - j) + j \in J \implies a \in J\). Thus we can see that an arbitrary element of \(A\) is in \(J\), meaning \(A \subseteq J\), and since we assumed \(J \subseteq A\), we can conclude \(J = A\), so the \(\ker(f)\) is maximal.\(\)
+    \end{proof}
+
+
+\end{document}

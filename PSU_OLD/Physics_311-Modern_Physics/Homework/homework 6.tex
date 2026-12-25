@@ -1,0 +1,343 @@
+\documentclass[12pt]{article}
+
+%basic support packages
+\usepackage{tikz}
+\usepackage{graphicx}
+\usepackage[margin=1in]{geometry}
+
+%ams packages, required, obviously
+\usepackage{amsfonts,amsmath,amssymb,amsthm}
+
+%utility packages
+\usepackage{enumerate}
+\usepackage{float}
+\usepackage{titlesec}
+\usepackage{polynom}
+\usepackage{siunitx}
+
+%rendering and graphics options
+
+\usepackage{MnSymbol}
+\usepackage{mathrsfs}
+\usepackage{xcolor}
+
+%fonts:     (indented to avoid confusion; often most will be commented out)
+
+%simple set symbol shortcuts
+    \newcommand{\N}{\mathbb{N}}
+    \newcommand{\Z}{\mathbb{Z}}
+    \newcommand{\Q}{\mathbb{Q}}
+    \newcommand{\R}{\mathbb{R}}
+    \newcommand{\C}{\mathbb{C}}
+
+%quick shortcuts for certain common but annoying to typeset things
+    \newcommand{\gen}[1]{\langle #1 \rangle}
+    \newcommand{\setbuilder}[2]{\lbrace \ #1 \ \mid \ #2 \ \rbrace}
+    \newcommand{\set}[1]{\lbrace #1 \rbrace}
+    \newcommand{\st}{\text{ s.t. }}
+
+%not so simple to typeset things
+    \newcommand{\polynomial}[4]
+    {
+        #1 + #2 x + #3 x^2 + ... + #4 x^n
+    }
+    \newcommand{\indexedpolynomial}[2]
+    {
+        #1_0 + #1_1 #2 + #1_2 #2^2 + ... + #1_n #2^n
+    }
+    \newcommand{\definefunc}[3]
+    {
+        #1 \ : \ #2 \ \longrightarrow \ #3 
+    }
+    \newcommand{\definefuncspec}[5]
+    {
+        \begin{align*}
+            #1 \ : \ &#2 \ \longrightarrow \ #3 \\
+            &#4 \longmapsto #5
+        \end{align*}
+    }
+    \newcommand{\matrixtwo}[4]
+    {
+        \begin{pmatrix}
+            #1 & #2 \\
+            #3 & #4
+        \end{pmatrix}
+    }
+% Notation tools
+    \newcommand{\note}[2]
+    {
+        \underset{\text{#2}}{\underbrace{#1}}
+    }
+    \newcommand{\overnote}[2]
+    {
+        \overset{\text{#2}}{\overbrace{#1}}
+    }
+    \newcommand{\gap}{\vspace{.5cm} \\}
+
+
+%set color for use in VScode. Comment out for export
+\definecolor{bg}{RGB}{39,39,57}
+\definecolor{txt}{RGB}{251,246,254}
+
+%       ╔═════════════════════╗
+%       ║                     ║
+%       ║ Comment out for B&W ║
+%       ║          |          ║
+%       ║          V          ║
+%       ╚═════════════════════╝
+
+%  \pagecolor{bg} \color{txt}
+
+
+
+
+%    ╔════════════════════════════╗
+%    ║                            ║
+%    ║ REMEMBER TO CHANGE THESE!! ║
+%    ║             |              ║
+%    ║             V              ║
+%    ╚════════════════════════════╝
+
+\title{Modern Physics: Week 9 Homework}    
+\author{Lilly}
+\date{December 4th, 2024}      
+
+%    ╔════════════════════════════╗
+%    ║             Ʌ              ║
+%    ║             |              ║
+%    ║ REMEMBER TO CHANGE THESE!! ║
+%    ║                            ║
+%    ╚════════════════════════════╝
+
+
+\begin{document}
+
+\maketitle
+
+\begin{enumerate}
+\item
+    The probability density at certain points for a particle in a box is zero, as seen in Figure 6.9. Does this imply that the particle cannot move across these points? Explain.
+    \gap
+    No, it can `move across' those points, although really it just means that you will never see it at those points and you may see it at others, and you might see it at one point at some time and at a later point it appears at another point. A particle moving means the whole wavefunction is translated in space
+\item
+    Discuss the relation between the zero-point energy and the uncertainty principle.
+    \gap
+    Because the energy must be greater than 0, there is always some momentum, and thus there is no state in which the position can be exactly certain.
+\item
+    According to Section 6.2, a free particle can be represented by any number of waveforms, depending on the values chosen for the coefficients a(k). What is the source of this ambiguity, and how is it resolved?
+    \gap
+    We don't know the exact shape of the packet so we don't know which \( a(k) \) to choose (based on a fourier decomposition). We would need to know the initial waveform to resolve the ambiguity.
+\item
+    Of the functions graphed in Figure below, which are candidates for the Schrödinger wavefunction of an actual physical system? For those that are not, state why they fail to qualify.
+    \begin{figure}[H]
+        \includegraphics[scale=.5]{homework 6.png}
+    \end{figure}
+    (a), (b), and (c) are all candidates. (d) is not because it is not single valued and thus isn't a function, and (e) is not continuous everywhere.
+\item 
+    A particle is described by the wavefunction
+    \begin{align*}
+        \psi(x) &= A \cos \left(\frac{2 \pi x}{L}\right) &&\text{for } -\frac{L}{4} \leq x \leq \frac{L}{4} \\
+        \psi(x) &= 0 && \text{otherwise}
+    \end{align*}
+    \begin{enumerate}
+    \item Determine the normalization constant \( A \).
+    \begin{align*}
+        1 &= \int_{-\frac{L}{4}}^{\frac{L}{4}} \left(A \cos \left(\frac{2 \pi x}{L}\right)\right)^2 \, dx \\
+        &= \int_{-\frac{L}{4}}^{\frac{L}{4}} A^2 \cos^2 \left(\frac{2 \pi x}{L}\right) \, dx \\
+        &= A^2\int_{-\frac{L}{4}}^{\frac{L}{4}} \cos^2 \left(\frac{2 \pi x}{L}\right) \, dx \\
+        &= A^2\int_{-\frac{L}{4}}^{\frac{L}{4}} \frac{\cos \left(\frac{4 \pi x}{L}\right) + 1}{2} \, dx \\
+        &= \frac{A^2}{2}\int_{-\frac{L}{4}}^{\frac{L}{4}} \cos \left(\frac{4 \pi x}{L}\right) \, dx + \frac{A^2}{2} \int_{-\frac{L}{4}}^{\frac{L}{4}} 1 \, dx \\
+        &= \frac{A^2L}{8\pi}\sin \left(\frac{4 \pi x}{L}\right)\Bigg|_{-\frac{L}{4}}^{\frac{L}{4}} + \frac{A^2L}{4}\\
+        &= \frac{A^2L}{4}\\
+        \implies A^2 &= \frac{4}{L} \\
+        &= \frac{2}{\sqrt{L}}
+    \end{align*}
+    Thus the normalized wavefunction is \[ \psi(x) = \frac{2}{\sqrt{L}}\cos \left(\frac{2 \pi x}{L}\right) \]
+    \item What is the probability that the particle will be found between \( x= 0 \) and \( x = \frac{L}{8} \) if a measurement of its position is made?
+    \gap
+    We can reuse some work we already had to get 
+    \begin{align*}
+        P &= \frac{1}{2\pi}\sin \left(\frac{4 \pi x}{L}\right)\Bigg|_{0}^{\frac{L}{8}} + \frac{1}{4} \\
+        &= \frac{1}{2\pi}(\sin{\frac{\pi}{2}} - \sin(0)) + \frac{1}{2} \\
+        &= \frac{1}{2\pi} + \frac{1}{4}
+    \end{align*}
+    \end{enumerate}
+\item 
+    A free electron has a wavefunction
+    \( \phi(x) = A \sin (5 \times 10^{10}x) \) where \( x \) is measured in meters. Find:
+    \begin{enumerate}
+        \item the electros's de Broglie wavelength,
+        \gap
+        we know \( k = \frac{2\pi}{\lambda} \), or \( \lambda = \frac{2\pi}{k} = \frac{2\pi}{5 \times 10^{10}} = 1.257 \times10^{-10} \unit{m}\)
+        \item the electron's momentum, and
+        \gap
+        the momentum is related to k by \( p = \hbar k = 6.582\times10^{-16}
+        \unit{eV.s} \cdot 5 \times 10^{10} \unit{m} = 3.291 \cdot 10^{-5} \unit{eV.s/m}\). We know \( 1 \unit{eVs/m} = 3\times10^8 \unit{eV/c} \\ \implies 3.291 \times 10^{-5} \unit{eV.s/m} = 3.291 \times 10^{-5} \cdot 3 \times 10^8 \unit{eV/c} = 9873 \unit{eV/c}\)
+        \item the electron's energy in electron volts.
+        \gap
+        the electrons mass in eV is \( 511000 \unit{eV/c^2} \). We can use \( E = \frac{p^2}{2m} \) to get \( E = \frac{(9873 \unit{eV/c})^2}{2 \cdot 511000 \unit{eV/c^2}} = 95.378 \unit{eV}\)
+    \end{enumerate}
+\item 
+    In a region of space, a particle with zero energy has a wavefunction
+    \[ \phi(x) = Axe^{-\frac{x^2}{L^2}} \]
+    \begin{enumerate}
+        \item Find the potential energy \( U \) as a function of \( x \)
+        Using the Schrödinger equation, we can find 
+        \begin{align*}
+            -\frac{\hbar^2}{2m}\frac{d^2\phi}{dx^2} + U(x)\phi &= 0 \\
+            \implies Ae^{-\frac{x^2}{L^2}}\left(\frac{4x^3}{L^4} - \frac{6x}{L^2}\right)\left(-\frac{\hbar^2}{2m}\right) = -U(x)Axe^{-\frac{x^2}{L^2}} \\
+            \implies Axe^{-\frac{x^2}{L^2}}\left(\frac{4x^2}{L^4} - \frac{6}{L^2}\right)\left(-\frac{\hbar^2}{2m}\right) = -U(x)Axe^{-\frac{x^2}{L^2}} \\
+            \implies \left(\frac{4x^2}{L^4} - \frac{6}{L^2}\right)\left(\frac{\hbar^2}{2m}\right) = U(x)
+        \end{align*}
+        \pagebreak
+        \item Make a sketch of \( U(x) \) versus \( x \).
+        \begin{center}
+            \begin{tikzpicture}
+                \draw[<->] (-2, 0) -- (2, 0) node[right] {$x$};
+                \draw[<->] (0, -2) -- (0, 4) node[above] {$U(x)$};
+                \draw[<->, scale=.25, domain=-2.3:2.3, smooth, variable=\x,color=gray!0!black] plot ({\x}, {(4*\x*\x - 6)});
+            \end{tikzpicture}
+            \end{center}
+    \end{enumerate}
+\item
+    An electron is contained in a one-dimensional box of width 0.100 nm. Draw an energy-level diagram for the electron for levels up to \( n = 4 \). Find the wavelengths of all photons that can be emitted by the electron in making transitions that would eventually get it from the \( n =4  \) state to the \( n = 1 \) state.
+    \gap
+    we have \( E_n = n^2\frac{\pi^2\hbar^2}{2mL^2} \). We know here \( m = 0.511\unit{MeV/c^2} \) and \( L = 1.00 \times 10^{-10}\unit{m}\). Thus we find that  
+    \begin{align*}
+        E_n &= n^2\frac{\pi^2\hbar^2}{2mL^2} \\
+        &= n^2 \frac{\pi^2(6.5821 \times 10^{-16}\unit{eV.s})^2}{2(511000\unit{eV/c^2})(1.00 \times 10^{-10}\unit{m})^2} \\
+        &= n^2 \frac{\pi^2(6.5821 \times 10^{-16}\unit{eV.s})^2}{2(5.6854\times10^{-12}\unit{eVs^2/m^2})(1.00 \times 10^{-10}\unit{m})^2} \\
+        &= n^2 \cdot 37.60 \unit{eV}\\
+    \end{align*}
+    Thus we can make a diagram as such:
+    \begin{center}
+        \begin{tikzpicture}
+            \draw[->,line width=1.5] (0,0) -- (0,5);
+            \draw (-.35,2.5) node[rotate = 90]{Energy};
+            \draw[line width = .5] (.5,0) -- (4,0)
+            node[right]{\( E = 0 \)};
+            \draw[line width = .5]  (.5,.4) node[left,xshift=0]{1}-- (4,.4) node[right]{\( E_1 = 37.6 \unit{eV}\)};
+            \draw[line width = .5]  (.5,1.15) node[left,xshift=0]{2}-- (4,1.15) node[right]{\( E_2 = 150.4 \unit{eV}\)};
+            \draw[line width = .5]  (.5,2.5875) node[left,xshift=0]{3}-- (4,2.5875) node[right]{\( E_3 = 338.4 \unit{eV}\)};
+            \draw[line width = .5]  (.5,4.6) node[left,xshift=0]{4}-- (4,4.6) node[right]{\( E_4 = 601.6 \unit{eV}\)};
+        \end{tikzpicture}
+    \end{center}
+    To find the wavelengths of photos emitted by transitions to the \( n = 1  \) state, we can use the equasion \( \lambda = \frac{hc}{\Delta E} \). We have \( \Delta E \) values of \( 112.8, 300.8, \) and \( 564.0 \). Thus our wavelengths are \( \lambda = 1.099\times10^{-8}\unit{m}, \ 4.122\times10^{-9} \unit{m}, \ 2.199\times10^{-9}\unit{m}\) for \( E_2,E_3,E_4 \) respectively.
+    \begin{center}
+        \begin{tikzpicture}
+            \draw[->,line width=1.5] (0,0) -- (0,5);
+            \draw (-.35,2.5) node[rotate = 90]{Energy};
+            \draw[line width = .5] (.5,0) -- (5,0)
+            node[right]{\( E = 0 \)};
+            \draw[line width = .5]  (.5,.4) node[left,xshift=0]{1}-- (5,.4) node[right]{\( E_1\)};
+            \draw[line width = .5]  (.5,1.15) node[left,xshift=0]{2}-- (5,1.15) node[right]{\( E_2\)};
+            \draw[line width = .5]  (.5,2.5875) node[left,xshift=0]{3}-- (5,2.5875) node[right]{\( E_3\)};
+            \draw[line width = .5]  (.5,4.6) node[left,xshift=0]{4}-- (5,4.6) node[right]{\( E_4\)};
+            % photon transition lines and symbols
+            \draw (.25,5) node[above]{\( n \)};
+            \draw[line width = .75, <-, color = blue] (2,.4) -- (2,1.15);
+            \draw[line width = .75, <-, color = green!80!black] (1.5,.4) -- (1.5,2.5875);
+            \draw[line width = .75, <-, color = red] (1,.4) -- (1,4.6);
+            \draw (2,0.775) node[right]{\( \gamma_1 = 10.99\unit{nm}\)};
+            \draw (1.5,1.86875) node[right]{\( \gamma_2 = 4.122\unit{nm}\)};
+            \draw (1,3.59375) node[right]{\( \gamma_3 =  2.199\unit{nm}\)};
+        \end{tikzpicture} 
+    \end{center}
+\item 
+    A ruby laser emits light of wavelength 694.3 nm. If this light is due to transitions from the \( n = 2 \) state to the \( n = 1 \) state of an electron in a box, find the width of the box.
+    \gap
+    The energy of this light is \( E = \frac{hc}{\lambda} = 1.79 \unit{eV}\). We know thus that \( E_2 - E_1 = 1.79 \unit{eV} \). Thus we have 
+    \( 3\frac{\pi^2\hbar^2}{2mL^2} = 1.79 \unit{eV} \implies L = \sqrt{\frac{3\pi^2\hbar^2}{2m \cdot 1.79 \unit{eV}}} \). Plugging in our values we get 
+    \begin{align*}
+        L &= \sqrt{\frac{3\pi^2\hbar^2}{2m \cdot 1.79 \unit{eV}}} \\
+        &= \sqrt{\frac{3\pi^2(6.5821 \times 10^{-16}\unit{eV.s})^2}{2(5.6854\times10^{-12}\unit{eVs^2/m^2}) \cdot 1.79 \unit{eV}}} \\
+        &= 7.939\times10^{-10} \unit{m}
+    \end{align*}
+\item 
+    The wavefunction \( \psi(x) = Cxe^{-\alpha  x^2} \) also describes a state of the quantum oscillator, provided the constant \( \alpha \) is chosen appropriately.
+    \begin{enumerate}
+        \item Using Schrödinger's equation, obtain an expression for \( \alpha \) in terms of the oscillator mass \( m \) and the classical frequency of vibration \( \omega \)
+        \gap
+        we use \( - \frac{\hbar^2}{2m} \frac{d^2 \psi}{dx^2} + U(x)\psi(x)= E\psi(x) \), getting 
+        \begin{align*}
+            - \frac{\hbar^2}{2m}(4\alpha^2x^2-6\alpha)Cxe^{-\alpha  x^2} + \frac{1}{2}Kx^2Cxe^{-\alpha  x^2} &= ECxe^{-\alpha  x^2} \\
+            \left(- \frac{\hbar^2}{2m}(4\alpha^2x^2-6\alpha) + \frac{1}{2}Kx^2\right)Cxe^{-\alpha  x^2} &= ECxe^{-\alpha  x^2} \\
+            - \frac{\hbar^2}{2m}(4\alpha^2x^2-6\alpha) + \frac{1}{2}Kx^2 &= E \\
+            - \frac{2\hbar^2\alpha^2}{m}x^2 + \frac{3\hbar^2\alpha}{m} + \frac{1}{2}Kx^2 &= E \\
+        \end{align*}
+        Since \( E \) must be a constant, it cannot depend on \( x \), we require that
+        \begin{align*}
+            \frac{1}{2}Kx^2 &= \frac{2\hbar^2\alpha^2}{m}x^2 \\
+            \frac{1}{2}K &= \frac{2\hbar^2\alpha^2}{m} \\
+            \frac{m}{4\hbar^2}K &= \alpha^2 \\
+            \alpha &= \sqrt{\frac{m}{4\hbar^2}K}
+        \end{align*}
+        using \( \omega = \sqrt{\frac{K}{m}} \implies K = m\omega^2 \), we get
+        \begin{align*}
+            \alpha &= \sqrt{\frac{m}{4\hbar^2}m\omega^2} \\
+            \alpha &= \frac{m\omega}{2\hbar}
+        \end{align*}
+        \item What is the energy of this state?
+        the energy is \( E =  \frac{3\hbar\alpha}{m} = \frac{3\omega}{2}\)
+        \item Normalize this wave. Use \( \int_0^\infty x^2e^{-ax^2} \, dx = \frac{1}{4a} \sqrt{\frac{\pi}{a}} \text{ for } a > 0 \)
+        we need to find 
+        \begin{align*}
+            A &= \int_{-\infty}^\infty x^2e^{-2ax^2} \, dx \\
+            &= 2\int_{0}^\infty x^2e^{-2ax^2} \, dx &&\text{because the function is symmetric} \\
+            &= 2\int_{0}^\infty x^2e^{-\beta x^2} \, dx &&\text{with} \ \beta = 2\alpha \\
+            &= 2\left(\frac{1}{4\beta} \sqrt{\frac{\pi}{\beta}}\right) \\
+            &= \frac{1}{4\alpha} \sqrt{\frac{\pi}{2\alpha}}
+        \end{align*}
+        Thus the wave 
+        \begin{align*}
+            \psi(x) &= \sqrt{4\alpha\sqrt{\frac{2\alpha}{\pi}}}xe^{-\alpha  x^2} \\
+            &= 2\alpha^{\frac{1}{2}}\left(\frac{2\alpha}{\pi}\right)^{\frac{1}{4}}xe^{-\alpha  x^2}
+        \end{align*} 
+        is a normalized wavefunction for this harmonic oscillator
+    \end{enumerate}
+\item 
+    Calculate \( <x>, <x^2>, \) and \( <\Delta x> \) {\bf(which I assume is meant to be \( \mathbf{\Delta x } \))} for a quantum oscillator in ground state. \\ Use \( \int_0^\infty x^2e^{-ax^2} \, dx = \frac{1}{4a} \sqrt{\frac{\pi}{a}} \text{ for } a > 0 \)
+    \gap
+    we know \( \psi(x) = Ce^{-\alpha x^2} \) and \( \gen{x} = \int_{-\infty}^\infty x\phi(x) \, dx\)
+    \begin{align*}
+        \gen{x} &= \int_{-\infty}^\infty x(Ce^{-\alpha x^2})^2 \, dx \\
+        &= \int_{-\infty}^\infty xC^2e^{-2\alpha x^2} \, dx \\
+        &= 0 &&\text{since this function is odd}
+    \end{align*}
+    We also have 
+    \begin{align*}
+        \gen{x^2} &= \int_{-\infty}^\infty x^2(Ce^{-\alpha x^2})^2 \, dx \\
+        &= \int_{-\infty}^\infty x^2C^2e^{-2\alpha x^2} \, dx \\
+        &= C^2\int_{-\infty}^\infty x^2e^{-2\alpha x^2} \, dx \\
+        &= C^2\frac{1}{4\alpha} \sqrt{\frac{\pi}{2\alpha}} &&\text{see 10(c)} \\
+        &{\color{red} \text{Addendum: error here, should be } C^2\frac{1}{8\alpha} \sqrt{\frac{\pi}{2\alpha}}} \\
+        &{\color{blue} \text{ADDENDUM-2: NO ACTUALLY IT IS RIGHT WHAT}}
+    \end{align*}
+    Finally, (I assume \( \gen{\Delta x} \) is a typo because the problem looks exactly like one from the book which just has \( \Delta x \), no angle brackets), 
+    \begin{align*}
+        \Delta x &= \sqrt{\gen{x^2} - \gen{x}^2} \\
+        &= \sqrt{\gen{x^2} - 0} \\
+        &= \sqrt{C^2\frac{1}{4\alpha} \sqrt{\frac{\pi}{2\alpha}}} \\
+        &= \frac{C}{2\sqrt{\alpha}}\left(\frac{\pi}{2 \alpha}\right)^{\frac{1}{4}} \\
+        &{\color{red}\text{ Addendum: error here, should be } \sqrt{C^2\frac{1}{8\alpha} \sqrt{\frac{\pi}{2\alpha}}} = \frac{C}{2\sqrt{2\alpha}}\left(\frac{\pi}{2 \alpha}\right)^{\frac{1}{4}}} \\
+        &{\color{blue} \text{ADDENDUM-2: NO ACTUALLY IT IS RIGHT WHAT}}
+    \end{align*}
+\item
+    Which of the following functions are eigenfunctions of the momentum operator \( [p] \)? For those that are eigenfunctions, what are the eigenvalues?
+    \begin{enumerate}
+        \item \( A \sin (kx) \)
+        \gap
+        \( \sin \) becomes \( \cos \) so not an eigenvector.
+        \item \( A \sin (kx) - B \cos (kx)\)
+        \gap \( \frac{\hbar}{i}(kA\cos(kx) + kB\sin(kx)) \), does not simplify into a constant times the original function, so not an eigenvector
+        \item \( A \cos (kx) + i\sin(kx)\)
+        \gap \( \frac{\hbar}{i}(-kA\sin(kx) + ki\cos(kx)) \). Not an eigenvector.
+        \gap
+        {\color{red}        Addendum: The equasion should be \( A \cos (kx) + iA\sin (kx) \),
+        which can be written as \( Ae^{kx} \), so \( [p] A \cos (kx) + iA\sin (kx) = [p]Ae^{kx} = \frac{\hbar k}{i}Ae^{kx} \) which is an eigenvector with eigenvalue \( \frac{\hbar k }{i} \)}
+        \item \( Ae^{ik(x-a)} \)
+        \gap
+        we get \(\frac{\hbar}{i}(ikAe^{ik(x-a)}) = \hbar k(Ae^{ik(x-a)})\) so it is an eigenvector. The eigenvalue is \( \hbar k \)
+    \end{enumerate}
+\end{enumerate}
+\end{document}

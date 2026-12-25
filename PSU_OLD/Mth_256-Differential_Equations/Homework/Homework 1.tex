@@ -1,0 +1,1242 @@
+\documentclass[12pt, letterpaper]{article}
+
+%basic support packages
+\usepackage{tikz}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepackage{graphicx}
+\usepackage[margin=1in]{geometry}
+
+%ams packages, required, obviously
+\usepackage{amsfonts,amsmath,amssymb,amsthm}
+
+%utility packages
+\usepackage{enumerate}
+\usepackage{float}
+\usepackage{titlesec}
+\usepackage{polynom}
+\usepackage{siunitx}
+\usepackage{sagetex}
+
+%rendering and graphics options
+\usepackage[T1]{fontenc}
+\usepackage{tcolorbox}
+% \usepackage{MnSymbol}
+\usepackage{mathrsfs}
+\usepackage{xcolor}
+\usepackage{comment}
+\usepackage{polynom}
+%fonts:     (indented to avoid confusion; often most will be commented out)
+    %\usepackage[nomath,]{kpfonts}
+
+
+%simple set symbol shortcuts
+    \newcommand{\N}{\mathbb{N}}
+    \newcommand{\Z}{\mathbb{Z}}
+    \newcommand{\Q}{\mathbb{Q}}
+    \newcommand{\R}{\mathbb{R}}
+    \newcommand{\C}{\mathbb{C}}
+
+%quick shortcuts for certain common but annoying to typeset things
+    \newcommand{\gen}[1]{\langle #1 \rangle}
+    \newcommand{\setbuilder}[2]{\lbrace \ #1 \ \mid \ #2 \ \rbrace}
+    \newcommand{\set}[1]{\lbrace #1 \rbrace}
+    \newcommand{\st}{\text{ s.t. }}
+    \newcommand{\ddx}[1]{\frac{d #1}{dx}} 
+    \newcommand{\ddt}[1]{\frac{d #1}{dt}} 
+
+%not so simple to typeset things
+    \newcommand{\polynomial}[4]
+    {
+        #1 + #2 x + #3 x^2 + ... + #4 x^n
+    }
+    \newcommand{\indexedpolynomial}[2]
+    {
+        #1_0 + #1_1 #2 + #1_2 #2^2 + ... + #1_n #2^n
+    }
+    \newcommand{\definefunc}[3]
+    {
+        #1 \ : \ #2 \ \longrightarrow \ #3 
+    }
+    \newcommand{\definefuncspec}[5]
+    {
+        \begin{align*}
+            #1 \ : \ &#2 \ \longrightarrow \ #3 \\
+            &#4 \longmapsto #5
+        \end{align*}
+    }
+    \newcommand{\matrixtwo}[4]
+    {
+        \begin{pmatrix}
+            #1 & #2 \\
+            #3 & #4
+        \end{pmatrix}
+    }
+% Notation tools
+    \newcommand{\note}[2]
+    {
+        \underset{\text{#2}}{\underbrace{#1}}
+    }
+    \newcommand{\overnote}[2]
+    {
+        \overset{\text{#2}}{\overbrace{#1}}
+    }
+    \newcommand{\gap}{\vspace{.5cm} \\}
+
+
+%set color for use in VScode. Comment out for export
+\definecolor{bg}{RGB}{39,39,57}
+\definecolor{txt}{RGB}{251,246,254}
+
+%       ╔═════════════════════╗
+%       ║                     ║
+%       ║ Comment out for B&W ║
+%       ║          |          ║
+%       ║          V          ║
+%       ╚═════════════════════╝
+
+% \pagecolor{bg} \color{txt}
+
+
+
+%    ╔════════════════════════════╗
+%    ║                            ║
+%    ║ REMEMBER TO CHANGE THESE!! ║
+%    ║             |              ║
+%    ║             V              ║
+%    ╚════════════════════════════╝
+
+\title{Math 256 Homework 1}    
+\author{Lilly More Imboden}
+\date{5/1/2024}      
+
+%    ╔════════════════════════════╗
+%    ║             Ʌ              ║
+%    ║             |              ║
+%    ║ REMEMBER TO CHANGE THESE!! ║
+%    ║                            ║
+%    ╚════════════════════════════╝
+
+\newtcolorbox{boxthm}{colback=green!5!bg, coltext = white,
+colframe=green!75!black,fonttitle=\bfseries,
+title={Theorem},attach title to upper={: \ },coltitle=white}
+\newtcolorbox{boxdef}{colback=blue!5!bg,
+colframe=blue!75!black, coltext=white, fonttitle=\bfseries,
+title={Definition},attach title to upper={: \ },coltitle=white}
+\newtcolorbox{boxlem}{colback=violet!10!bg,
+colframe=violet!80!white, coltext=white, fonttitle=\bfseries,
+title={Lemma},attach title to upper={: \ },coltitle=white}
+\newtcolorbox{boxexample}{colback=orange!5!bg,
+colframe=orange!75!black, coltext=white, fonttitle=\bfseries,
+title={Example},attach title to upper={: \ },coltitle=white}
+
+\includecomment{image}
+%\excludecomment{image}
+\begin{document}
+\maketitle
+\maketitle
+\titleformat{\section}
+  {\centering\Large\bfseries} % format
+  {}% label
+  {0pt} % sep
+  {\Large}  
+
+\section*{Chapter 1.1}
+\subsection*{ 3)}
+\( y'' + 4y = 0; \ y_1 = \cos 2x, \ y_2 = \sin 2x \). Substituting \( y_1 \) we get 
+\begin{align*}
+    \frac{d^2}{dx^2}(\cos 2x) + 4\cos 2x &= -4\cos 2x + 4\cos 2x \\
+    &= 0
+\end{align*}
+Substituting \( y_2 \) we get 
+\begin{align*}
+ \frac{d^2}{dx^2}(\sin 2x) + 4\sin 2x  &= -4\sin 2x + 4\sin 2x \\
+    &= 0
+\end{align*}
+\subsection*{ 5)}
+\( y' = y + 2e^{-x}; \ y=e^x - e^{-x} \). Substituting we get
+\begin{align*}
+    \ddx{}(e^x - e^{-x}) &= e^x - e^{-x} + 2e^{-x} \\
+    e^x + e^{-x} &= e^x + e^{-x}
+\end{align*}
+\subsection*{ 13)}
+\( 3y' = 2y  \), substituing \( y = e^{rx} \) we get
+\begin{align*}
+    3\ddx{}( e^{rx}) &= 2 e^{rx} \\
+    3r e^{rx} &= 2 e^{rx} \\
+    r &= \frac{2}{3}
+\end{align*}
+\subsection*{ 15)}
+\( y'' + y' -2y = 0 \), substituing \( y = e^{rx} \) we get
+\begin{align*}
+   0 &= \frac{d^2}{dx^2}(e^{rx}) + \ddx{}(e^{rx}) - 2e^{rx} \\
+    &= r^2e^{rx} + re^{rx} -2e^{rx}, \\
+ 0  &= r^2 + r - 2 \\
+    &= (r+2)(r-1)
+\end{align*}
+so \( r = -2,1 \)
+\subsection*{ 17)}
+\( y' + y = 0; \ y(x) = Ce^{-x}, \ y(0) = 2 \). We substitute to verify:
+\begin{align*}
+   \ddx{}(Ce^{-x}) + Ce^{-x} &= -Ce^{-x} + Ce^{-x} \\
+   &= 0
+\end{align*}
+Next, since \( y(0) = 2 \), we have
+\begin{align*}
+    2 &= Ce^{-0} \\
+    &= C
+\end{align*}
+so \( C = 2 \).
+\subsection*{ 19)}
+\( y' = y + 1; \ y(x) = Ce^x -1, \ y(0) = 5\). We substitute to verify:
+\begin{align*}
+   \ddx{}(Ce^x -1) &= Ce^x -1 + 1 \\
+   Ce^x &= Ce^{x}
+\end{align*}
+Since \( y(0) = 5 \), we can just plug it in to find
+\begin{align*}
+    5 &= Ce^{0} - 1 \\
+    &= C - 1 \\
+    C &= 6
+\end{align*}
+\subsection*{ 37)}
+\( y'' = 0 \). the solutions have solutions of the form \( ax + b \) 
+\begin{align*}
+    \frac{d^2}{dx^2}(ax + b) = \ddx{}(a) = 0
+\end{align*}
+\subsection*{ 39)}
+\( xy' + y = 3x^2 \). \( y = x^2 \) should work
+\begin{align*}
+    x\left(\ddx{}(x^2)\right) + x^2 &= x(2x) + x^2 \\
+    &= 2x^2 + x^2 \\
+    &= 3x^2
+\end{align*}
+\subsection*{ 41)}
+\( y' + y = e^x \) has the obvious solution of \( y = \frac{1}{2}e^x \) since \( y' = y \) in this case, yielding \( 2y = e^x \), which is clearly satisfied by the chosen function
+\section*{Chapter 1.2}  
+\subsection*{ 1)} 
+\( \ddx{y} = 2x + 1; \ y(0) = 3 \). We can just integrate both sides to get \( y = x^2 + x + C \). Using the initial condition we get \( 3 = C \) so our particular solution is \( y(x) = x^2 + x + 3 \)
+\subsection*{ 3)} 
+\( \ddx{y} = \sqrt{x};\  y(4) = 0 \). We can again integrate to get \( y = \frac{2}{3}x^{\frac{3}{2}} + C \). Using \( y(4) = 0 \) we get\( 0 = \frac{2}{3}(4)^\frac{3}{2} + C = \frac{2}{3} (2^3) + C = \frac{16}{3} + C \) so \( C = \frac{-16}{3} \) so our particular soluion is \( y(x) = \frac{2}{3}x^{\frac{3}{2}} - \frac{16}{3}\)
+\subsection*{ 5)} 
+\( \ddx{y} = \frac{1}{\sqrt{x + 2}}; \ y(2) = -1 \). We can integrate both sides (with a simple U sub) as follows
+\begin{align*}
+    \int dy  &= \int \frac{1}{\sqrt{x + 2}} \, dx \\
+    &= \int \frac{1}{\sqrt{u}} \, du &&u = x + 2 \\
+    &= 2\sqrt{u} + C \\
+    y &= 2\sqrt{x + 2} + C
+\end{align*} Using \( y(2) = -1 \) we get 
+\( -1 = 2\sqrt{2 + 2} + C = 2(2) + C = 4 + C \) so \( C = -5 \). Thus our particular solution is \( y(x) = 2\sqrt{x + 2} - 5 \)
+\subsection*{ 7)} 
+\( \ddx{y} = \frac{10}{x^2 + 1}; y(0) = 0 \). We simply integrate to find 
+\begin{align*}
+    y &= \int \frac{10}{x^2 + 1} \, dx \\
+    &= 10 \int \frac{1}{x^2 + 1} \, dx \\
+    &= 10\arctan(x) + C,
+    0 &= 10\arctan(0) + C \\
+    &= C
+\end{align*}
+So our final function is \( y(x) = 10\arctan(x) \)
+\subsection*{ 9)} 
+\( \ddx{y} = \frac{1}{\sqrt{1-x^2}}; y(0) = 0 \). Integrating yields
+\begin{align*}
+    y &= \int  \frac{1}{\sqrt{1-x^2}} \, dx \\
+    &= \arcsin(x) + C, \\
+    0 &= \arcsin(0) + C \\
+    &= C
+\end{align*}
+So our final equation is \( y(x) = \arcsin(x) \)
+\subsection*{ 15)}
+\( a(t) = 4(t + 3)^2; \ v_0 = -1, \ x_0 = 1\)
+Integrating both sides gives 
+\begin{align*}
+    \int a(t) \, dt &= \int 4(t + 3)^2 \, dt \\
+    v(t)  &= \frac{4}{3}(t + 3)^3 + C &&\text{via a u sub of } u = t + 3
+\end{align*}
+using \( v_0 = -1 \) we get \( -1 = \frac{4}{3}(3)^3 + C = 4(9) + C = 36 + C \) so \( C = -37 \). We can integrate again to get 
+\begin{align*}
+    \int v(t) \, dt &= \int \frac{4}{3}(t + 3)^3 - 37 \, dt \\
+    x(t)  &= \frac{1}{3}(t + 3)^4 - 37t + D
+\end{align*}
+Using \( x_0 = 1 \) we get \( 1 = \frac{1}{3}(3)^4 + D = 3^3 + D = 27 + D \) so \( D = -26 \). Our position function is thus \( x(t) =  \frac{1}{3}(t + 3)^4 - 37t - 26\)
+\subsection*{ 27)}
+A ball is thrown straight downward from the top of a tall building. The initial speed of the ball is \( 10\unit{m/s} \). It strikes the ground with a speed of \( 60\unit{m/s}\). How tall is the building?\\
+We can start by writing the differential equation 
+\( a(t) = -9.8\unit{m/s^2}\). We can integrate to get the velocity is 
+\( v(t) = -9.8t \, \unit{m/s}  + C\unit{m/s}\). We know the initial velocity at \( t = 0 \) is \( -10\unit{m/s} \) (I am using negative because it is thrown down, if that is not what the problem meant I apologize) so \( -10\unit{m/s} = 0(-9.8)\unit{m/s} + C\unit{m/s} \), meaning that our velocity can be expressed as \( v(t) = -9.8t \, \unit{m/s}  + 10\unit{m/s}\). We know the ball hits the ground with velocity of \( -60\unit{m/s} \), so we can simply solve for \( t \). We get
+\begin{align*}
+    -60 &=  -9.8t - 10 \\
+    -70 &=  -9.8t\\
+    \frac{70}{9.8} &= t \\
+\end{align*}
+We can then integrate again to get a position function. This is simply
+\( x(t) = -4.9t^2 + 10t + D \). We know that \( x\left(\frac{70}{9.8}\right) = 0 \), so we can solve to get \( 0 = -4.9(\frac{70}{9.8})^2 + 10\frac{70}{9.8} + D \) which simplifies to \( 0 = -\frac{1250}{7} + D\), meaning \( D = \frac{1250}{7} \). Thus our final position function is \( x(t) = -4.9t^2 + 10t + \frac{1250}{7}\). The building's height is simply the position of the ball at \( t = 0 \), which is \( \frac{1250}{7} \), or approximately 178.571\,m
+\subsection*{ 29)}   
+A diesel car gradually speeds up so that for the first 10s its acceleration is given by \[ \frac{dv}{dt} = (0.12)t^2 + (0.6)t \]If the car starts from rest \( (x_0 = 0, \ v_0 = 0) \),find the distance it has traveled at the end of the first 10s and its velocity at that time. \\
+We can find its velocity by integrating, giving 
+\( v(t) = (0.04)t^3 + (0.3)t^2 + C \). Since \( v_0 = 0 \), \( C = 0 \). We just get \( v(t) = (0.04)t^3 + (0.3)t^2 \). We can integrate again to get the position function \( x(t) = (0.01)t^4 + (0.1) t^3 + D\). Again using \( x_0 = 0 \), we get \( x(t) = (0.01)t^4 + (0.1) t^3 \). Using \( t = 10 \), we get the position is \( 0.01(10^4) + 0.1(10^3) = 100 + 100 = 200 \) and \( v(10) = 0.04(1000) + 0.3(100) = 40 + 30 = 70\). Since we are using \( \unit{fps} \) for some reason, that is \( 200\, \unit{ft} \) and \( 70\, \unit{ft/s} \)
+\section*{Chapter 1.4}  
+\subsection*{ 1)} 
+\( \ddx{y} + 2xy = 0\) can be rearranged into \( \ddx{y} = -2xy \) which can be solved via seperation of variables, as follows:
+\begin{align*}
+    \int \frac{1}{y} \, dy &= \int -2x \, dx \\
+    \ln(y) + C &= -x^2 + C \\
+    y &= \pm e^{-x^2 + C} \\
+    &= \pm e^{-x^2}e^{C} \\
+    &= Ae^{-x^2}, \ A \in \R - \set{0}
+\end{align*}
+\subsection*{ 3)} 
+\( \ddx{y} = y\sin x\) can be solved by parts as follows: 
+\begin{align*}
+    \int \frac{1}{y} \, dy &= \int \sin x \, dx \\
+    \ln(y) + C &= -\cos x + C \\
+    y &= \pm e^{-cos (x) + C} \\
+    &= Ae^{-cos (x)}, \ A \in \R - \set{0}
+\end{align*} 
+\subsection*{ 5)} 
+\( 2\sqrt{x}\ddx{y} = \sqrt{1 - y^2} \). We can rearrange to get \(   \frac{dy}{\sqrt{1 - y^2}} = \frac{dx}{2\sqrt{x}}\). We integrate both sides to get 
+\begin{align*}
+    \int \frac{dy}{\sqrt{1 - y^2}} &= \int \frac{dx}{2\sqrt{x}} \\
+    \sin^{-1}(y) &= \sqrt{x} + C \\
+    y &= \sin(\sqrt{x} + C)
+\end{align*}
+\subsection*{ 9)} 
+\( (1-x^2)\ddx{y} = 2y \). We can rearrange to get \( \frac{dy}{2y} = \frac{dx}{1-x^2} \). We can integrate both sides to get 
+\begin{align*}
+   \int \frac{dy}{2y} &= \int \frac{dx}{1-x^2} \\
+   \frac{1}{2} \ln(y) + C &= -\int \frac{dx}{x^2 - 1} \\
+   \left(\frac{1}{2} \ln(y) + C\right) \sum_{n=1}^\infty \frac{1}{2^n} &= -\int \frac{dx}{(x + 1)(x-1)} \\
+  \left(\left(\frac{1}{2} \ln(y) + C\right) \sum_{n=1}^\infty \frac{1}{2^n}\right)^{e^{i\pi} + 2} &= -\int \frac{1}{2(x - 1)} - \frac{1}{2(x + 1)}\, dx \\
+  \left(\left(\frac{1}{2} \ln(y) + C\right) \sum_{n=1}^\infty \frac{1}{2^n}\right)^{e^{i\pi} + 2} \cdot   F(\pi_1(s^2))&= \frac{\ln(x + 1)}{2} - \frac{\ln(x - 1)}{2} + C
+\end{align*}
+Where \( F \) is forgetful functor from  \(\mathsf{Grp} \) to \(  \mathsf{Set} \). This of course simplifies to \( \frac{1}{2} \ln(y) = \frac{\ln(x + 1)}{2} - \frac{\ln(x - 1)}{2} + C\). This simplifies further to \( \ln(y) = \ln(x + 1) - \ln(x - 1) + C \). We can exponentiate both sides to get \( e^{\ln(y)} = e^{\ln(x + 1) - \ln(x - 1) + C} = \frac{e^{\ln(x + 1)}}{e^{\ln(x - 1)}}e^C\). This again simplifies to \( y = \frac{C(x + 1)}{(x-1)}\). 
+\subsection*{ 13)}
+\( y^3 \ddx{y} = (y^4 + 1)\cos(x) \). We can `rearrange' this to be 
+\( \frac{y^3}{y^4 + 1} dy = \cos(x) dx \). We can then integrate to get
+\begin{align*}
+    \int \frac{y^3}{y^4 + 1} \, dy &= \int \cos(x) \, dx \\
+    \int \frac{1}{4u} \, du &= \sin(x) + C &&\text{where } u = y^4 + 1 \\
+    \frac{1}{4} \ln(u) + C &= \sin(x) + C \\
+    \frac{1}{4} \ln(y^4 + 1) &= \sin(x) + C \\
+    y^4 &= e^{4\sin(x) + C} - 1 \\
+    y^4 &= Ae^{4\sin(x)}, \ A \in \R_{>0}
+\end{align*}
+\subsection*{ 17)}
+\( y' = 1 + x + y + xy \). We can factor the right hand side to get \( y' = (x + 1)(y + 1) \). We can then solve this by seperation of variables to get 
+\begin{align*}
+    \int \frac{dy}{y + 1} &= \int x + 1 \, dx \\
+    \ln|y + 1| &= \frac{x^2}{2} + x + C \\
+    y + 1&= \pm e^{\frac{x^2}{2} + x + C} \\
+    y &= \pm e^{\frac{x^2}{2} + x + C} - 1
+\end{align*}
+\subsection*{ 19)}
+\( \ddx{y} = ye^{x}, \ y(0) = 2e \). 
+\begin{align*}
+    \int \frac{dy}{y} \, dx &= \int e^x \, dx \\
+    \ln(y) &= e^x + C \\
+    y &= Ce^{e^x}
+\end{align*}
+Using \( y(0) = 2e \) we get
+\begin{align*}
+    2e &= Ce^{e^0} \\
+    2e &= Ce^{1} \\
+    2 &= C
+\end{align*}
+So the particular solution is 
+\( y(x) = 2e^{e^x}\)
+\subsection*{ 21)}
+\( 2y \ddx{y} = \frac{x}{\sqrt{x^2 - 16}}, \ y(5) = 2 \). 
+\begin{align*}
+    \int 2y \, dy &= \int \frac{x}{\sqrt{x^2 - 16}} \, dx \\
+    y^2 + C &= \int \frac{1}{2\sqrt{u}} \, du &&u = x^2 - 16 \\
+    y^2 + C &= \sqrt{u}
+    y^2  &= \sqrt{x^2 - 16} + C
+    4 &= \sqrt{25 - 16} + C \\
+    4 &= 3 + C \\
+    C &= 1
+\end{align*}
+\[ y^2 = \sqrt{x^2 - 16} + 1 \]
+\subsection*{ 43)}
+A pitcher of buttermilk initially at \( 25^\circ C \) is to be cooled by setting it on the front porch, where the temperature is \(0^\circ C \). Suppose that the temperature of the buttermilk has dropped to \( 15^\circ C \) after 20 min. When will it be at \( 5^\circ C \)? \\
+We start with the differential equation 
+\[ \frac{dT}{dt} = k(A -T) \]
+where \( T(t) \) is the temperature at any given time and \( A \) is the ambient temperature (\( 0^\circ C \)). Thus we can solve this differential equation as follows
+\begin{align*}
+    \frac{dT}{dt} &= k(0 -T) \\
+    \frac{dT}{-T} &= k \, dt \\
+    \int  \frac{dT}{-T} &= \int k \, dt \\
+    -\ln(T) &= kt + C \\
+    T(t) &= Be^{-kt}, \\
+    25 &= Be^{-k(0)} \\
+    25 &= B, \\
+    T(t) &= 25e^{-kt} \\
+    15 &= 25e^{-k(20)} \\
+    \ln\left(\frac{3}{5}\right) &= -20k \\
+    k &= -\frac{\ln\left(\frac{3}{5}\right)}{20} \approx 0.0255
+\end{align*}
+So our final differential equation is (approxiamtely) \( T(t) = 25e^{-0.0255t} \). Plugging in \( T(t) = 5 \) we get
+\begin{align*}
+    5 &= 25e^{-0.0255t} \\
+    \frac{1}{5} &= e^{-0.0255t} \\
+    \ln\left(\frac{1}{5}\right) &= -0.0255t \\
+    \frac{\ln\left(\frac{1}{5}\right)}{-0.0255} &= t \approx 63.12 \\
+\end{align*}
+So the buttermilk will be at \( 5^\circ C \) at approximately 63.12 minutes.
+\subsection*{ 49)}    
+A cake is removed from an oven at \( 210^\circ F \) and left to cool at room temperature, which is \( 70^\circ F \). After 30 min the temperature of the cake is \( 140^\circ F \). When will it be \( 100^\circ F \)? \\
+We can do the same process as for \( 43 \). We note that \( A = 70 \) and \( T_0 = 210 \). 
+\begin{align*}
+    \int  \frac{dT}{70-T} &= \int k \, dt \\
+    -\int  \frac{dT}{T - 70} &= kt + C \\
+    -\ln(T - 70) &= kt + C \\
+    T &= Be^{-kt} + 70, \\
+    210 &= Be^{0} + 70 \\
+    140 &= B, \\
+    140 &= 140e^{-k(30)} + 70 \\
+    \frac{1}{2} &= e^{-k(30)} \\
+    \ln\left( \frac{1}{2}\right) &= k(-30) \\
+    -\frac{\ln\left( \frac{1}{2}\right)}{30} &= k \approx 0.0231, \\
+    100 &= 140e^{-0.0231t} + 70 \\
+    30 &= 140e^{-0.0231t} \\
+    \frac{3}{14} &= e^{-0.0231t} \\
+    \ln\left(\frac{3}{14}\right) &= -0.0231t \\
+    -\frac{\ln\left(\frac{3}{14}\right)}{0.0231} &= t \approx 66.69
+\end{align*}
+So the cake will be at \( 100^\circ F \) at approximately 66.69 minutes.
+\section*{Chapter 1.5}  
+\subsection*{ 1)} 
+\( y' + y = 2 \). We can identify that this can be written as \( y' + P(x)y = Q(x) \) with \( P(x) = 1 \) and \( Q(x) = 2 \). Then we can find \( \rho(x) = e^{\int P(x) \, dx} = e^{\int 1 \, dx} = e^x \). We then can multiply both sides by \( \rho \) and rewrite as
+\( \frac{\partial}{\partial x}(e^xy(x)) = 2e^x \). Integrating both sides gives \( e^xy(x) + C = 2e^x \) meaning \( y = 2 + Ce^{-x} \) is the general solution. Using the initial condition of \( y(0) = 0 \), we get \( 0 = 2 + C \) meaning \( C = -2 \). So the particular solution is \( y(x) = 2 - 2e^{-x} \)
+\subsection*{ 3)} 
+\( y' + 3y = 2xe^{-3x} \) We can write this as \( y' + P(x)y = Q(x) \) with \( P(x) = 3 \) and \( Q(x) = 2xe^{-3x}\).
+Then we can find \( \rho(x) = e^{\int P(x) \, dx} = e^{\int 3 \, dx} = e^{3x} \). We then can multiply both sides by \( \rho \) and rewrite as
+\( \frac{\partial}{\partial x}(e^{3x}y(x)) = e^{3x}2xe^{-3x} = 2xe^{0} = 2x \). Integrating both sides yields \( e^{3x}y + C = x^2 \). Solving for \( y \) we get \( y(x) = (x^2 + C)e^{-3x}\).
+\subsection*{ 5)}
+we have \( xy' + 2y = 3x, \ y(1)= 5 \). We can rewrite this as \( y' + \frac{2y}{x} = 3 \) assuming \( x \neq 0 \). We can write this as \( y' + P(x)y = Q(x) \) with \( P(x) = \frac{2}{x} \) and \( Q(x) = 3\). Then we can find \( \rho(x) = e^{\int P(x) \, dx} = e^{\int \frac{2}{x} \, dx} = e^{2\ln(x)}  = (e^{\ln(x)})^2 = x^2\). Where we assume \( x > 0 \) We then can multiply both sides by \( \rho \) and rewrite as \( \frac{\partial}{\partial x}(x^2y(x)) = 3x^2\). Integrating both sides yields \( x^2y(x) + C = x^3 \). Solving for \( y \) gives \( y(x) = x + \frac{C}{x^2}\). Using the initial condition, we get \( 5 = 1 + \frac{C}{1^2} = 1 + C \) so \( C = 4 \). Our particular solution is \( y(x) = x + \frac{4}{x^2} \).
+\subsection*{ 11)} 
+\( xy' + y = 3xy, \ y(1) = 0 \). We can rearrange to get \( xy' = (3x - 1)y\) Then \( \frac{dy}{y} = \frac{3x - 1}{x} \, dx \). We can integrate both sides to get \( \ln|y| = 3x- \ln|x| + C\) so \( y = A\frac{e^{3x}}{x} \). We then have \( 0 = A\frac{e^{0}}{1}  = A\) so the particular solution is just \[ y(x) = 0 \]
+\subsection*{ 13)} 
+\( y' + y = e^x, \ y(0) = 1 \). We can write this as \( y' + P(x)y = Q(x) \) with \( P(x) = 1\) and \( Q(x) = e^x \).  Then we can find \( \rho(x) = e^{\int P(x) \, dx} = e^{\int 1 \, dx} = e^{x} \). We then can multiply both sides by \( \rho \) and rewrite as \( \frac{\partial}{\partial x}(e^xy(x)) = (e^x)^2\). Integrating both sides yields \( e^xy(x) = \frac{1}{2}(e^2x) + C\). We can simplify to \( y(x) = \frac{1}{2}e^x + Ce^{-x}\). using \( y(0) = 1 \) we get \( 1 = \frac{1}{2} + C, \ C = \frac{1}{2} \). This simplifies to the particular solution of \( y(x) = \frac{1}{2}e^x + \frac{1}{2}e^{-x} = \frac{e^x + e^{-x}}{2} \)
+\subsection*{ 15)} 
+\( y' + 2xy = x, \ y(0) = -2\). We have \( \rho(x) = \exp\left(\int 2x \, dx\right) = e^{x^2} \). We can write this as \( \frac{\partial}{\partial x}(e^{x^2}y(x)) = x(e^{x^2})\). Integrating both sides gives
+\begin{align*}
+    e^{x^2}y(x) + C &= \int x(e^{x^2}) \, dx \\
+    e^{x^2}y(x) + C &= \int \frac{e^{u}}{2} \, dx &&\text{Using } u = x^2, \ dx = \frac{du}{2x}\\
+    e^{x^2}y(x)  &= \frac{e^{u}}{2} + C \\
+    e^{x^2}y(x)  &= \frac{e^{x^2}}{2} + C \\
+    y(x)  &= \frac{1}{2} + \frac{C}{e^{x^2}}, \\
+    -2 &= \frac{1}{2} + C \\
+    C &= -\frac{5}{2}
+\end{align*}
+so our general solution is particular solution is \( y(x)  = \frac{1}{2} + \frac{C}{e^{x^2}} \) and our particular solution is \( y(x)  = \frac{1}{2} - \frac{5     }{2e^{x^2}} \)
+\subsection*{ 19)}
+\( y' + \cot(x)y = \cos(x) \). We can write this as \( y' + P(x)y = Q(x) \) with \( P(x) = \cot(x) \) and \( Q(x) = \cos(x) \).  Then we can find  
+\begin{align*}
+    \rho(x) &= e^{\int P(x) \, dx} \\
+    &= e^{\int \cot x\, dx} \\
+    &=  e^{\int \frac{\cos}{\sin} \, dx}
+    &= e^{\int \frac{1}{u} \, du} &\text{With } u = \sin(x), \ dx = \frac{du}{\cos(x)} \\
+    &= e^{\ln(u)} \\
+    &= e^{\ln(\sin(x))} \\
+    &= \sin(x), \ x \in \setbuilder{(0,\pi) + 2k\pi}{k \in \Z}
+\end{align*}
+We then can multiply both sides by \( \rho \) and rewrite as \( \frac{\partial}{\partial x}(\sin(x)y(x)) = \sin(x)\cos(x)\). Integrating both sides we get \( \sin(x)y(x) + C = \int \sin(x)\cos(x) \, dx =  \int -u \, du = -\frac{u^2}{2} = -\frac{\cos(x)^2}{2}\). Solving for \( y \) we get \( y(x) = \frac{C}{\sin(x)} - \frac{\cos(x)^2}{2\sin(x)} = \frac{C}{\sin(x)} - \frac{\cot(x)\cos(x)}{2} \)
+\subsection*{ 33)}
+A tank contains 1000 liters(L)of a solution consisting of 100kg of salt dissolved in water. Pure water is pumped into the tank at the rate of 5L/s, and the mixture—kept uniform by stirring—is pumped out at the same rate. How long will it be until only 10kg of salt remains in the tank? \\
+Using the differential equation given by the textbook for mixture flow, that is
+\[ \frac{dx}{dt} = r_ic_i - \frac{r_0}{V}x \]
+We can fill in some constants. We have \( V_0 = 1000 (\unit{L}) \), \( r_i = r_o = 5 (\unit{L/S}) \), \( c_i = 0 \), and \( x_0 = 100(\unit{kg}) \). Since we're pumping in at the same rate as we're pumping out, \( V \) is actually constant (\( V(t) = V_0 + (r_i - r_o)t = v_0 + 0t = V_0 \)). This means this simplifies to 
+\[ \frac{dx}{dt} = - \frac{5}{1000}x = -\frac{1}{200}x \]
+This is a simple seperable differential equation and can be written
+\begin{align*}
+    \frac{200}{x} \, dx  &= -1 \, dt \\
+    \int  \frac{200}{x} \, dx  &= \int -1 \, dt \\
+    200\ln(x) &= -1t + C \\
+    \ln(x) &= -\frac{t}{200} + C \\
+    x &= Be^{-\frac{t}{200}}
+\end{align*}
+we also know that \( x_0 = 100 \) so \( B = 100 \). To find when \( x = 10 \), we can just solve 
+\begin{align*}
+    10 &= 100e^{-\frac{t}{200}} \\
+    \frac{10}{100} &= e^{-\frac{t}{200}} \\
+    \ln\left(\frac{10}{100}\right)&= -\frac{t}{200} \\
+    t &= -200\ln\left(\frac{10}{100}\right) \approx 460.517 \, \unit{s} = 7 \, \unit{m} \, 40.517 \, \unit{s}
+\end{align*}
+\subsection*{ 37)}
+A 400-gal tank initially contains 100gal of brine containing 50 lb of salt. Brine containing 1lb of salt per gallon enters the tank at the rate of 5gal/s, and the well-mixed brine in the tank flows out at the rate of 3gal/s. How much salt will the tank contain when it is full of brine? \\
+We can again use the same basic equation as for \( 33 \), which is 
+\[ \frac{dx}{dt} = r_ic_i - \frac{r_0}{V}x \]
+Here \( V_0 = 100 \), \( x_0 = 50 \), \( r_i = 5 \), \( c_i = 1 \), \( r_o = 3 \), and \( V = V_0 + (r_i - r_o)t \). We can rewrite then as \[ \frac{dx}{dt} = 5 - \frac{3}{100 + 2t}x \]
+This is a linear differential equation:
+\begin{align*}
+    \frac{dx}{dt} &= 5 - \frac{3}{100 + 2t}x \\
+    \frac{dx}{dt} + \frac{3}{100 + 2t}x &= 5\\
+\end{align*}
+This is of the form \( \dot{x} + px = q \) so we can solve the same way as previous problems from this section. we find \( \rho(x) = e^{\int P(x) \, dt} = e^{\int \frac{3}{100 + 2t} \, dt} = e^{\frac{3}{2}\ln(50 + t)} = (e^{\ln(50 + t)})^{\frac{3}{2}} = (50 + t)^{\frac{3}{2}}\). We can then do the multiplying and rewriting to get \begin{align*}
+     \frac{\partial}{\partial t}\left[(50 + t)^{\frac{3}{2}}x(t)\right] &= 5(50 + t)^{\frac{3}{2}} \\
+     \int \frac{\partial}{\partial t}\left[(50 + t)^{\frac{3}{2}}x(t)\right] \, dt &= \int 5(50 + t)^{\frac{3}{2}} \, dt \\
+     (50 + t)^{\frac{3}{2}}x(t) &= 5\int (50 + t)^{\frac{3}{2}} \, dt \\
+     (50 + t)^{\frac{3}{2}}x(t) &= 5\left(\frac{2}{5}(50 + t)^{\frac{5}{2}}+ C\right) \\
+     (50 + t)^{\frac{3}{2}}x(t) &= 2(50 + t)^{\frac{5}{2}} + C \\
+     x(t) &= 2\frac{(50 + t)^{\frac{5}{2}}}{(50 + t)^{\frac{3}{2}}} + \frac{C}{(50 + t)^{\frac{3}{2}}} \\
+     x(t) &= 100 + 2t + \frac{C}{(50 + t)^{\frac{3}{2}}}
+\end{align*}
+At \( t_0, x = 50 \), so 
+\begin{align*}
+    50 &= 100 + \frac{C}{(50)^{\frac{3}{2}}} \\
+    -50(50)^{\frac{3}{2}} &= C \\
+    C &= -50^{\frac{5}{2}}
+\end{align*}
+Then we wish to find when the tank is full, which will be when \( V = 400 \). the formula for \( V \) is quite simple, so we can simply solve
+\begin{align*}
+    400 &= 100 + 2t \\
+    300 &= 2t \\
+    t &= 150
+\end{align*}
+Finally we can solve for \( x(t) \) when \( t = 150 \), which is
+\begin{align*}
+    x(t) &= 100 + 2t + \frac{-50^{\frac{5}{2}}}{(50 + t)^{\frac{3}{2}}} \\
+    x(150) &= 100 + 2(150) + \frac{-50^{\frac{5}{2}}}{(50 + 150)^{\frac{3}{2}}} \\
+&= 393.75 \, \unit{lb} &&\begin{matrix}\text{via the magical} \\ \text{power of calculator}\end{matrix}
+\end{align*}
+\section*{Chapter 2.1}  
+\subsection*{1)} 
+\( \frac{dx}{dt} = x - x^2, \ x(0) = 2 \). We can solve this easily, as follows:
+\begin{align*}
+    \frac{dx}{x - x^2} &= 1 \, dt \\
+    \int \frac{dx}{x - x^2} &= \int 1 \, dt \\
+    \int \frac{dx}{x(1-x)} &= t + C, \\
+    \frac{1}{x(1-x)} &= \frac{A}{x} + \frac{B}{1-x} \\
+    \implies A(1-x) + Bx &= 1 \\
+    A - Ax + Bx &= 1 \\
+    \implies Bx - Ax &= 0 \\
+    B &= A \\
+    A &= 1,
+\end{align*}
+\begin{align*}
+    \frac{1}{x(1-x)} &= \frac{1}{x} + \frac{1}{1-x} \\
+    \int \frac{1}{x} + \frac{1}{1-x} \, dx &= t + C, \\
+    \ln (x) + C - \int \frac{1}{x - 1} \, dx &= t + C, \\
+    \ln (x) + C - \ln(x - 1) \, dx &= t + C, \\
+    \ln \left(\frac{x}{x - 1} \right) \, dx &= t + C, \\
+    \frac{x}{x - 1} &= Be^t \\
+    \frac{x - 1}{x} &= Be^{-t} \\
+    1 - \frac{1}{x} &= Be^{-t} \\
+    \frac{1}{x} &= 1 - Be^{-t} \\
+    x &= \frac{1}{1 - Be^{-t}}.
+\end{align*}
+Using \( x(0) = 2 \) we get
+\begin{align*}
+    2 &= \frac{1}{1 - Be^{0}} \\
+    2 &= \frac{1}{1 - B} \\
+    2(1-B) &= 1\\
+    B &=  \frac{1}{2}
+\end{align*}
+So our particular solution is 
+\[ x = \frac{1}{1 - \frac{1}{2}e^{-t}} = \frac{2}{2 - e^{-t}} \]
+\subsection*{ 5)}
+\( \frac{dx}{dt} = 3x(5 - x), \ x(0) = 8 \). We can preemptively perform partial fraction decomp to get \( \frac{1}{3x(5 - x)} = \frac{1}{15x} + \frac{1}{15(5 - x)} \). We then have
+\begin{align*}
+    \frac{dx}{dt} &= 3x(5 - x) \\
+    \frac{dx}{3x(5 - x)} &= dt \\
+    \int  \frac{dx}{3x(5 - x)} &= \int dt \\
+    \int  \frac{1}{15x} + \frac{1}{15(5 - x)}  \, dx &= t + C \\
+    \frac{1}{15}\int  \frac{1}{x} \, dx - \frac{1}{15}\int \frac{1}{x - 5}  \, dx &= t + C \\
+    \frac{1}{15}\ln(x) - \frac{1}{15}\ln(x -5 ) &= t + C \\
+    \frac{1}{15}\ln\left(\frac{x}{x - 5}\right) &= t + C \\
+    \frac{x}{x - 5} &= Be^{15t} \\
+    \frac{x - 5}{x} &= Be^{-15t} \\
+    1 - \frac{5}{x} &= Be^{-15t} \\
+    x &= \frac{5}{1 - Be^{-15t}}, \\
+    8 &= \frac{5}{1 - B} \\
+    8 - 8B &= 5 \\
+    B &= \frac{3}{8}
+\end{align*}
+So our particular solution is 
+\[  x(t) = \frac{7}{1 - \frac{3}{8}e^{-15t}} = \frac{48}{8 - 3e^{-15t}} \]
+\subsection*{ 7)} 
+\( \frac{dx}{dt} = 4x(7 - x), \ x(0) = 11 \). We can do partial frac decomp to get \( \frac{1}{4x(7 - x)} = \frac{1}{28x} + \frac{1}{28(5 - x)} \). We solve it the same way as \( (5) \), getting 
+\begin{align*}
+    \frac{dx}{dt} &= 4x(7 - x) \\
+    \int \frac{1}{28x} + \frac{1}{28(7 - x)}  \, dx &= t + C \\
+    \frac{1}{28}\bigg[\ln(x) - \ln(x-7)\bigg] &= t + C \\
+    \frac{1}{28}\ln\left(\frac{x}{x - 7}\right) &= t + C \\
+    \frac{x}{x - 7} &= Be^{28t} \\
+    1 - \frac{7}{x} &= Be^{-28t} \\
+    x &= \frac{7}{1 - Be^{-15t}}, \\
+    11 &= \frac{7}{1 - B} \\
+    11 - 11B &= 7 \\
+    B &= \frac{4}{11}
+\end{align*}
+So our particular solution is 
+\[  x(t) = \frac{7}{1 - \frac{4}{11}e^{-28t}} = \frac{77}{11 - 4e^{-28t}} \]
+\subsection*{ 9)}
+The time rate of change of a rabbit population \( P \) is proportional to the square root of \( P \) . At time \( t = 0 \) (months) the population numbers 100 rabbits and is increasing at the rate of 20 rabbits per month. How many rabbits will there be one year later? \\
+We can write a differential equation based off the question, as follows: \\
+\( \frac{dP}{dt} = k\sqrt{P} \). We know that at \( t = 0 \), \( P = 100 \) and \( \frac{dP}{dt} = 20 \), so \( 20 = k\sqrt{100} = 10k \) so \( k = 2 \). Thus our differential equation is \( \frac{dP}{dt} = 2\sqrt{P} \). We can solve this differential equation by seperation of variables as follows:
+\begin{align*}
+    \frac{dP}{2\sqrt{P}} &= 1 \, dt \\
+    \int  \frac{dP}{2\sqrt{P}} &= \int 1 \, dt \\
+    P^{\frac{1}{2}} &= t + C \\
+    P = (t + C)^2 = t^2 + 2Ct + C^2
+\end{align*}
+We know that at \( t = 0 \), \( P = 100 \) so \( 100 = C^2 \), \( C = 10 \) so our particular solution is
+\[ P(t) = t^2 + 20t + 100 \] 
+We can plug in \( t = 12 \) (for one year/12 months) and get
+\[ P(12) = 12^2 +  20(12) + 100 = 484\]
+\subsection*{ 21)} 
+Suppose that the population \( P(t) \) of a country satisﬁes the differential equation \( \frac{dP}{dt} = kP(200 - P) \) with \( k \) constant. Its population in 1960 was 100 million and was then growing at the rate of 1 million per year. Predict this country's population for the year 2020. We will let \( t \) be measured in years since \( 1960 \) (so \( t = 0  \) means 1960). We know that at \( t = 0 \), we have 
+\[ 1 = k \cdot 100(200 - 100) = k \cdot 10000\]
+so \( k = \frac{1}{10000} \)
+Thus we need to solve the differential equation \[  \frac{dP}{dt} = \frac{P(200 - P)}{10000} \]
+\begin{align*}
+    10000\frac{dP}{P(200 - P)} = 1 \, dt \\
+    10000\int \frac{dP}{P(200 - P)} = \int 1 \, dt \\
+    10000\int \frac{1}{200}\left(\frac{1}{P} + \frac{1}{200 - P}\right) = t + C \\
+    50 \left[ \int \frac{1}{P} \, dx + \int \frac{1}{200 - P} \, dx \right] &= t + C \\
+    50 \left[\ln(P) - \ln(P- 200)\right] &= t + C \\
+    \ln\left(\frac{p}{p-200}\right) &= \frac{t}{50} + C \\
+    \frac{p}{p-200} &= Ce^{\frac{t}{50}} \\
+    1 - \frac{200}{P} &= Ce^{-\frac{t}{50}}  \\
+    \frac{200}{P} &= 1 - Ce^{-\frac{t}{50}}  \\
+    P &= \frac{200}{1 - Ce^{-\frac{t}{50}}} = \frac{200Ce^{\frac{t}{50}}}{Ce^{\frac{t}{50}} + C}
+\end{align*}
+When \( t = 0 \) \( P = 100 \) so we have \( 100 =  \frac{200}{C + 1} \) so \( C = 1 \). Our particular solution is \( P(x) = \frac{200 e^{t/50}}{1 + e^{t/50}} \). Thus in 2020 (t = 60) we have 
+\[ P(60) = \frac{200 e^{60/50}}{1 + e^{60/50}} \approx 153.7\]
+where we are measuring in the millions, so about 153.7 million people
+\section*{Chapter 2.2}  
+\subsection*{1)} 
+\( \frac{dx}{dt} = x - 4 \). This has a critical point of \( x = 4 \). Below \( x = 4 \) we have \( x' < 0 \) and above we have \( x' > 0 \), meaning this is an unstable critical value.
+\usetikzlibrary {arrows.meta}
+\begin{image}
+    \[ \begin{tikzpicture}
+        \draw (0,0) -- (5,0);
+        \draw (1,.25) node[above] {x' < 0} (4,.25) node[above] {x' > 0};
+        \draw (2.5,0.25) -- (2.5,-0.25) node[below] {\( \begin{matrix} x = 4 \\ \text{unstable} \end{matrix} \)};
+        \draw [cyan, -{Latex}, line width = 2] (2.5,0) --  (1.5,0);
+        \draw [cyan, -{Latex}, line width = 2]  (2.5,0)-- (3.5,0);
+    \end{tikzpicture} \]
+\end{image}
+We can then solve this differential equation. We get \( \int \frac{dx}{x - 4} = \int 1 \, dy \) which gives \( \ln(x - 4) = t + C \), or \( x = Be^{t} + 4 \). We can graph these curves for some values of \( B \) as follows (graphs have been scaled by 0.02 for clarity)
+\begin{image}
+    \[ \begin{tikzpicture}
+      \draw[very thin,color=gray] (-2.1,-.1) grid (3.9,6.9);
+      \draw[->] (-2.2,0) -- (4.2,0) node[right] {$t$};
+      \draw[->] (0,-.2) -- (0,7.2) node[above] {$x(t)$};
+      \foreach \r in {-3,...,3}
+      \draw[domain=-2.2:4, ->]    plot (\x,{\r*0.02*exp(\x) + 4})  node[right] {$f(x) = \r e^{t} + 4$};
+    \end{tikzpicture} \]
+\end{image}
+\subsection*{ 7)} 
+\( \frac{dx}{dt} = (x-2)^2 \). This has the critical value of \( x = 2 \). Is strictly positive, so it is semistable around \( x = 2 \)
+\begin{image}
+    \[ \begin{tikzpicture}
+        \draw (0,0) -- (5,0);
+        \draw (1,.25) node[above] {x' > 0} (4,.25) node[above] {x' > 0};
+        \draw (2.5,0.25) -- (2.5,-0.25) node[below] {\( \begin{matrix} x = 2\\ \text{semistable} \end{matrix} \)};
+        \draw [cyan, -{Latex}, line width = 2]  (1.5,0) -- (2.5,0);
+        \draw [cyan, -{Latex}, line width = 2]  (2.5,0)-- (3.5,0);
+    \end{tikzpicture} \]
+\end{image}
+Solving this differential equation we get
+\begin{align*}
+    \frac{dx}{dt} &= (x-2)^2 \\
+    \int \frac{dx}{(x-2)^2} &= 1 \, dt \\
+    - \frac{1}{x - 2} &= t + C \\
+    x  &= - \frac{1}{t + C} + 2
+\end{align*}
+We can plot this as follows
+\begin{image}
+    f
+\end{image}
+Side note, not related to the problem, but plotting this with tikz (or pgfplots or whatever else built into \LaTeX) was awful and I had to split each curve across the asymptote for it to work
+\subsection*{ 11)} 
+\( \frac{dx}{dt} = (x-1)^3 \)
+This has a critical value of \( x = 1 \). below \( x = 1 \) we have \( \dot{x} < 0 \) and above we have \( \dot{x} > 0 \) so it is unstable
+\begin{image}
+    \[ \begin{tikzpicture}
+        \draw (0,0) -- (5,0);
+        \draw (1,.25) node[above] {\( \dot{x} < 0 \)} (4,.25) node[above] {\( \dot{x} > 0 \)};
+        \draw (2.5,0.25) -- (2.5,-0.25) node[below] {\( \begin{matrix} x = 1 \\ \text{unstable} \end{matrix} \)};
+        \draw [cyan, -{Latex}, line width = 2] (2.5,0) --  (1.5,0);
+        \draw [cyan, -{Latex}, line width = 2]  (2.5,0)-- (3.5,0);
+    \end{tikzpicture} \]
+\end{image}
+We can solve this differential equation 
+\begin{align*}
+    \int \frac{dx}{(x-1)^3} &= \int 1 \, dt \\
+    -\frac{1}{2}(x-1)^{-2} &= t + C \\
+    (x-1)^2 &= \frac{1}{-2t + C} \\
+    x &= \pm \sqrt{\frac{1}{-2t + C}} + 1
+\end{align*}
+We can plot it to see 
+\begin{image}
+    \[ \begin{tikzpicture}
+          \draw[very thin,color=gray] (-1.9,-1.9) grid (3.9,3.9);
+          \draw[->] (-2.2,0) -- (4.2,0) node[right] {$t$};
+          \draw[->] (0,-2.2) -- (0,4.4) node[above] {$x(t)$};
+          \foreach \i in {-1.5,-1,...,4}
+          {\draw[domain=-2:{\i-0.05}, ->, samples = 50, smooth] plot (\x,{(1/(-2*\x + 2*\i))^(1/2) + 1)});
+          \draw[domain=-2:{\i-0.05}, ->, samples = 50, smooth] plot (\x,{-(1/(-2*\x + 2*\i))^(1/2) + 1)});
+          }
+          \draw[->, very thick, dashed] (-2.3,1) -- (4.3,1) node[right] {\( x = 1 \)}; 
+        \end{tikzpicture} \]
+\end{image}
+\section*{Chapter 2.4}  
+\subsection*{1)} 
+\( y' = -y, \ y(0) = 2, \ y(x) = 2e^{-x} \).  \\
+Here is the approximation with \( h = 0.25 \)
+\[ \begin{tabular}{ |c|c| } 
+    \hline 
+    \( x \) & \( y(x) \) \\
+    \hline
+    0 &	2.000 \\
+    0.25 &	1.500 \\
+    0.5 & 1.125 \\
+    \hline
+   \end{tabular} \]
+Here is the approximation with \( h = 0.1 \)
+\[ \begin{tabular}{ |c|c| } 
+    \hline 
+    \( x \) & \( y(x) \) \\
+    \hline
+    0   &	2.00 \\
+    0.1 &	1.800 \\
+    0.2 &	1.620 \\
+    0.3 &	1.458 \\
+    0.4 &	1.312 \\
+    0.5 &	1.181 \\
+    \hline
+   \end{tabular} \]
+   And the exact curve was computed by Tikz, with \( y(0.5) = 1.213 \). Thus the final error of the \( h = 0.25 \) approximation is \( \Delta y =1.213 - 1.125 = 0.088 \) and the error for \( h = 0.1 \) is \( \Delta y =  1.213 - 1.181 = 0.032\)
+\begin{image}
+    \[
+        \begin{tikzpicture}[scale = 7]
+            \clip (-.2,0.9) rectangle (1.1,2.2);
+            \draw (0,1) node[left] {\( (0,1) \)};
+            \draw (1,1) node[ above left] {\( (1,1) \)};
+            \draw[very thin,color=gray] (0,0) grid (1.9,1.9);
+            \draw[dashed, very thin] (.5,0) -- (.5,3) (.5, 1.5) node[right] {\( x = 0.5 \)};
+    
+            \draw[->] (0,0) -- (2.2,0) node[right] {$x$};
+            \draw[->] (0,0) -- (0,2.2) node[above] {$y(x)$};
+            \draw[domain=.000:.100, red] plot (\x, {-2.000*(\x - .000) + 2.000});
+    \draw[domain=.100:.200, red] plot (\x, {-1.800*(\x - .100) + 1.800});
+    \draw[domain=.200:.300, red] plot (\x, {-1.620*(\x - .200) + 1.620});
+    \draw[domain=.300:.400, red] plot (\x, {-1.458*(\x - .300) + 1.458});
+    \draw[domain=.400:.500, red] plot (\x, {-1.312*(\x - .400) + 1.312}) node[ right] {\( h = 0.1 \)};
+    
+    \draw[domain=.000:.250, blue] plot (\x, {-2.000*(\x - .000) + 2.000});
+    \draw[domain=.250:.500, blue] plot (\x, {-1.500*(\x - .250) + 1.500})node[below right] {\( h = 0.25 \)};
+    \draw[domain=0:.5, green!65!black] plot (\x, {2*exp(-\x)})node[above right] {\( y(x) = 2e^{-x} \)};
+            % \draw[domain=0:0.25] plot (\x, {2-2*\x});
+            % \draw[domain=0.25:0.5] plot (\x, {1.5-1.5*(\x-0.25)});
+            
+        %     \foreach \i in {-1.5,-1,...,4}
+        %     {
+        %     \draw[domain=-2:\i, ->, samples = 50] plot (\x,{-1/(\x - \i - 0.2) + 2});
+        %     }
+        %    \foreach \i in {-2.5,-2,...,3}
+        %     {
+        %     \draw[domain={\i + .3}:4, ->, samples = 50] plot (\x,{-1/(\x - \i + 0.2) + 2}); 
+        %     }
+        %      \draw[->, very thick, dashed] (-2.3,2) -- (4.3,2) node[right] {\( x = 2 \)}; 
+    \end{tikzpicture} \]
+\end{image}
+\subsection*{ 3)} 
+\( y' = y + 1, \ y(0) = 1, \ y(x) = 2e^x - 1 \) \\
+Here is the approximation with \( h = 0.25 \)
+\[ \begin{tabular}{ |c|c| } 
+    \hline 
+    \( x \) & \( y(x) \) \\
+    \hline
+    0 &	1.000 \\
+    0.25 &	1.500 \\
+    0.5 &	2.125 \\
+    \hline
+   \end{tabular} \]
+Here is the approximation with \( h = 0.1 \)
+\[ \begin{tabular}{ |c|c| } 
+    \hline 
+    \( x \) & \( y(x) \) \\
+    \hline
+    0 &	1.000 \\
+    0.1 &	1.200 \\
+    0.2 &	1.420 \\
+    0.3 &	1.662 \\
+    0.4 &	1.928 \\
+    0.5 &	2.221 \\
+    \hline
+   \end{tabular} \]
+   And the exact curve was computed by Tikz, with \( y(0.5) = 2.297\). Thus the final error of the \( h = 0.25 \) approximation is \( \Delta y =2.297 - 2.125 = 0.172 \) and the error for \( h = 0.1 \) is \( \Delta y =2.297 - 2.221 = 0.076 \)
+\begin{image}
+    \[
+    \begin{tikzpicture}[scale = 5]
+        \clip (-.2,.8) rectangle (1.1,2.7);
+        \draw[very thin,color=gray] (0,0) grid (1.9,5.9);
+        \draw[dashed, very thin] (.5,0) -- (.5,5) (.5, 1.5) node[right] {\( x = 0.5 \)};
+        \draw (0,1) node[left] {(0,1)} (0,2) node[left] {(0,2)} (1,2) node[below left] {(1,2)} (1,1) node[below left] {(1,1)};
+        \draw[->] (0,0) -- (2.2,0) node[right] {$x$};
+        \draw[->] (0,0) -- (0,2.6) node[above] {$y(x)$};
+        \draw[domain=.000:.250, blue] plot (\x, {2.000*(\x - .000) + 1.000});
+    \draw[domain=.250:.500, blue] plot (\x, {2.500*(\x - .250) + 1.500}) node[right] {\( h = 0.25 \)};
+    
+        \draw[domain=.000:.100, red] plot (\x, {2.000*(\x - .000) + 1.000});
+        \draw[domain=.100:.200, red] plot (\x, {2.200*(\x - .100) + 1.200});
+        \draw[domain=.200:.300, red] plot (\x, {2.420*(\x - .200) + 1.420});
+        \draw[domain=.300:.400, red] plot (\x, {2.662*(\x - .300) + 1.662});
+        \draw[domain=.400:.500, red] plot (\x, {2.928*(\x - .400) + 1.928}) node[right] {\( h = 0.1 \)};
+        \draw[domain=0:.5, green!65!black] plot (\x, {2*exp(\x) - 1})node[above right] {\( y(x) = 2e^{x} + 1 \)};
+        % \draw[domain=0:0.25] plot (\x, {2-2*\x});
+        % \draw[domain=0.25:0.5] plot (\x, {1.5-1.5*(\x-0.25)});
+        
+    %     \foreach \i in {-1.5,-1,...,4}
+    %     {
+    %     \draw[domain=-2:\i, ->, samples = 50] plot (\x,{-1/(\x - \i - 0.2) + 2});
+    %     }
+    %    \foreach \i in {-2.5,-2,...,3}
+    %     {
+    %     \draw[domain={\i + .3}:4, ->, samples = 50] plot (\x,{-1/(\x - \i + 0.2) + 2}); 
+    %     }
+    %      \draw[->, very thick, dashed] (-2.3,2) -- (4.3,2) node[right] {\( x = 2 \)}; 
+    \end{tikzpicture} \]
+\end{image}
+\section*{Chapter 2.5}  
+\subsection*{1)}    
+\( y' = -y, \ y(0) = 2, \ y(x) = 2e^{-x} \).  \\
+Here is the improved eulors method (with \( h = 0.1 \)). All calculations were done using a google sheet document.
+\[ \begin{tabular}{ |c|c|c|c|c|c|c| } 
+    \hline
+    \( x \) & \( y(x) \) & \( y(x) = 2e^{-x} \) & error (\( \Delta y \)) & \( k_1 \) & \( u_{n + 1} \) & \( k_2 \) \\
+    \hline
+    0 & 2.0000 & 2.0000 & .0000 & -2.0000 & 1.8000 & -1.8000 \\ 
+    0.1 & 1.8100 & 1.8097 & .0003 & -1.8100 & 1.6290 & -1.6290 \\ 
+    0.2 & 1.6381 & 1.6375 & .0006 & -1.6381 & 1.4742 & -1.4742 \\ 
+    0.3 & 1.4824 & 1.4816 & .0008 & -1.4824 & 1.3342 & -1.3342 \\ 
+    0.4 & 1.3416 & 1.3406 & .0010 & -1.3416 & 1.2074 & -1.2074 \\ 
+    0.5 & 1.2142 & 1.2131 & .0011 & -1.2142 & 1.0927 & -1.0927 \\ 
+    \hline
+    \end{tabular}\]
+\subsection*{ 3)} 
+\( y' = y + 1, \ y(0) = 1, \ y(x) = 2e^x - 1 \) \\
+Here is the improved eulors method (with \( h = 0.1 \)). All calculations were done using a google sheet document.  
+\[ \begin{tabular}{ |c|c|c|c|c|c|c| } 
+    \hline
+    \( x \) & \( y(x) \) & \( y(x) = 2e^{x} - 1 \) & error (\( \Delta y \)) & \( k_1 \) & \( u_{n + 1} \) & \( k_2 \) \\
+    \hline
+    0 & 1.0000 & 1.0000 & .0000 & 2.0000 & 1.2000 & 2.2000 \\ 
+    0.1 & 1.2100 & 1.2103 & .0003 & 2.2100 & 1.4310 & 2.4310 \\ 
+    0.2 & 1.4421 & 1.4428 & .0008 & 2.4421 & 1.6863 & 2.6863 \\ 
+    0.3 & 1.6985 & 1.6997 & .0013 & 2.6985 & 1.9683 & 2.9683 \\ 
+    0.4 & 1.9818 & 1.9836 & .0019 & 2.9818 & 2.2800 & 3.2800 \\ 
+    0.5 & 2.2949 & 2.2974 & .0023 & 3.2949 & 2.6244 & 3.6244 \\ 
+    \hline
+    \end{tabular} \]
+\section*{Chapter 3.1}  
+\subsection*{1)} 
+\( y'' - y = 0, \ y_1 = e^x, \ y_2 = e^{-x}; \ y(0) = 0, \ y'(0) = 5 \)
+for \( y-1 \) we have \( y_1'' = y \) so \( y'' - y = y - y = 0 \). For \( y_2 \) we have \( y_2'' = \ddx{y}\left(\ddx{y}\left(e^{-x}\right)\right) = -\ddx{y}\left(e^{-x}\right) = e^{-x} \) so we also have \( y'' - y = y - y = 0 \). Next we have the system of linear equations
+\begin{align*}
+    0 &= c_1e^0 + c_2e^0 \\
+    5 &= c_1e^0 - c_2e^0, \\
+    0 &= c_1 + c_2 \\
+    5 &= c_1 - c_2, \\
+    c_1  &=  - c_2 \\
+    c_1 - 5 &= c_2, \\
+    -c_2 - 5 &= c_2, \\
+    2c_2 &= -5, \\
+    c_2 &= -\frac{5}{2}, \\
+    c_1 &= \frac{5}{2}
+\end{align*}
+so our particular solution is 
+\begin{align*}
+    y(x) = \frac{5}{2}e^x - \frac{5}{2}e^{-x}
+\end{align*}
+\subsection*{ 3)} 
+\( y'' + 4y = 0, \ y_1 = \cos(2x), \ y_2 = \sin(2x), \ y(0) = 3, \ y'(0) = 8 \). We have \( y_1'' =  \ddx{y}\left(\ddx{y}\left(\cos(2x)\right)\right) = -2\ddx{y}(\sin(2x)) = -4\cos(2x) = -4y_1, \ y_1'' + 4y_1 = -4y_1 + 4y_1 = 0\). Likewise \( y_2'' =  \ddx{y}\left(\ddx{y}\left(\sin(2x)\right)\right) = 2\ddx{y}(\cos(2x)) = -4\sin(2x) = -4y_2, \ y_2'' + 4y_2 = -4y_2 + 4y_2 = 0\). We then have the system of equations 
+\begin{align*}
+    3 &= c_2\cos(0) + c_1\sin(0) \\
+    8 &= -2c_2\sin(0) 2c_1\cos(0), \\
+    4 &= c_1 \\
+    3 &= c_2
+\end{align*}
+So our particular soluion is 
+\[ y(x) = 4\sin(2x) + 3\cos(2x) \]
+\subsection*{ 5)} 
+\( y'' - 3y' + 2y = 0, \ y_1 = e^x, \ y_2 = e^{2x}, \ y(0) = 1, \ y'(0) = 0 \). We have \( y_1 = y_1' = y_1'' \) so \( y_1'' - 3y_1' + 2y_1 = y_1 - 3y_1 + 2y_1 = 0 \). For \( y_2 \) we have \( y'' = 4e^{2x}, y' = 2e^{2x} \), so we have \( y_2'' - 3y_2' + 2y_2 = 4e^{2x} - 3(2e^{2x}) + 2e^{2x} = 4e^{2x} + 2e^{2x} - 6e^{2x} = 0 \). For the initial conditions we have 
+\begin{align*}
+    1 &= c_1e^{0} + c_2e^0 \\
+    0 &= c_1e^0 + 2c_2e^0, \\
+    c_1 &= 1 - c_2, \\
+    0 &= 1 - c_2 + 2c_2 \\
+    c_2 &= -1, \\
+    c_1 &= 2
+\end{align*}
+So our particular solution is 
+\[ y(x) = 2e^{x} - e^{2x} \]
+\subsection*{ 7)}  
+\( y'' + y' = 0, \ y_1 = 1, \ y_2 = e^{-x}, \ y(0) = -2, \ y'(0) = 8 \). We have \( y_1' = 0, \ y_1'' = 0 \), so clearly \( y_1''  + y_1' = 0 + 0 = 0 \). We also have \( y_2' = -e^{-x} \), \( y_2'' = e^{-x} \), so we have \( y_2''  + y_2' = e^{-x} - e^{-x} = 0 \). For the initial conditions we have the system of equations:
+\begin{align*}
+    -2 &= c_1 + c_2e^{0} \\
+    8 &= -c_2e^{0}, \\
+    c_2 &= -8 \\
+    c_1 &= 6
+\end{align*}
+So our particular solution is 
+\[ y(x) = 6 -8e^{-x} \]
+\subsection*{ 25)}
+\( f(x) = e^x\sin(x), \ g(x) = e^x\cos(x) \). Show that \( f(x) \) and \( g(x) \) are linearly dependant or linearly independant on \( \R \)
+\begin{proof}
+     Note that \( e^x \) is nonzero on \( \R \). Suppose for sake of contradiction that \( f(x) = kg(x) \), where \( k \in \R \). Then 
+     \begin{align*}
+        e^x\sin(x) &= ke^x\cos(x) \\
+        \sin(x) &= k\cos(x),
+     \end{align*}
+     Which is impossible, so we have a contradiction. Thus \( f(x) \) and \( g(x) \) must be linearly independant (on \( \R) \).
+\end{proof}
+\subsection*{ 33)}
+\( y'' - 3y' +2y = 0 \). We then have the characteristic equation \( r^2 -3r + 2 = 0 \) which factors into \( (r - 1)(r-2) \) so \( r_1 = 1 \), \( r_2 = 2 \) giving the general solution 
+\[ y(x) = c_1e^x + c_2e^{2x}  \]
+\subsection*{ 37)}
+\( 2y'' - y' - y = 0 \). We have the characteristic equation \( 2r^2 -r - 1 = 0\), or \( r^2 - \frac{r}{2} - \frac{1}{2} = 0 \) which factors into \( (r - 1)(r + \frac{1}{2}) \). Thus we have the particular solution of 
+\[ y(x) = c_1e^x + c_2e^{-\frac{x}{2}} \]
+\subsection*{ 39)}
+\( 4y'' + 4y' + y = 0 \). This has the characteristic equation \( 4r^2 + 4r + 1 = 0 \), or \( r^2 + r + \frac{1}{4} = 0 \), which factors to \( (r+ \frac{1}{2})^2 \). Thus this has general solution
+\( y(x) = c_1e^{-\frac{x}{2}}  + c_2xe^{-\frac{x}{2}}\)
+\subsection*{ 41)}     
+\( 6y'' - 7y' - 20y \). This has characteristic equation \( 6r^2 - 7y - 20 = 0 \), or \( r^2 - \frac{7}{6}r - \frac{20}{6} \). This factors to \( (r + \frac{4}{3})(r - \frac{5}{2}) \), giving the general solution 
+\[ y(x) = c_1e^{-\frac{4x}{3}} + c_2e^{\frac{5x}{2}} \]
+\section*{Chapter 3.2}  
+\subsection*{ 1)} 
+\( f(x) = 2x, \ g(x)= 3x^2, \ h(x) = 5x - 8x^2 \). Here we have \( \frac{5}{2}f(x) + \frac{8}{3}g(x) - h(x) = 0 \), or if you like integers, \( 15f(x) - 16g(x) - 6h(x) = 0 \)
+\subsection*{ 5)} 
+\( f(x) =17, \ g(x)= \cos^2(x), \ h(x) = \cos(2x)\). Using the trig identity \( \cos(2x) = 2\cos^2(x) - 1 \), we have \( h(x) = 2\cos^2(x) - 1  \). Thus \( -\frac{1}{17}f(x) + 2g(x) - h(x) = 0 \), or if you really like integers, \( -17f(x) + 34g(x) - 17h(x) = 0 \)
+\subsection*{ 7)} 
+\( f(x) = 1, \ g(x)= x, \ h(x) = x^2; \ \text{on } \R\). We have \( W(f,g,h) = \)
+\[ \begin{vmatrix}
+    1 & x & x^2 \\
+    0 & 1 & 2x \\
+    0 & 0 & 2
+\end{vmatrix} \]
+This is equal to the transpose of the matrix, that is, 
+\[ \begin{vmatrix}
+    1& 0 & 0\\
+    x & 1 & 0 \\
+    x^2 & 2x & 2
+\end{vmatrix} \]
+Which means the determinant is equal to 
+\[ 1\begin{vmatrix}
+    1 & 0 \\
+    2x & 2
+\end{vmatrix} - 0\begin{vmatrix}
+    x & 0 \\
+    x^2 & 2
+\end{vmatrix} + 0\begin{vmatrix}
+    x &1 \\
+    x^2 &2x 
+\end{vmatrix} = \begin{vmatrix}
+    1 & 0 \\
+    2x & 2
+\end{vmatrix} = 2 - 2x(0) = 2\] 
+which is nonzero everywhere, so \( f,g,h \) are linearly independant
+\subsection*{ 9)} 
+\( f(x) = e^x,\ g(x) = \cos(x), \ h(x) = \sin(x) \). We have \( W(f,g,h) = \)
+\begin{align*}
+     \begin{vmatrix}
+        e^x & \cos(x) & \sin(x) \\
+        e^x & -\sin(x) & \cos(x) \\
+        e^x & -\cos(x) & -\sin(x)
+    \end{vmatrix} 
+    &=
+    \begin{vmatrix}
+        e^x & e^x & e^x \\
+        \cos(x) & -\sin(x) & -\cos(x) \\
+        \sin(x) & \cos(x) & -\sin(x)
+    \end{vmatrix} \\
+    &= e^x\begin{vmatrix}
+         -\sin(x) & -\cos(x) \\
+         \cos(x) & -\sin(x)
+    \end{vmatrix} - e^x\begin{vmatrix}
+        \cos(x) & -\cos(x) \\
+        \sin(x)  & -\sin(x)
+    \end{vmatrix} + e^x\begin{vmatrix}
+        \cos(x) & -\sin(x) \\
+        \sin(x) & \cos(x)
+    \end{vmatrix} \\
+    &= e^x\left(\sin^2 + \cos^2\right) -e^x\left(-\sin(x)\cos(x) + \sin(x)\cos(x)\right) + e^x\left(\cos^2 + \sin^2\right) \\
+    &= e^x(1) -e^x(0) + e^x(2) \\
+    &= 2e^x
+\end{align*}
+which is nonzero on \( \R \), so \( f,g,h \) are linearly independant
+\subsection*{ 21)}
+\( y'' + y = 3x, \ y(0) = 2, \ y'(0) = - 2, \ y_c = c_1\cos(x) + c_2\sin(x), \ y_p = 3x; \). \\ The general solution for the nonhomogenious equation is \[ Y = y_c + y_p = c_1\cos(x) + c_2\sin(x) + 3x \]
+The particular solution can be found from this system of equations 
+\begin{align*}
+    2 &= c_1\cos(0) + c_2\sin(0) + 3(0) \\
+    -2 &= -c_1\sin(0) + c_2\cos(0) + 3, \\
+    2 &= c_1 \\
+    -5 &= c_2,
+\end{align*}
+So the particular solution is \[ Y(x) = 2\cos(x) - 5\sin(x) + 3x \]
+\subsection*{ 23)}  
+\( y'' - 2y' - 3y = 6, \ y(0) = 3, \ y'(0) = 11, \ y_c = c_1e^{-x} + c_2e^{3x}, y_p = -2 \). We have \( Y = c_1e^{-x} + c_2e^{3x} - 2  \) which gives the system of equations
+\begin{align*}
+    3 &= c_1e^0 + c_2e^0 - 2 \\
+    11 &= -c_1e^0 + 3c_2e^0, \\
+    5 - c_1 &= c_2 \\
+    11 &= -c_1 + 15 - 3c_1 \\
+    4 &= 4c_1 \\
+    c_1 &= 1, \\
+    c_2 &= 4
+\end{align*}
+so we have the particular solution \[ Y(x) = 1e^{-x} + 4e^{3x} - 2\]
+\section*{Chapter 3.3}  
+\subsection*{ 1)} 
+\( y'' - 4y = 0 \). This has characteristic equation \( r^2 - 4 = 0 \). This has roots \( (r + 2)(r - 2) \). This has corresponding general solution \(y(x) = c_1e^{-2x} + c_2e^{2x} \)
+\subsection*{ 3)} 
+\( y'' +3y' - 10y = 0 \)
+ This has characteristic equation \( r^2 + 3r - 10 = 0 \). This has roots \( (r + 5)(r - 2) \). This has corresponding general solution \(y(x) = c_1e^{-5x} + c_2e^{2x} \)
+\subsection*{ 5)} 
+\( y'' + 6y' + 9y = 0 \). This has characteristic equation \( r^2 + 6r + 9 = 0 \). This has roots \( (r + 3)^2 \). This has corresponding general solution \(y(x) = c_1e^{-3x} + c_2xe^{-3x} \)
+\subsection*{ 7)} 
+\( 4y'' - 12y' + 9y = 0 \). This has characteristic equation \( 4r^2 -12r + 9 = 0 \), or \( r^2 - 3r + \frac{9}{4} \). This has roots \( (r - \frac{3}{2})^2 \). This has corresponding general solution \(y(x) = c_1e^{\frac{3}{2}x} + c_2xe^{\frac{3}{2}x} \)
+\subsection*{ 9)} 
+\( y'' + 8y' + 25y = 0 \)
+This has characteristic equation \( r^2 + 8r + 25 = 0 \). We can use the quadractic formula to get 
+\begin{align*}
+    \frac{-8 \pm \sqrt{8^2 - 4(1)(25)}}{2} &= -4 \pm \frac{\sqrt{64 - 100}}{2} \\
+    &= -4 \pm \frac{\sqrt{-36}}{2} \\
+    &= -4 \pm 3i \\
+\end{align*} Which therefore has the roots \( (r -4 + 3i)(r - 4 - 3i) \). This has corresponding general solution \(y(x) = e^{-4x}(c_1\cos(3x) + c_2\sin(3x))\)
+\subsection*{ 21)}
+\( y'' - 4y' + 3y = 0, \ y(0) = 7, y'(0) = 11 \)
+This has characteristic equation \( r^2 - 4r + 3 = 0 \). This has roots \( (r - 1)(r - 3) \). This has corresponding general solution \(y(x) = c_1e^{x} + c_2e^{3x} \). We then have the system of equations
+\begin{align*}
+    7 &= c_1e^0 + c_2e^0 \\
+    11 &= c_1e^0 + 3c_2e^0 \\
+    c_1 &= 7 - c_2 \\
+    11 &= 7 - c_2 + 3c_2 \\
+    4 &= 2c_2 \\
+    c_2 &= 2 \\
+    c_1 &= 5
+\end{align*}
+So we get the particular solution \[ y(x) = 5e^x + 2e^{3x} \]
+\subsection*{ 23)}  
+\( y'' - 6y' + 25y = 0, \ y(0) = 3, \ y'(0) = 1 \). This has characteristic equation \( r^2 - 6r + 25 = 0 \). We can solve this via the quadratic formula:
+\begin{align*}
+    \frac{6 \pm \sqrt{(-6)^2 - 4(1)(25)}}{2} &= 3 \pm \frac{\sqrt{36 - 100}}{2} \\
+    &= 3 \pm \frac{\sqrt{-64}}{2} \\
+    &= 3 \pm 4i 
+\end{align*}
+Which therefore has the roots \( (r + 3 + 4i)(r +3 - 4i) \). This has corresponding general solution \(y(x) = e^{3x}(c_1\cos(4x) + c_2\sin(4x))\). We then get a system of equations:
+\begin{align*}
+    3 &= e^{0}(c_1\cos(0) + c_2\sin(0)) \\
+    1 &= 3e^{0}(c_1\cos(0) + c_2\sin(0)) + e^{0}(-4c_1\sin(0) + 4c_2\cos(0)) \\
+    3 &= c_1 \\
+    1 &= 3c_1 + 4c_2 \\
+    -8 &= 4c_2 \\
+\end{align*}
+so our particular solution is 
+\[  e^{3x}(3\cos(4x) - 2\sin(4x)) \]
+\section*{Chapter 3.5}  
+\subsection*{ 1)} 
+\( y'' + 16y = e^{3x} \). This has the associated homogeneous equation \(  y'' + 16y = 0\) with characteristic equation \( r^2 + 16r = 0 \),which factors into \( (r+4i)(r-4i) \), thus has the complementary solution \( y_c  = c_1\cos(4x) + c_1\sin(4x)\). None of the term(s) of \( f(x) \) in the nonhomogenious equation appear in the complementary equation, so we can substitute \( Ae^{3x} \) into the equation and solve for \( A \). We have 
+\begin{align*}
+    D^2(Ae^{3x}) + 16(Ae^{3x}) &= e^{3x} \\
+    9Ae^{3x} + 16Ae^{3x} &= Ae^{3x} \\
+    25Ae^{3x} &= e^{3x} \\
+    A = \frac{1}{25}
+\end{align*}
+So the particular solution here is \[ y_p = \frac{1}{25}e^{3x} \]
+\subsection*{ 3)} 
+\( y'' -y'  -6y = 2\sin(3x) \). This has the associated homogeneous equation \( y'' -y'  -6y = 0 \). with characteristic equation \( r^2 -r - 6 = 0 \). This factors to \( (r-3)(r+2) \) and thus has the complementary solution \( y_c = e^{3x} + e^{-2x} \). No term of \( f(x) \) appears there, so we can just substitute \( A\sin(3x) + B\cos(3x) \)
+\begin{align*}
+    \begin{matrix}
+        D^2(A\sin(3x) + B\cos(3x) ) \\ - D(A\sin(3x) + B\cos(3x) )\\ -6(A\sin(3x) + B\cos(3x) )
+    \end{matrix} &= 2\sin(3x) \\
+    \begin{matrix}
+        -9A\sin(3x) - 9B\cos(3x) ) \\ - 3A\cos(3x) + 3B\sin(3x) )\\ -6A\sin(3x) - 6B\cos(3x) )
+    \end{matrix}  &= 2\sin(3x) \\
+    -15A\sin(3x) -3A\cos(x) -15B\cos(3x) + 3B\sin(3x)&= 2\sin(3x) \\
+\end{align*}
+so we have the system of equations
+\begin{align*}
+    -15A + 3B &= 2 \\
+    -3A - 15B &= 0, \\
+    A &= -5B, \\
+    75B + 3B &= 2, \\
+    B &= \frac{1}{39} \implies A = \frac{-5}{39}
+\end{align*}
+So our particular solution here is \[ y_p =  \frac{1}{39}\left(\cos(3x) - 5\sin(3x) \right) \]
+\subsection*{ 31)}  
+\( y''  + 4y = 2x; \, y(0) = 1, \, y'(0) = 2 \). Here the associated homogeneous equation has the general solution \( y_c = c_1\sin(2x) + c_2\cos(2x) \), so we can substitute \( Ax \) in to get
+\( 4Ax = 2x \), so \( A = \frac{1}{2} \), thus the general solution for the original equation is \( c_1\sin(2x) + c_2\cos(2x) + \frac{1}{2}x \). We then have the system of equations
+\begin{align*}
+    1 &= c_1\sin(0) + c_2\cos(0) + \frac{1}{2}(0) \\
+    2 &= 2c_1\cos(0) - 2c_2\sin(0) + \frac{1}{2}, \\
+    1 &= c_2 \\
+    2 &= 2c_1 + + \frac{1}{2}\\
+    \frac{3}{4} &= c_1\\
+\end{align*}
+So we have the particular solution as
+\[  \frac{3}{4}\sin(2x) +\cos(2x) + \frac{1}{2}x \]
+\subsection*{ 33)}
+\( y'' + 9y = \sin(2x); \, y(0) = 1, \, y'(0) = 0 \). The complementary solution is \( y_c = c_1\sin(3x) + c_2\cos(3x) \). since \( \sin(2x) \) is not a linear combination of those terms, we can plug in \( A\sin(2x) + B\cos(2x)  \) to get
+\begin{align*}
+    D^2(A\sin(2x) + B\cos(2x) ) + 9(A\sin(2x) + B\cos(2x))  &= \sin(2x) \\
+    -4A\sin(2x) - 4\cos(2x) + 9A\sin(2x) + 9B\cos(2x)  &= \sin(2x) \\
+    5A\sin(2x) + 5B\cos(2x)  &= \sin(2x) \\
+\end{align*}
+so \( A = \frac{1}{5} \) and \( B = 0 \). Thus the general solution is \begin{align*}
+    c_1\sin(3x) + c_2\cos(3x) + \frac{1}{5}\sin(2x)
+\end{align*}. We can get a system of equations
+\begin{align*}
+    1 &= c_1\sin(0) + c_2\cos(0) + \frac{1}{5}\sin(0) = c_2\\
+    0 &= 3c_1\cos(0) - 3c_2\sin(0) + \frac{2}{5}\cos(0) \\
+    0 &= 3c_1 + \frac{2}{5} \implies c_1 = -\frac{2}{15}
+\end{align*}
+So we get the particular solution \[ -\frac{2}{15}\sin(3x) + \cos(3x) + \frac{1}{5}\sin(2x) \]
+\subsection*{ 35)}
+\( y'' - 2y' + 2y = x + 1; \, y(0) = 3, \, y'(0) = 0 \). The associated homogeneous equation has characteristic equation \( r^2 -2r + 2 \) which can be solved as follows: \( r = \frac{2 \pm \sqrt{4 - 8}}{2} =1\pm i\) , which has the general solution \( y_c = e^x(c_1\sin(x) + c_2\cos(x))\). We can substitute \( Ax + B \) into the equation to get \begin{align*}
+    D^2(Ax + B ) - 2D(Ax + B) + 2Ax + B &= x + 1 \\
+    0 - 2A + 2Ax + 2B &= x + 1, \\
+    A = \frac{1}{2}, \\
+    B = 1
+\end{align*}
+So the particular solution is \( y_p = \frac{1}{2}x + 1 \). The general solution for the original equation is \( e^x(c_1\sin(x) + c_2\cos(x)) + \frac{1}{2}x + 1 \). We then have a system of equations
+\begin{align*}
+    3 &= e^0(c_1\sin(0) + c_2\cos(0)) + \frac{1}{2}(0) + 1 \\
+    0 &= e^0(c_1\sin(0) + c_2\cos(0)) + e^0(c_1\cos(0) - c_2\sin(0)) + \frac{1}{2} \\
+    3 &=  c_2 + 1 \implies c_2 = 2\\
+    0 &=  c_2 + c_1\cos(0) + \frac{1}{2} \\
+    -\frac{5}{2} &=  c_1
+\end{align*}
+so the particular solution is \[ e^x\left(-\frac{5}{2}\sin(x) + 2\cos(x)\right) + \frac{1}{2}x + 1 \]
+\subsection*{ 41)}    
+Find a particular solution of the equation 
+\(  y^{(4)} -y^{(3)} - y'' - y' - 2y = 8x^5 \). The associated homogeneous equation has representative polynomial 
+\( r^4 - r^3 - r^2 - r - 2 = 0 \). By inspection, this has a root of \( r = 2 \). We can divide this polynomial as follows (using the package polynom, which is amazing). (here \( X = r \))
+\[ \polylongdiv{X^4-X^3-X^2-X-2}{X-2} \]
+We `factor' to get \( (r-2)(r^3+r^2+r+1) \). Again, by inspection, this has a root of \( -1 \) (\( (-1)^3 + (-1)^2 + (-1) + 1= -1 + 1 -1 + 1 =0 \)). We then get \[ \polylongdiv{X^3+X^2+X+1}{X+1} \]
+So we factor to get \( (r-2)(r+1)(r^2 + 1) \). This last term factors to \( (r+i)(r-i) \), giving a final factorization of \( (r-2)(r+1)(r+i)(r-i) \). Thus the general solution of the homogeneous equation is \[ c_1e^{2x} + c_2e^{-x} + c_3\sin(x) + c_4\cos(x) \]
+\( x^5 \) is not a linear combination of any of those, so we can plug in \( Ax^5 + Bx^4 + Cx^3 + Dx^2 + Ex + F \), as follows
+\begin{align*}
+    \begin{matrix}
+        D^4\left(Ax^5 + Bx^4 + Cx^3 + Dx^2 + Ex + F\right) \\
+        -D^3\left(Ax^5 + Bx^4 + Cx^3 + Dx^2 + Ex + F\right) \\
+        -D^2\left(Ax^5 + Bx^4 + Cx^3 + Dx^2 + Ex + F\right) \\
+        -D\left(Ax^5 + Bx^4 + Cx^3 + Dx^2 + Ex + F\right) \\
+        -2\left(Ax^5 + Bx^4 + Cx^3 + Dx^2 + Ex + F\right)
+    \end{matrix} &= 8x^5 \\
+    \begin{matrix}
+        120Ax + 24B\\
+        -60Ax^2 - 24Bx - 6C \\
+        -20Ax^3 - 12x^2 - 6Cx - 2D \\
+        -5Ax^4 - 4Bx^3 - 3Cx^2 - 2Dx - E\\
+        -2Ax^5 - 2Bx^4 - 2Cx^3 - 2Dx^2 - 2Ex - 2F
+    \end{matrix} &= 8x^5
+\end{align*}
+We immediately see that \( A = -4 \). We can Solve this via a matrix. Grouping like terms we get
+\begin{align*}
+    \begin{matrix}
+        24B  - 6C - 2D - E- 2F\\
+        +120Ax - 24Bx - 6Cx - 2Dx - 2Ex \\
+        -60Ax^2 - 12Bx^2 - 3Cx^2 - 2Dx^2  \\
+        -20Ax^3 - 4Bx^3 - 2Cx^3\\
+        -5Ax^4 - 2Bx^4  \\
+        -2Ax^5
+    \end{matrix} &= 8x^5 \\
+    \begin{matrix}
+        24B  - 6C - 2D - E- 2F\\
+        -480x - 24Bx - 6Cx - 2Dx - 2Ex \\
+        240x^2 - 12Bx^2 - 3Cx^2 - 2Dx^2  \\
+        80x^3 - 4Bx^3 - 2Cx^3\\
+        20x^4 - 2Bx^4  \\
+    \end{matrix} &= 0 \\
+\end{align*}
+\begin{align*}
+    \left(\begin{array}{ccccc|c} 
+        24 & - 6 & - 2 & - 1 & - 2 & 0\\
+         - 24 &  - 6 & - 2 & - 2 & 0 & 480\\
+         - 12 & - 3 & - 2 & 0 & 0 & -240 \\
+         - 4 & - 2 & 0 & 0 & 0 & -80\\
+        - 2 & 0 & 0 & 0 & 0 & -20\\
+    \end{array}\right) &\xrightarrow{R_5\times -\frac{1}{2}}
+    \left(\begin{array}{ccccc|c} 
+        24 & - 6 & - 2 &- 1 & - 2 & 0\\
+         - 24 &  - 6 & - 2 & - 2 & 0 & 480\\
+         - 12 & - 3 & - 2 & 0 & 0 & -240 \\
+         - 4 & - 2 & 0 & 0 & 0 & -80\\
+        1 & 0 & 0 & 0 & 0 & 10\\
+    \end{array}\right) \\
+    \xrightarrow[{\begin{matrix}
+        R_3 + 12R_5 \\
+        R_2 + 4R_5
+    \end{matrix}}]{\begin{matrix}
+        R_1 - 24R_5 \\
+        R_2 + 24R_5
+    \end{matrix}} \left(\begin{array}{ccccc|c} 
+        0 & - 6 & - 2 & - 1 & - 2 & -240\\
+        0 &  - 6 & - 2 & - 2 & 0 & 720 \\
+        0 & - 3 & - 2 & 0 & 0 & -120 \\
+        0 & - 2 & 0 & 0 & 0 & -40\\
+        1 & 0 & 0 & 0 & 0 & 10\\
+    \end{array}\right)&\xrightarrow{R_4\times -\frac{1}{2}} \left(\begin{array}{ccccc|c} 
+        0 & - 6 & - 2 & - 1& - 2 & -240\\
+        0 &  - 6 & - 2 & - 2 & 0 & 720 \\
+        0 & - 3 & - 2 & 0 & 0 & -120 \\
+        0 & 1 & 0 & 0 & 0 & 20\\
+        1 & 0 & 0 & 0 & 0 & 10\\
+    \end{array}\right)\\
+    \xrightarrow[{\begin{matrix}
+        R_3 + 3R_4
+    \end{matrix}}]{\begin{matrix}
+        R_1 + 6R_4 \\
+        R_2 + 6R_4
+    \end{matrix}} \left(\begin{array}{ccccc|c} 
+        0 & 0 & - 2 & - 1 & - 2 & -120\\
+        0 & 0 & - 2 & - 2 & 0 & 840 \\
+        0 & 0 & - 2 & 0 & 0 & -60 \\
+        0 & 1 & 0 & 0 & 0 & 20\\
+        1 & 0 & 0 & 0 & 0 & 10\\
+    \end{array}\right)&\xrightarrow{R_3\times -\frac{1}{2}}\left(\begin{array}{ccccc|c} 
+        0 & 0 & - 2 & - 1 & - 2 & -120\\
+        0 & 0 & - 2 & - 2 & 0 & 840 \\
+        0 & 0 & 1 & 0 & 0 & 30 \\
+        0 & 1 & 0 & 0 & 0 & 20\\
+        1 & 0 & 0 & 0 & 0 & 10\\
+    \end{array}\right) \\
+    \xrightarrow[{\begin{matrix}
+        R_2 + 2R_3
+    \end{matrix}}]{\begin{matrix}
+        R_1 + 2R_3
+    \end{matrix}} \left(\begin{array}{ccccc|c} 
+        0 & 0 & 0 & - 1 & - 2 & -60\\
+        0 & 0 & 0 & - 2 & 0 & 900 \\
+        0 & 0 & 1 & 0 & 0 & 30 \\
+        0 & 1 & 0 & 0 & 0 & 20\\
+        1 & 0 & 0 & 0 & 0 & 10\\
+    \end{array}\right) &\xrightarrow{R_2\times -\frac{1}{2}} \left(\begin{array}{ccccc|c} 
+        0 & 0 & 0 & - 1 & - 2 & -60\\
+        0 & 0 & 0 & 1 & 0 & -450 \\
+        0 & 0 & 1 & 0 & 0 & 30 \\
+        0 & 1 & 0 & 0 & 0 & 20\\
+        1 & 0 & 0 & 0 & 0 & 10\\
+    \end{array}\right) \\
+    \xrightarrow{R_1 + R_2} \left(\begin{array}{ccccc|c} 
+        0 & 0 & 0 & 0 & - 2 & -510\\
+        0 & 0 & 0 & 1 & 0 & -450 \\
+        0 & 0 & 1 & 0 & 0 & 30 \\
+        0 & 1 & 0 & 0 & 0 & 20\\
+        1 & 0 & 0 & 0 & 0 & 10\\
+    \end{array}\right) &\xrightarrow{R_1\times -\frac{1}{2}} \left(\begin{array}{ccccc|c} 
+        0 & 0 & 0 & 0 & 1 & 255\\
+        0 & 0 & 0 & 1 & 0 & -450 \\
+        0 & 0 & 1 & 0 & 0 & 30 \\
+        0 & 1 & 0 & 0 & 0 & 20\\
+        1 & 0 & 0 & 0 & 0 & 10\\
+    \end{array}\right)
+\end{align*}
+Finally giving a particular solution of \[ y_c = -4x^5 + 10x^4 + 20x^3 + 30x^2 + -450x + 255 \]
+This problem was truly awful. 
+\end{document}

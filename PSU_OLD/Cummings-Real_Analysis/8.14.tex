@@ -1,0 +1,139 @@
+\documentclass[12pt]{article}
+
+%basic support packages
+\usepackage{tikz}
+\usepackage{graphicx}
+\usepackage[margin=1in]{geometry}
+
+%ams packages, required, obviously
+\usepackage{amsfonts,amsmath,amssymb,amsthm}
+
+%utility packages
+\usepackage{enumerate}
+\usepackage{float}
+\usepackage{titlesec}
+\usepackage{polynom}
+\usepackage{siunitx}
+
+%rendering and graphics options
+\usepackage[T1]{fontenc}
+%\usepackage{MnSymbol}
+\usepackage{mathrsfs}
+\usepackage{xcolor}
+
+%fonts:     (indented to avoid confusion; often most will be commented out)
+    %\usepackage[nomath,]{kpfonts}
+
+
+%simple set symbol shortcuts
+    \newcommand{\N}{\mathbb{N}}
+    \newcommand{\Z}{\mathbb{Z}}
+    \newcommand{\Q}{\mathbb{Q}}
+    \newcommand{\R}{\mathbb{R}}
+    \newcommand{\C}{\mathbb{C}}
+
+%quick shortcuts for certain common but annoying to typeset things
+    \newcommand{\gen}[1]{\langle #1 \rangle}
+    \newcommand{\setbuilder}[2]{\lbrace \ #1 \ \mid \ #2 \ \rbrace}
+    \newcommand{\set}[1]{\lbrace #1 \rbrace}
+    \newcommand{\st}{\text{ s.t. }}
+
+%not so simple to typeset things
+    \newcommand{\polynomial}[4]
+    {
+        #1 + #2 x + #3 x^2 + ... + #4 x^n
+    }
+    \newcommand{\indexedpolynomial}[2]
+    {
+        #1_0 + #1_1 #2 + #1_2 #2^2 + ... + #1_n #2^n
+    }
+    \newcommand{\definefunc}[3]
+    {
+        #1 \ : \ #2 \ \longrightarrow \ #3 
+    }
+    \newcommand{\definefuncspec}[5]
+    {
+        \begin{align*}
+            #1 \ : \ &#2 \ \longrightarrow \ #3 \\
+            &#4 \longmapsto #5
+        \end{align*}
+    }
+    \newcommand{\matrixtwo}[4]
+    {
+        \begin{pmatrix}
+            #1 & #2 \\
+            #3 & #4
+        \end{pmatrix}
+    }
+% Notation tools
+    \newcommand{\note}[2]
+    {
+        \underset{\text{#2}}{\underbrace{#1}}
+    }
+    \newcommand{\overnote}[2]
+    {
+        \overset{\text{#2}}{\overbrace{#1}}
+    }
+    \newcommand{\gap}{\vspace{.5cm} \\}
+
+
+%set color for use in VScode. Comment out for export
+\definecolor{bg}{RGB}{39,39,57}
+\definecolor{txt}{RGB}{251,246,254}
+
+%       ╔═════════════════════╗
+%       ║                     ║
+%       ║ Comment out for B&W ║
+%       ║          |          ║
+%       ║          V          ║
+%       ╚═════════════════════╝
+
+   \pagecolor{bg} \color{txt}
+
+
+
+
+%    ╔════════════════════════════╗
+%    ║                            ║
+%    ║ REMEMBER TO CHANGE THESE!! ║
+%    ║             |              ║
+%    ║             V              ║
+%    ╚════════════════════════════╝
+
+\title{Chapter 6 Exercise 12}    
+\author{Lilly More Imboden}
+\date{Jan 13, 2025}      
+
+%    ╔════════════════════════════╗
+%    ║             Ʌ              ║
+%    ║             |              ║
+%    ║ REMEMBER TO CHANGE THESE!! ║
+%    ║                            ║
+%    ╚════════════════════════════╝
+
+
+\begin{document}
+
+\maketitle
+
+Let \( f \) be given by the graph below, where the zig-zag pattern continues, and where \( f(0) = 0 \). Is \( f \) integrable on  \( [0,2] \)?
+\[ \begin{tikzpicture}[scale = 5, line width= .75]
+    \draw[<->] (-.2,0) -- (2.2,0);
+    \draw[<->] (0,-.2) -- (0,1.2);
+    \draw (-0.05,1) node[left]{\( 1 \)}  -- (0.05,1) ;
+    \foreach \x/\name in {-1/2,0/1,1/\frac{1}{2},2/\frac{1}{4},3/\frac{1}{8}}{
+        \draw ({1/2^\x},-0.05) node[below]{\( \name \)} -- ({1/2^\x},0.05);
+        \draw ({1/2^\x},0) -- ({3/2^(\x+2)},1) -- ({1/2^(\x+1)},0);}
+    \draw[dashed] (1/18,-0.1) node[below]{\( \dots \)} (1/16,0) -- (1/16,.75);
+\end{tikzpicture} \]
+\begin{proof}
+    For this problem consider \( m,n \in \N \cup \set{-1,0} \). Consider the partition of evenly spaced points, specifically spaced by \( \frac{1}{2^n} \). Consider the first interval of this length. This will include infinitely many triangles, so the supremum and infermum of \( f \) on the first interval is \( 1 \) and \( 0 \), respectively. For the first triangle outside of this range, note it will have exactly length \( \frac{1}{2^n} \). This means its supremum and infermum are also 1 and 0. These two first intervals both have length \( \frac{1}{2^n} \), so we get \( U(f,[0,\frac{2}{2^n}]) - L(f,[0,\frac{2}{2^n}])  = \frac{1}{2^n} + \frac{1}{2^n} = \frac{1}{2^{n-1}}\). Consider the next triangle. This triangle will have length twice \( \frac{1}{2^n} \). So it gets cut into two pieces. Each has infermum and supremum of \( 1 \), so we again get a \( U - L \) of \( \frac{1}{2^{n-1}} \). Consider the next triangle. This triangle doubles in base again, and so gets cut into \( 4 \) pieces. But note that this time, the infermum and supremum are closer together, since the triangle gets cut at half its side length. So they are \( \frac{1}{2} \) apart, but there are twice as many of them. This cancels out and we again get \( U - L \) of \( \frac{1}{2^{n-1}} \). You can start to see a pattern, and in fact any triangle will have this property. For an arbitrary triangle of base length \( m\), if we cut it into \( n \) pieces, it will look something like this:
+    \[ \begin{tikzpicture}[scale = 5]
+        \draw (0,0) -- (1/2,1) -- (1,0);
+        \foreach \x/\y in {0/0,0.125/.25,.25/.5,0.375/.75,.5/1,.625/.75,.75/.5,.875/.25,1/0}
+            \draw (\x,0) -- (\x,\y);
+    \end{tikzpicture} \]
+    Note that each interval has supremum and infermum that is a distance of twice the spacing, with length equal to the spacing, and we have an amount equal to the spacing. So we find \( U - L = 2\cdot n \cdot \frac{1}{n} \cdot n = 2n \). If we have a spacing of \( \frac{1}{2^n} \), then each triangle will have \( U - L \) equal to \( \frac{1}{2^{n-1}} \). All that is left is figuring out how many times we need to count. We need to find all triangles with base bigger than \( \frac{1}{2^n} \). Notice there are exactly \( n \) of those triangles. We then have the one leftover triangle and the infinitely many more that together have \( U - L \) of another \( \frac{1}{2^{n-1}} \). So in total, the partition \( P_n \) defined here will have \( U(f,P_n) - L(f,P_n) \) that is expressed as \( n + 1 \) copies of \( \frac{1}{2^{n-1}} \). This totals to \( \frac{n+1}{2^{n-1}} \). We are so close, but we still need to show this is below some arbitrary \( \epsilon > 0 \). But heres the final trick. For any \( n \geq 1 \), \( n + 1 \leq 2n \), so we have \( \frac{n+1}{2^{n-1}} \leq \frac{2n}{2^{n-1}} = \frac{n}{2^{n-2}} \leq \frac{n}{n2^{n-2}} = \frac{1}{n2^{n-2}} \leq \frac{1}{2^n2^{n-2}} = \frac{1}{2^{2n - 2}}\). We can finally finish the argument. Let \( \epsilon > 0  \). Choose \( n \in \N \) such that \( n > \frac{\log_2(\frac{1}{\epsilon}) + 2}{2} \). Then \( 2n - 2 > \log_2(\frac{1}{\epsilon})\) means \( 2^{2n - 2 } > \frac{1}{\epsilon}\) and FINALLY \( \frac{1}{2^{2n - 2}} < \epsilon \). Choose \( P_\epsilon \) by the uniform spacing of \( \frac{1}{n} \). By our previous reasoning, \(U(f,P_\epsilon) - U(f,P_\epsilon) = \frac{n+1}{2^{n-1}} \leq \frac{2n}{2^{n-1}} = \frac{n}{2^{n-2}} \leq \frac{n}{n2^{n-2}} = \frac{1}{n2^{n-2}} \leq \frac{1}{2^n2^{n-2}} = \frac{1}{2^{2n - 2}} < \epsilon\) so \( U(f,P_\epsilon) - U(f,P_\epsilon) < \epsilon \) so \( f \) is integrable!
+\end{proof}
+\end{document}
+

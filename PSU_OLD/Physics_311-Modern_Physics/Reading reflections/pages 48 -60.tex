@@ -1,0 +1,195 @@
+\documentclass[12pt]{article}
+
+%basic support packages
+\usepackage{tikz}
+\usepackage{graphicx}
+\usepackage[margin=1in]{geometry}
+
+%ams packages, required, obviously
+\usepackage{amsfonts,amsmath,amssymb,amsthm}
+
+%utility packages
+\usepackage{enumerate}
+\usepackage{float}
+\usepackage{titlesec}
+\usepackage{polynom}
+
+%rendering and graphics options
+\usepackage[T1]{fontenc}
+\usepackage{MnSymbol}
+\usepackage{mathrsfs}
+\usepackage{xcolor}
+
+%       ╔═══════╗
+%       ║ fonts ║
+%       ╚═══════╝
+%       \usepackage[nomath,]{kpfonts}
+
+%set color for use in VScode. Comment out for export
+\definecolor{bg}{RGB}{39,39,57}
+\definecolor{txt}{RGB}{251,246,254}
+
+%       ╔═════════════════════╗
+%       ║                     ║
+%       ║ Comment out for B&W ║
+%       ║          |          ║
+%       ║          V          ║
+%       ╚═════════════════════╝
+
+%       \pagecolor{bg} \color{txt}
+
+
+%                        ██▓▓                    ███▓▓░         
+%                     █████▓▓▓                  █████▓▓▓▓       
+%                   ░██████▓▓▒                 ███████▓▓▓▓      
+%                  ████████▓▓                  ████████▓▓▓      
+%                  ██████████                 █████████▓▓▓▒     
+%                 ██████████  ▒▓████████▓▒▒   ████████▓▓▓█      
+%                 █████████████████████████████████████▓▓█      
+%                 ████▓   ███████████████████████████████       
+%                 ██░      █████████        ▓████████████       
+%                 █        ████████          ▒██████████        
+%                █▒       ████████           ░███▓▓▓▓██         
+%              ▒██        ███████            ░█▓▓▓▓▓▓██         
+%             ███▒       ████████            ▒▓▓▓▓▓▓▓▓█         
+%            ███░     ██████████           ▓▓▓▓▓▓▓▓▓▓▓█        
+%             ██████████▒   ▒▓███▓        ░▓▓▓▓▓▓▓▓▓▓▒▒█        
+%             █████▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▒▒▒▒▒▓       
+%              ███▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▒▒▒▒▒█       
+%                ██▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▒▒▒▒▒▒▒▒▓       
+%                 ███▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▒▒▒▒▒▒▒▒▒▒▒▒▒▒▓       
+%                  ████▓▓▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▓       
+%                 ████▓▓▓▓▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▓       
+%               ██████▓▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒       
+%               ▓███████▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒       
+%              ▒██████▓▓▓▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒       
+%             ▒▓▓▓▓▓▓▓▓▓▓▓▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒░░░░░░▒        
+%            ▒▓▓▓▓▓▓▓▓▓▓▓▓▓▒▒▒▒▒▒▒▒▒▒▒▒▒▒░░░░░░░░░░░░▒▒        
+%           ▒▓▓▓▓▓▓▓▓▓▓▓▓▒▒▒▒▒▒▒▒▒▒▒▒░░░░░░░░░░░░░░░░▒▒         
+%         ░▓▓▓▓▓▓▓▓▓▓▓▒▒▒▒▒▒▒▒▒▒▒░░░░░░░░░░░░░░░░░░░▒▒         
+%	┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+%	┃  ███████╗██╗     ██╗   ██╗ ██████╗  ██████╗ █████╗ ████████╗ ┃
+%	┃  ██╔════╝██║     ██║   ██║██╔════╝ ██╔════╝██╔══██╗╚══██╔══╝ ┃
+%	┃  ███████╗██║     ██║   ██║██║  ███╗██║     ███████║   ██║    ┃
+%	┃  ╚════██║██║     ██║   ██║██║   ██║██║     ██╔══██║   ██║    ┃
+%	┃  ███████║███████╗╚██████╔╝╚██████╔╝╚██████╗██║  ██║   ██║    ┃
+%	┃  ╚══════╝╚══════╝ ╚═════╝  ╚═════╝  ╚═════╝╚═╝  ╚═╝   ╚═╝    ┃
+%	┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛
+%               .  . .-. .-. . .   .-. .-. .  . .-.
+%               |\/| |-|  |  |-|    |   |  |\/| |- 
+%               '  ` ` '  '  ' `    '  `-' '  ` `-' 
+
+
+%simple set symbol shortcuts
+    \newcommand{\N}{\mathbb{N}}
+    \newcommand{\Z}{\mathbb{Z}}
+    \newcommand{\Q}{\mathbb{Q}}
+    \newcommand{\R}{\mathbb{R}}
+    \newcommand{\C}{\mathbb{C}}
+
+%quick shortcuts for certain common but annoying to typeset things
+    \newcommand{\gen}[1]{\langle #1 \rangle}
+    \newcommand{\setbuilder}[2]{\lbrace \ #1 \ \mid \ #2 \ \rbrace}
+    \newcommand{\set}[1]{\lbrace #1 \rbrace}
+    \newcommand{\st}{\text{ s.t. }}
+
+%not so simple to typeset things
+    \newcommand{\matrixtwo}[4]
+    {
+        \begin{pmatrix}
+            #1 & #2 \\
+            #3 & #4
+        \end{pmatrix}
+    }
+% Notation tools
+    \newcommand{\note}[2]
+    {
+        \underset{\text{#2}}{\underbrace{#1}}
+    }
+    \newcommand{\overnote}[2]
+    {
+        \overset{\text{#2}}{\overbrace{#1}}
+    }
+
+
+
+\begin{document} 
+
+\noindent{\huge{Name: Lilly}} 
+\vspace{.5cm} \\
+\noindent{\Large{Modern Physics: Relativity 1 Guided Reading Pages }}
+
+\begin{enumerate}[1.]
+\item The relativistic formula for kinetic energy for a particle with velocity u, is 
+\[ K = mc^2\gamma - mc^2 \]
+Using the binomial theorem, show that for low speeds the kinetic energy isreduced to its classical form \[ K = \frac{1}{2}mu^2 \] 
+We can simply take the taylor expansion for \( \gamma \) and drop all terms past the \( x^2 \) term to get \( K \approx mc^2 \left(1 - \frac{v^2}{2c^2} \right) - mc^2 = mc^2 \left(1 - \frac{v^2}{2c^2} -1\right) = mc^2\frac{v^2}{2c^2} = \frac{1}{2}mv^2\) as desired
+
+\item Show that the energy–momentum relationship given by \( E^2 = p^2c^2 + (mc^2)^2 \) from the expressions of energy \( E = mc^2\gamma \) and momentum \( p = mu\gamma \) by squaringthese equations, subtracting, and eliminating u. 
+\vspace{.5cm}
+\\
+first we multiply the second equasion by \( c \) to get \( cp = cmu\gamma. \) We then square both equasions, giving \( E^2 = m^2c^4\gamma^2 \) and \( c^2p^2 = c^2m^2u^2\gamma^2 \). then we can subtract to get 
+ \begin{align*}
+    E^2 - c^2p^2 &= m^2c^4\gamma^2 - c^2m^2u^2\gamma^2 \\
+    &= (mc^2)^2 \left(1 - \frac{u^2}{c^2} \right)(\gamma^2) \\
+    &= (mc^2)^2 \left(1 - \frac{u^2}{c^2}\right)\left(\frac{1}{1 - \frac{u^2}{c^2}}\right) \\
+    &= (mc^2)^2 \\
+    \implies E^2 &= (mc^2)^2 + c^2p^2
+ \end{align*}
+ as desired.
+
+\item Using \( E = mc^2\gamma = K + mc^2 = \sqrt{(p^2c^2 + (mc^2)^2)} \), derive a relationship between the kinetic energy K and the momentum p of the particle, \( K^2 + 2Kmc^2 = pc^2 \). This relation will be useful in problem-solving. 
+\vspace{.5cm} \\
+First note that we can square equasions 2 and 3 to find that \(2kmc^2 + K^2 + (mc^2)^2 = p^2c^2 + (mc^2)^2\). We can then just subtract the \( (mc^2)^2 \) terms to get \(2kmc^2 + K^2 = p^2c^2 \), which is what I assume was wanted as \( p^2c^2 \) has units of energy but \( pc^2 \) does not. 
+
+\pagebreak
+
+\item The expression \( E = mc^2\gamma \) is the Einstein’s famous mass-energy equivalence relation. What does it state? What is rest mass? What are the implications of the mass-energy equivalence to macroscopic objects that are a combination of smaller units brought together by electromagnetic, thermal, gravitational,chemical and nuclear interactions? 
+\vspace{.5cm} \\
+The mass-energy equivalence relation states that energy is proportial to mass, but changes depending on reference frame. Rest mass is simply the mass observed when at rest with respect to the object. For a collection of objects brought together by other forces, energy is required break them apart, thus meaning they have a lesser mass than their constituent parts.
+
+\item The energy of particles with zero rest mass such as photons is given by \( E = pc \).The claim is that these particles must travel at the speed of light. Prove this starting
+\[ E = \gamma mc^2 = \frac{mc^2}{\sqrt{1 - \frac{u^2}{c^2}}} \]
+ If \( m=0 \), the numerator is zero. What should happen to the denominator so that Eis finite? 
+\begin{proof}
+    We wish to show that \( v = c \) for a particle of 0 mass. First, let us square both sides of the equasion \( E =  \frac{mc^2}{\sqrt{1 - \frac{u^2}{c^2}}} \) and. We get:
+    \begin{align*}
+        {1cm}E^2 &= \frac{m^2c^4}{1 - \frac{v^2}{c^2}} \\
+        \implies (1 - \frac{v^2}{c^2})E^2 = m^2c^4 \\
+        \implies E^2 - \frac{v^2}{c^2}E^2 &= m^2c^4 \\
+        &\hspace{-3cm}\text{If } \text{ equals 0, then we get:} \\
+        E^2 - \frac{v^2}{c^2}E^2 &= 0 \\
+        \implies E^2 &= \frac{v^2}{c^2}E^2 \\
+        &\hspace{-3.5cm}\text{Assuming } E \text{ is finite and nonzero,} \\
+        \implies 1 &= \frac{v^2}{c^2} \\
+        \implies v^2 &= c^2 \\
+        \implies v &= c
+    \end{align*}
+    which is what we wanted to show
+\end{proof}
+
+\item State the law of conservation of mass-energy and the circumstances under which it is valid. 
+\vspace{.5cm} \\
+The concervation of mass-energy states that the sum of mass-energy of a system of particles must equal the sum of mass-energy after an interaction. 
+it should be valid under all circumstances
+
+\item Define disintegration energy in fission reactions. What is its physical significance? 
+\vspace{.5cm} \\
+Disintegration energy is the change in energy from before and after fission. Its physical significance is that it allows us to harness a great deal of energy from a very small change in mass.
+
+\item What is the difference between gravitational mass and inertial mass although they happen to coincide? 
+\vspace{.5cm} \\
+Gravitational mass is mass in the presence of a gravitational field, while inertial mass is mass which is resists acceleration.
+
+\item State the two postulates of general relativity. 
+\begin{enumerate}
+    \item the laws of nature have the same form for all observers, whether or not they're accelerating
+    \item in the vicinity of any point, a gravitational field is equivalent to an accelerated frame of reference in the absence of gravitational effects
+\end{enumerate}
+
+\item  What did you find confusing/frustrating/counter-intuitive in this section? If nothingfits those categories, what did you find interesting?
+\vspace{.5cm} \\
+I am a bit unsure on my answer to question 8; the positions being at 0 and 140 but the length being 71.4 is confusing. I know the events occur at different times, but it still isn't making sense to me
+\end{enumerate}
+
+\end{document}

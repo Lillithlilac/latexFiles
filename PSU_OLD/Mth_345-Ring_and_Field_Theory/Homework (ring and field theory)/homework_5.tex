@@ -1,0 +1,269 @@
+\documentclass[12pt]{article}
+
+%basic support packages
+\usepackage{graphicx}
+\usepackage[margin=1in]{geometry}
+
+%ams packages, required, obviously
+\usepackage{amsfonts,amsmath,amssymb,amsthm}
+
+%utility packages
+\usepackage{enumerate}
+\usepackage{float}
+\usepackage{titlesec}
+\usepackage{polynom}
+
+%rendering and graphics options
+\usepackage[T1]{fontenc}
+\usepackage{MnSymbol}
+\usepackage{mathrsfs}
+\usepackage{xcolor}
+
+%fonts:     (indented to avoid confusion; often most will be commented out)
+    \usepackage[nomath,]{kpfonts}
+
+%set color for use in VScode. Comment out for export
+	\definecolor{bg}{RGB}{39,39,57}
+	\definecolor{txt}{RGB}{251,246,254}
+
+%_______________________________________
+%                                       |
+%     comment out for black & white     | 
+%                   |                   |
+%                   V                   |
+%_______________________________________|
+
+  \pagecolor{bg} \color{txt}
+
+                                                          
+
+
+
+%                        ██▓▓                    ███▓▓░         
+%                     █████▓▓▓                  █████▓▓▓▓       
+%                   ░██████▓▓▒                 ███████▓▓▓▓      
+%                  ████████▓▓                  ████████▓▓▓      
+%                  ██████████                 █████████▓▓▓▒     
+%                 ██████████  ▒▓████████▓▒▒   ████████▓▓▓█      
+%                 █████████████████████████████████████▓▓█      
+%                 ████▓   ███████████████████████████████       
+%                 ██░      █████████        ▓████████████       
+%                 █        ████████          ▒██████████        
+%                █▒       ████████           ░███▓▓▓▓██         
+%              ▒██        ███████            ░█▓▓▓▓▓▓██         
+%             ███▒       ████████            ▒▓▓▓▓▓▓▓▓█         
+%            ███░     ██████████           ▓▓▓▓▓▓▓▓▓▓▓█        
+%             ██████████▒   ▒▓███▓        ░▓▓▓▓▓▓▓▓▓▓▒▒█        
+%             █████▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▒▒▒▒▒▓       
+%              ███▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▒▒▒▒▒█       
+%                ██▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▒▒▒▒▒▒▒▒▓       
+%                 ███▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▒▒▒▒▒▒▒▒▒▒▒▒▒▒▓       
+%                  ████▓▓▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▓       
+%                 ████▓▓▓▓▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▓       
+%               ██████▓▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒       
+%               ▓███████▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒       
+%              ▒██████▓▓▓▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒       
+%             ▒▓▓▓▓▓▓▓▓▓▓▓▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒░░░░░░▒        
+%            ▒▓▓▓▓▓▓▓▓▓▓▓▓▓▒▒▒▒▒▒▒▒▒▒▒▒▒▒░░░░░░░░░░░░▒▒        
+%           ▒▓▓▓▓▓▓▓▓▓▓▓▓▒▒▒▒▒▒▒▒▒▒▒▒░░░░░░░░░░░░░░░░▒▒         
+%         ░▓▓▓▓▓▓▓▓▓▓▓▒▒▒▒▒▒▒▒▒▒▒░░░░░░░░░░░░░░░░░░░▒▒         
+%	┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+%	┃  ███████╗██╗     ██╗   ██╗ ██████╗  ██████╗ █████╗ ████████╗ ┃
+%	┃  ██╔════╝██║     ██║   ██║██╔════╝ ██╔════╝██╔══██╗╚══██╔══╝ ┃
+%	┃  ███████╗██║     ██║   ██║██║  ███╗██║     ███████║   ██║    ┃
+%	┃  ╚════██║██║     ██║   ██║██║   ██║██║     ██╔══██║   ██║    ┃
+%	┃  ███████║███████╗╚██████╔╝╚██████╔╝╚██████╗██║  ██║   ██║    ┃
+%	┃  ╚══════╝╚══════╝ ╚═════╝  ╚═════╝  ╚═════╝╚═╝  ╚═╝   ╚═╝    ┃
+%	┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛
+% 							  math time
+
+
+
+
+%simple set symbol shortcuts
+    \newcommand{\N}{\mathbb{N}}
+    \newcommand{\Z}{\mathbb{Z}}
+    \newcommand{\Q}{\mathbb{Q}}
+    \newcommand{\R}{\mathbb{R}}
+    \newcommand{\C}{\mathbb{C}}
+
+%quick shortcuts for certain common but annoying to typeset things
+    \newcommand{\gen}[1]{\langle #1 \rangle}
+    \newcommand{\setbuilder}[2]{\lbrace \ #1 \ \mid \ #2 \ \rbrace}
+    \newcommand{\set}[1]{\lbrace #1 \rbrace}
+    \newcommand{\st}{\text{ s.t. }}
+
+%not so simple to typeset things
+    \newcommand{\polynomial}[4]
+    {
+        #1 + #2 x + #3 x^2 + ... + #4 x^n
+    }
+    \newcommand{\indexedpolynomial}[2]
+    {
+        #1_0 + #1_1 #2 + #1_2 #2^2 + ... + #1_n #2^n
+    }
+    \newcommand{\definefunc}[3]
+    {
+        #1 \ : \ #2 \ \longrightarrow \ #3 
+    }
+    \newcommand{\definefuncspec}[5]
+    {
+        \begin{align*}
+            #1 \ : \ &#2 \ \longrightarrow \ #3 \\
+            &#4 \longmapsto #5
+        \end{align*}
+    }
+    \newcommand{\matrixtwo}[4]
+    {
+        \begin{pmatrix}
+            #1 & #2 \\
+            #3 & #4
+        \end{pmatrix}
+    }
+
+
+% REMEMBER TO CHANGE THESE!!%
+%           |               %
+%           |               %
+%           V               %
+\title{Week 5 Homework}    %
+\author{Lilly Yael More Imboden}
+\date{May 25, 2024}      %
+%           ^               %
+%           |               %
+%           |               %
+% REMEMBER TO CHANGE THESE!!%
+
+\begin{document}
+
+\maketitle
+
+%Homework numbering formatting
+\titleformat{\section}
+  {\centering\Large\bfseries} % format
+  {}% label
+  {0pt} % sep
+  {\Large}  
+
+%chapter section
+\section*{Chapter 26}
+
+%Individual problem section (useful for navigating)
+\subsection*{(B3)}
+Find associates with integer coefficients for the following polynomials:
+\begin{enumerate}[1)]
+  \item \[ x^3 + \frac{3}{2}x^2 - \frac{4}{9}x - \frac{2}{3} \]
+  \item \[ \frac{1}{2}x^3 - \frac{1}{4}x^2 - \frac{1}{2}x + \frac{1}{4} \]
+  \item \[  \sqrt{3}x^3 + \frac{1}{\sqrt{3}}x^2 - \sqrt{3}x - \frac{1}{\sqrt{3}} \] 
+\end{enumerate}
+
+\begin{proof}
+  \( \ \) 
+  \vspace{.5cm}
+  \begin{enumerate}[1)]
+	\item \[ 54x^3 + 81x^2 - 24x - 36 \]
+	\item \[ 32x^3 - 16x^2 - 32x + 16 \]
+	\item \[ 3x^3 + x^2 - 3x - 1 \]
+  \end{enumerate}
+\end{proof} 
+
+\subsection*{(B4)}
+Find all the rational roots of the polynomials in part 3 and factor them over \( \R \) 
+\begin{proof}
+  \( \ \) 
+  \begin{enumerate}[1)]
+	\item \[ \left( x - \frac{2}{3} \right) \left( x + \frac{2}{3} \right) \left( x + \frac{3}{2} \right) \] 
+	\item \[ \frac{1}{2} \Big( x - 1 \Big) \Big( x + 1 \Big) \Big( x - \frac{1}{2} \Big)  \]
+	\item \[  \sqrt{3} \Big( x - 1 \Big) \Big( x + 1 \Big) \Big(x + \frac{1}{3} \Big) \]
+  \end{enumerate}
+\end{proof}
+
+\subsection*{(D1)}
+\begin{proof}
+  \( \ \)     
+  \begin{enumerate}[1)]
+	\item Using \( p = 2 \), we can see that \( 2 \divides 8,6,-4,6\), \( 2 \ndivides 3 \),
+	  \( 2^2 = 4 \ndivides 6 \). Thus by Eisenstein's, the polynomial is irreducible.
+	\item We may factor out a \( \frac{1}{6} \), yielding 
+	  \(\frac{1}{6} \left( 4x^5 + 3x^4 - 12x + 3 \right) \). Using \( p = 3 \),
+	  by Eisenstein's, the polynomial is irreducible. 
+	\item Similarly, factoring out a \( \frac{1}{15} \), we get 
+	  \( \frac{1}{15} \left( 3x^4 - 5x^3 - 10x + 15 \right) \). Using \( p = 5 \), by Eisenstein's.
+		the polynomial is irreducible.
+	  \item Factoring out \( \frac{1}{6} \), we get
+		\( \frac{1}{6} \left( 3x^4 + 8x^3 - 4x^2 + 6 \right)\). Using \( p = 2 \) by Eisenstein's.
+		the polynomial is irreducible. 
+  \end{enumerate}
+\end{proof}
+\subsection*{(D2,b)}
+\begin{proof}
+  \( \ \) 
+  \begin{enumerate}[1)]
+	\item substitute \( x + 1 \). This yields \( x^4 + 4x^3 + 8x^2 + 8x + 2 \). Note that: \\ 
+	\( 2 \divides 4, \  2\divides 8, \ 2 \divides 2, \ 2 \ndivides 1, \ 2^2 = 4 \ndivides 2 \). Thus by
+	Eisenstein, we can see that the polynomial is irreducible. 
+	\item Substitute \( x + 2 \). This yields \( x^3 + 6x^2 + 9x + 3 \). Note that 3 divides every coefficient but
+	  the leading term and \( 3^2 = 9 \) doesn't divide \( 3 \) 
+	\item Substitute \( x + 1 \). This yields \( x^4 + 4x^3 + 6x^2 + 4x + 2 \). Note that \( 2 \) divides 
+	  every coefficient but the leading term and \( 2^2 = 4 \) doesn't divide \( 2 \).   
+   \end{enumerate} 
+\end{proof}
+\subsection*{(D5)}
+\begin{proof}
+   \( \ \)  
+   \begin{enumerate}[1)]
+	\item Using the theorem provided in D4, we can apply \( h \) to the polynomial to get 
+	  \( 5x^4 - 8x^3 - 6x^2 + 4x + 6 \). using \( p = 2 \) with Eisenstein's, we can conclude that the polynomial 
+	  is irreducible. 
+	\item We will factor out a \( \frac{1}{6} \), yielding \\ \(\frac{1}{6} \left( 6x^4 - 3x^2 + 9x - 8 \right) \).
+	  Applying \( h \) gives
+	  \( -\frac{1}{6} \left( 8x^4 + 9x^2 - 3x + 6 \right) \). 
+	  Using \( p = 3 \) with Eisenstein's, we can conclude that the polynomial is 
+	  irreducible. 
+	\item Like we did in the last problem, we will factor out a \( \frac{1}{10} \), yielding 
+	  \( \frac{1}{10} \left( 10x^3 + 5x^2 - 15x + 12 \right) \).
+	  Applying \( h \) gives \( \frac{1}{10} \left(12x^3 - 15x^2 + 5x + 10 \right) \).
+	  Using \( p = 5 \) with Eisenstein's, we can conclude that the polynomial is irreducible.  
+  \end{enumerate}
+\end{proof}
+\subsection*{(F3)}
+\begin{proof}
+   \( \ \)  
+   \begin{enumerate}[1)]
+	 \item 
+	   Using \( n = 9 \), we get the polynomial \( x^4 - x^2 + 1 \). Checking each case, \\ 
+	   \( x = 0 \) gives 1 \\ 
+	   \( x = 1 \) gives 1 \\ 
+	   \( x = 2 \) gives 4 \\ 
+	   \( x = 3 \) gives 1 \\ 
+	   \( x = 4 \) gives 7 \\
+	   \( x = 5 \) gives 7 \\
+	   \( x = 6 \) gives 1 \\
+	   \( x = 7 \) gives 4 \\
+	   \( x = 8 \) gives 1 \\
+	  let's show it isn't a product of two degree two polynomials, notice that if
+	  \( x^4 - x^2 + 1 = \left( x^2 + ax + b \right) \left( x^2 + cx + d  \right)  \),
+	  then \( bd = 1 \implies b = d = 1 \) or \( b = d = 8 \) or \( b = 2, \ d = 5 \) or 
+	  \( b = 4, \ d = 9 \). I am only going to 'check' for the first case. Typing this all out already
+	  caused me a lot of pain. I am find with the point deduction. Expanding we get 
+	  \( x^4 + ax^3 + cx^3 + 2x^2 + acx^2 + ax + cx + 1 \). Thus we can see that \( a = -b \) 
+	  and \( ab = -3 = 6 \). In \( \Z_9 \), we can simply check all the options: \\ 
+	  \( a = 0 \) gives \( 0 \)  \\ 
+	  \( a = 1 \) gives \( 8 \)  \\ 
+	  \( a = 2 \) gives \( 5 \)  \\ 
+	  \( a = 3 \) gives \( 0 \)  \\ 
+	  \( a = 4 \) gives \( 2 \)  \\ 
+	  \( a = 5 \) gives \( 2 \)  \\
+	  \( a = 6 \) gives \( 0 \)  \\ 
+	  \( a = 7 \) gives \( 5 \)  \\ 
+	  \( a = 8 \) gives \( 8 \)  \\
+	  None of which are 6, so we can say that the polynomial is irreducible.
+	  \item Using \( n = 2 \), we get the polynomial \( x^4 + x^3 + 1 \). Checking each case, \\
+		\( x = 0 \) gives 1 \\ 
+		\( x = 1 \) gives 1 \\  
+		Checking \( \left( x^2 + ax + 1 \right) \left( x^2 + bx + 1  \right) \), via similar logic to the last 
+		problem, we can see that either \( a = 1 \) and \( b = 0 \) or \( a = 0 \) and \( b = 1 \)    
+		so the polynomial is irreducible. 
+   \end{enumerate}
+\end{proof}
+\end{document}

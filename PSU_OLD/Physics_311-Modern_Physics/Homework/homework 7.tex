@@ -1,0 +1,326 @@
+\documentclass[12pt]{article}
+
+%basic support packages
+\usepackage{tikz}
+\usepackage{graphicx}
+\usepackage[margin=1in]{geometry}
+
+%ams packages, required, obviously
+\usepackage{amsfonts,amsmath,amssymb,amsthm}
+
+%utility packages
+\usepackage{enumerate}
+\usepackage{float}
+\usepackage{titlesec}
+\usepackage{polynom}
+\usepackage{siunitx}
+
+%rendering and graphics options
+\usepackage[T1]{fontenc}
+\usepackage{MnSymbol}
+\usepackage{mathrsfs}
+\usepackage{xcolor}
+
+%fonts:     (indented to avoid confusion; often most will be commented out)
+    %\usepackage[nomath,]{kpfonts}
+
+
+%simple set symbol shortcuts
+    \newcommand{\N}{\mathbb{N}}
+    \newcommand{\Z}{\mathbb{Z}}
+    \newcommand{\Q}{\mathbb{Q}}
+    \newcommand{\R}{\mathbb{R}}
+    \newcommand{\C}{\mathbb{C}}
+
+%quick shortcuts for certain common but annoying to typeset things
+    \newcommand{\gen}[1]{\langle #1 \rangle}
+    \newcommand{\setbuilder}[2]{\lbrace \ #1 \ \mid \ #2 \ \rbrace}
+    \newcommand{\set}[1]{\lbrace #1 \rbrace}
+    \newcommand{\st}{\text{ s.t. }}
+
+%not so simple to typeset things
+    \newcommand{\polynomial}[4]
+    {
+        #1 + #2 x + #3 x^2 + ... + #4 x^n
+    }
+    \newcommand{\indexedpolynomial}[2]
+    {
+        #1_0 + #1_1 #2 + #1_2 #2^2 + ... + #1_n #2^n
+    }
+    \newcommand{\definefunc}[3]
+    {
+        #1 \ : \ #2 \ \longrightarrow \ #3 
+    }
+    \newcommand{\definefuncspec}[5]
+    {
+        \begin{align*}
+            #1 \ : \ &#2 \ \longrightarrow \ #3 \\
+            &#4 \longmapsto #5
+        \end{align*}
+    }
+    \newcommand{\matrixtwo}[4]
+    {
+        \begin{pmatrix}
+            #1 & #2 \\
+            #3 & #4
+        \end{pmatrix}
+    }
+% Notation tools
+    \newcommand{\note}[2]
+    {
+        \underset{\text{#2}}{\underbrace{#1}}
+    }
+    \newcommand{\overnote}[2]
+    {
+        \overset{\text{#2}}{\overbrace{#1}}
+    }
+    \newcommand{\gap}{\vspace{.5cm} \\}
+
+
+%set color for use in VScode. Comment out for export
+\definecolor{bg}{RGB}{39,39,57}
+\definecolor{txt}{RGB}{251,246,254}
+
+%       ╔═════════════════════╗
+%       ║                     ║
+%       ║ Comment out for B&W ║
+%       ║          |          ║
+%       ║          V          ║
+%       ╚═════════════════════╝
+
+%    \pagecolor{bg} \color{txt}
+
+
+
+
+%    ╔════════════════════════════╗
+%    ║                            ║
+%    ║ REMEMBER TO CHANGE THESE!! ║
+%    ║             |              ║
+%    ║             V              ║
+%    ╚════════════════════════════╝
+
+\title{Modern Physics HW 7: Tunneling Phenomena}    
+\author{Lilly}
+\date{December 12, 2024}      
+
+%    ╔════════════════════════════╗
+%    ║             Ʌ              ║
+%    ║             |              ║
+%    ║ REMEMBER TO CHANGE THESE!! ║
+%    ║                            ║
+%    ╚════════════════════════════╝
+
+
+\begin{document}
+
+\maketitle
+\begin{enumerate}
+    \item A particle incident on the potential step of Example 7.4 with a certain energy \( E < U \) is described by the wave
+    \[ \psi(x) = \frac{1}{2}\{(1+i)e^{ikx}+(1-i)e^{-ikx}\} \hspace{.5cm} \text{for } x \leq 0 \]
+    \[ \psi(x) = e^{-kx} \hspace{.5cm} x \geq 0 \]
+    Verify by direct calculation that the reflection coefficient is unity in this case. How must \( k \) be related to \( E \) in order for \( \psi(x) \) to solve Schrödinger's equation in the
+    region to the left of the step (\( x \leq 0 \))? to the right of the step (\( x \geq 0 \))? What does this
+    say about the ratio \( E/U \)?
+    \gap
+    We have \( A = \frac{1}{2}(1 + i) \) and \( B = \frac{1}{2}(1 - i) \). Thus we have
+    \begin{align*}
+        \frac{|B|^2}{|A|^2} &= \frac{|\frac{1}{2}(1 + i)|^2}{|\frac{1}{2}(1 - i)|^2} \\
+        &= \frac{\frac{1}{4}|(1 + i)|^2}{\frac{1}{4}|(1 - i)|^2} \\
+        &= \frac{|(1 + i)|^2}{|(1 - i)|^2} \\
+        &= \frac{(1 + i)(1 - i)}{(1 - i)(1 + i)} \\
+        &= 1
+    \end{align*}
+    We can simply use the schrödinger equasion to see what \( k \) must be. In the left region, \( U = 0 \), so we have
+    \begin{align*}
+        -\frac{\hbar^2}{2m}\frac{d^2 \psi(x)}{dx^2} &= E\psi(x) \\
+        \implies -\frac{\hbar^2}{2m}\frac{d^2}{dx^2}\left(\frac{1}{2}\{(1+i)e^{ikx}+(1-i)e^{-ikx}\}\right) &= E\left(\frac{1}{2}\{(1+i)e^{ikx}+(1-i)e^{-ikx}\}\right) \\
+        \implies -\frac{\hbar^2}{2m}-k^2\left(\frac{1}{2}\{(1+i)e^{ikx}+(1-i)e^{-ikx}\}\right) &= E\left(\frac{1}{2}\{(1+i)e^{ikx}+(1-i)e^{-ikx}\}\right) \\
+        \implies \frac{\hbar^2k^2}{2m}\psi(x) &= E\psi(x) \\
+        \implies\frac{\hbar^2k^2}{2m} &= E \\
+        \implies k &= \sqrt{\frac{2mE}{\hbar^2}} = \frac{\sqrt{2mE}}{\hbar}
+    \end{align*}
+    On the right side, where \( U(x) = U \) for some fixed value \( U \), we have
+    \begin{align*}
+        -\frac{\hbar^2}{2m}\frac{d^2 \psi(x)}{dx^2} + U\psi(x) &= E\psi(x) \\
+        \implies -\frac{\hbar^2}{2m}\frac{d^2 \psi(x)}{dx^2} &= (E - U)\psi(x) \\
+        \implies -\frac{\hbar^2}{2m}\frac{d^2}{dx^2}\left(e^{-kx}\right) &= (E - U)\left(e^{-kx}\right) \\
+        \implies -\frac{\hbar^2}{2m}k^2\left(e^{-kx}\right) &= (E - U)\left(e^{-kx}\right) \\
+        \implies -\frac{\hbar^2k^2}{2m} &= (E - U) \\
+        \implies k &= \frac{\sqrt{2m(U-E)}}{\hbar}
+    \end{align*}
+    finally we can get
+    \begin{align*}
+        \frac{\sqrt{2m(U-E)}}{\hbar} &=  \frac{\sqrt{2mE}}{\hbar} \\
+        \implies \sqrt{2m(U-E)} &=  \sqrt{2mE} \\
+        \implies 2m(U-E) &=  2mE \\
+        \implies U-E &=  E \\
+        \implies U &=  2E \\
+        \implies \frac{E}{U} &= \frac{1}{2} \\
+    \end{align*}
+    \item Consider the step potential of Example 7.4 in the case where \( E > U \).
+    \begin{enumerate}
+        \item Examine the Schrödinger equation to the left of the step to find the form of the
+        solution in the range \( x < 0 \). Do the same to the right of the step to obtain the solution form for \( x > 0 \). Complete the solution by enforcing whatever boundary and matching conditions may be necessary.
+        \gap
+        On the right hand side we have the same expression as the book has for problem 7.4, that is 
+        \[ \psi(x) = Ae^{ik_1x-i\omega t} + Be^{-ik_1x-i\omega t} \hspace{.5cm} \text{for } x \leq 0 \]
+        However for the right side, we have a travelling wave with the form
+        \[ \psi(x) = Ce^{ik_2x-i\omega t} \hspace{.5cm} \text{for } x \geq 0 \]
+        We need continuity of \( \Psi \)  and \( \frac{\partial \Psi}{\partial x} \) when \( x = 0 \), so we find
+        \begin{align*}
+            A + B &= C \\
+            ik_1A - ik_1B &= ik_2C \\
+            \implies A + B &= \frac{ik_1A - ik_1B}{ik_2} \\
+            \implies A - A\frac{k_1}{k_2} &= -B\frac{k_1}{k_2} - B \\
+            \implies A\left(1 - \frac{k_1}{k_2}\right) &= B\left(-1 - \frac{k_1}{k_2}\right) \\
+            \implies \frac{B}{A} &= -\frac{1 - \frac{k_1}{k_2}}{1 + \frac{k_1}{k_2}}
+        \end{align*}
+        \item Obtain an expression for the reflection coefficient \( R \) in this case, and show that it can be written in the form
+        \[ R = \frac{(k_1 - k_2)^2}{(k_1 + k_2)^2} \]
+        where \( k_1 \) and \( k_2 \) are wavenumbers for the incident and transmitted waves, respectively.
+        \gap
+        we have \( R = \frac{B^2}{A^2} \)
+        \begin{align*}
+            &= \frac{(-(1 - \frac{k_1}{k_2}))^2}{(1 + \frac{k_1}{k_2})^2} \\
+            &= \frac{(-1 + \frac{k_1}{k_2})^2}{(1 + \frac{k_1}{k_2})^2} \\
+            &= \frac{(-k_2 + k_1)^2}{(k_2 + k_1)^2} \\
+            &= \frac{(k_1 - k_2 )^2}{(k_1 + k_2)^2}
+        \end{align*}
+        \item Also write an expression for the transmission factor \( T \) using the sum rule obeyed by these coefficients.
+        \[ R + T = 1 \implies T = 1 - R = 1 - \frac{(k_1 - k_2 )^2}{(k_1 + k_2)^2} \]
+        \item Evaluate \( R \) and \( T \) in the limiting cases of \( E \rightarrow U \) and \( E \rightarrow \infty \). Are the results
+        sensible? Explain. (This situation is analogous to the partial reflection and transmission of light striking an interface separating two different media.)
+        \gap
+        First let's note that \( k_1 = \frac{\sqrt{2mE}}{\hbar} \) and \( k_2 =  \frac{\sqrt{2m(E-U)}}{\hbar}\) (because here theres an \( i \) in the exponent so we get a minus from the second derivative leading to \( E - U \), not \( U - E \)). Thus when \( E \rightarrow U \) we have \( k_2 = 0 \) so \( R = \frac{k_1^2}{k_1^2} = 1 \implies T = 0 \). When \( E \rightarrow \infty \), \( k_2 =  \frac{\sqrt{2m(E-U)}}{\hbar}\rightarrow \frac{\sqrt{2mE}}{\hbar} = k_1 \implies R = 0, \ T = 1 \).
+        This makes sense. In the case where \( E \rightarrow U \), this is the same as when \( E < U \) so it's continuous, and when \( E \rightarrow \infty \), it makes sense that the waves penetrate because they have so much more energy than the barrier that it can safely be ignored. 
+    \end{enumerate}
+    \item Use the results of Problem 2 to calculate the fraction of 25-MeV protons reflected and the fraction transmitted by a 20-MeV step. How do your answers change if
+    the protons are replaced by electrons?
+    We can simply use our formulas we derived to get 
+    \[ R = \left(\frac{\frac{k_1}{k_2} - 1}{\frac{k_1}{k_2} + 1}\right)^2\]
+    We simply need to find \( \frac{k_1}{k_2} \). We know \( k_1 =  \frac{\sqrt{2mE}}{\hbar}\) and \( k_2 = \frac{\sqrt{2m(E-U)}}{\hbar} \) so we have
+    \begin{align*}
+        \frac{k_1}{k_2} &= \frac{\frac{\sqrt{2mE}}{\hbar}}{\frac{\sqrt{2m(E-U)}}{\hbar}} \\
+        &= \frac{\sqrt{2mE}}{\sqrt{2m(E - U)}} \\
+        &= \sqrt{\frac{E}{E-U}} \\
+        &= \sqrt{\frac{25 \unit{MeV}}{5 \unit{MeV}}} \\
+        &= \sqrt{5}
+    \end{align*}
+    Thus 
+    \begin{align*}
+        R &= \left(\frac{\sqrt{5} - 1}{\sqrt{5} + 1}\right)^2\\
+        &= \frac{3 - \sqrt{5}}{3 + \sqrt{5}} \\
+        &= \frac{14 - 6\sqrt{5}}{4} \\
+        R &= \frac{7 - 3\sqrt{5}}{2}, \ T = 1 - \frac{7 - 3\sqrt{5}}{2}
+    \end{align*}
+    The reflectance and transmittance rates do not change if we replaced everything with electrons.
+    \item The Ramsauer-Townsend effect. Consider the scattering of particles from the potential well shown in Figure P7.11.
+    \begin{center}
+        \begin{tikzpicture}
+            \draw[line width = 1.5,line cap= round] (0,4.5) node[left] {\( E \)} -- (9,4.5);
+            \draw[line width = 1.5, cyan,line cap= round] (0,3) node[left] {\( U \)} -- (3,3) -- (3,0) -- (6,0) -- (6,3) -- (9,3);
+            \draw (1.5,1.5) node {1} ++(3,0) node{2} +(3,0) node {3} ;
+            \draw (3,0) node[below, yshift = -5] {\( x = 0 \)} (6,0) node[below, yshift = -5] {\( x = L \)};
+        \end{tikzpicture}
+    \end{center}
+    \begin{enumerate}
+        \item Explain why the waves reflected from the well edges \( x=0 \) and \( x = L \) will cancel completely if \( 2L = \lambda_2 \), where \( \lambda_2 \) is the de Broglie wavelength of the particle in region 2.
+        \gap
+        The wave reflected off the edge at \( x = 0 \) suffers no phase shift because it is going from a high potential to low potential, but the wave reflected off the edge at \( x = L \) does suffer a \( \ang{180} \) phase shift (from footnote 1 on page 237). If the length of the box is \( \frac{\lambda}{2} \), then the wave transmitted through the edge at \( x = 0 \) travels a full wavelength and because it is phase shifted by half a period it destructively interferes with the first wave reflected.
+        \item Write expressions for the wave-functions in regions 1, 2, and 3. Impose the necessary continuity restrictions on \( \psi \) and \( \frac{\partial \psi}{\partial x} \) to show explicitly that \( 2L = \lambda_2 \) leads to no reflected wave in region 1. [This is a crude model for the Ramsauer-Townsend effect observed in the collisions of slow electrons with noble gas atoms like argon, krypton, and xenon. Electrons with just the right energy are diffracted around these atoms as if there were no obstacle in their path (perfect transmission). The effect is peculiar to the noble gases because their closed- shell configurations produce atoms with abrupt outer boundaries.]
+        \gap
+        We will set up the equations and do much math.
+        \begin{align*}
+        \psi(x) &= Ae^{ik_1x} + Be^{-ik_1x} &&\text{in I} \\
+                &= Ce^{ik_2x} + De^{-ik_2x} &&\text{in II} \\
+                &= Fe^{ik_1x}               &&\text{in III}
+        \end{align*} 
+        We can then solve for the terms at the boundary
+        \begin{align*}
+            A + B &= C + D \\
+            ik_1A - ik_1B &= ik_2C - ik_2D \\
+            Ce^{ik_2L} + De^{-ik_2L} &= Fe^{ik_1L} \\
+            ik_2Ce^{ik_2L} - ik_2De^{ik_2L} &= ik_1Fe^{ik_2L}\\
+        \end{align*}
+        If we let \( L = \frac{\lambda}{2} \), we have \( kL = \frac{2\pi}{\lambda}\frac{\lambda}{2} = \pi \), letting us write
+        \begin{align*}
+            Ce^{i\pi} + De^{-i\pi} &= Fe^{ik_1L} \\
+            \implies C + D &= -  Fe^{ik_1L}, \\
+            ik_2Ce^{i\pi} - ik_2De^{-i\pi} &= ik_1Fe^{i\pi} \\
+            \implies ik_2C - ik_2D &= -ik_1Fe^{ik_1L}
+        \end{align*}
+        We can the solve and get 
+        \begin{align*}
+            ik_2C - ik_2D &= ik_1Fe^{ik_1L} \\
+            \implies C - D &= \frac{k_1}{k_2}Fe^{ik_1L}, \\
+            A + B &= C + D \\
+            \implies A + B &= Fe^{ik_1L}, \\
+            ik_1A - ik_1B &= ik_2C - ik_2D \\
+            \implies A - B &= \frac{k_2}{k_1}(C-D) \\
+            \implies A - B &= \frac{k_2}{k_1}\frac{k_1}{k_2}Fe^{ik_1L} \\
+            \implies A - B &= A + B \\
+            \implies B = 0
+        \end{align*}
+        And the crowd cheers.
+    \end{enumerate}
+    \item A barrier of arbitrary shape can be approximated as a succession of square barriers, as shown in Figure P7.15. Write the transmission coefficient for this barrier using the result of Equation 7.9 for each of the individual barriers, assuming the transmitted wave intensity for one becomes the incident wave intensity for the barrier immediately following it in the series. Show that the form of
+    Equation 7.10 is recovered in the case where \( E < U \) and \( \alpha L \gg 1 \).
+    % \begin{figure}[H]
+    %     \centering
+    %     \includegraphics{homework 7_2.png}
+    % \end{figure}
+    \begin{center}
+        \begin{tikzpicture}[xscale = 1.2]
+            \draw[->,line width = 1] (0,0) -- (0,5) node[above] {\( U(x) \)};
+            \draw[->,line width = 1] (0,0) -- (7,0) node[right] {\( x \)};
+            \draw[domain=-1.3:0,scale = 4, samples=50,line width = 1.5, cyan, xshift = 45] plot (\x,-\x*\x*\x*\x + \x*\x - \x + 0.2);
+            \draw[scale = 4, xshift = 45, yshift = 0,line width = 1, dashed] (-1.2,0) node[below] {\( x_1 \)} -- (-1.2,0.7664);
+            \draw[scale = 4, xshift = 45, yshift = 0,line width = 1, dashed] (-0.42072,0) node[below] {\( x_1 \)} -- (-0.42072,0.7664);
+            \draw[scale = 4, xshift = 45, yshift = 0,line width = 1] 
+            (-1.5,0.7664) -- (0.1,0.7664) node[right] {\( E \)};
+            \begin{scope}[yshift = -200]
+            \draw[->,line width = 1] (0,0) -- (0,5) node[above] {\( U(x) \)};
+            \draw[->,line width = 1] (0,0) -- (7,0) node[right] {\( x \)};
+            \draw[domain=-1.3:0,scale = 4, samples=50,line width = 1.5, cyan, xshift = 45] plot (\x,-\x*\x*\x*\x + \x*\x - \x + 0.2);
+            \draw[scale = 4, xshift = 45, line width = 1] (-0.6,0) rectangle (-0.5,1.0304);
+            \draw[scale = 4, xshift = 45, line width = 1, fill = gray, fill opacity=0.4] (-0.5,0) rectangle (-0.4,0.8875);
+            \draw[scale = 4, xshift = 45, line width = 1] (-0.4,0) rectangle (-0.3,0.7344);
+            \draw[scale = 4, xshift = 45, line width = 1, ->] (-0.65,-0.1) -- (-0.505, -0.1);
+            \draw[scale = 4, xshift = 45, line width = 1, <-] (-0.395,-0.1) -- (-0.25, -0.1) node[right] {\( \Delta x \)};
+            \draw[scale = 4, xshift = 45, line width = 1] (-0.5, -0.03) -- (-0.5, -0.13) (-0.4, -0.03) -- (-0.4, -0.13);
+            \end{scope}
+        \end{tikzpicture}
+    \end{center}
+    Let \( A_1 \) be the intensity of the incoming wave and \( F_1 \) be the transmitted intensity through the first square barrier. We know that \( T_1 \) (the transmittance through the first barrier) is \( \frac{F_1}{A_1} \). Then \( F_1 \) becomes the incoming intensity through the second barrier and \( F_2 \) becomes the transmitted intensity. We can continue to show that for \( n \) barriers we have
+    \[ T_{\rm total} = \frac{|F_1|^2}{|A_1|^2}\frac{|F_2|^2}{|F_1|^2}\ \cdots \ \frac{|F_n|^2}{|F_{n-1}|^2} = \frac{|F_n|^2}{|A_1|^2}\]
+    We also have that 
+    \[T_{\rm total} = T_1 \cdot T_2 \cdot \ldots \cdot T_n\]
+    where \( T_i \) is given by 
+    \[T(E_i) = \left(1 + \frac{1}{4}\left(\frac{U_i^2}{E(U_i-E)}\right)\sinh^2\alpha L\right)^{-1} \hspace{1cm} \text{(equation 7.9)} \]
+    We also have \( \sinh \alpha L = \frac{e^{\alpha L} - e^{-\alpha L}}{2} \)
+    So the total transmittance is 
+    \[ \prod_{i=i}^n  \left(1 + \frac{1}{4}\left(\frac{U_i^2}{E(U_i-E)}\right)\left(\frac{e^{\alpha_i \Delta x} - e^{-\alpha_i \Delta x}}{2}\right)^2 \right)^{-1}\]
+    We are told to let \( \alpha \Delta x \gg 1 \) and \( E < U \)
+    We can then approximate the transmittance as 
+    \begin{align*}
+         \prod_{i=1}^n  \left(1 + \frac{1}{16}\frac{U_i^2}{E(U_i-E)}e^{2\alpha_i \Delta x} \right)^{-1} &= \prod_{i=1}^n \frac{16E(U_i-E)}{U_i^2} \prod_{i=1}^n e^{-2\alpha_i \Delta x} \\ 
+         &= \left(\prod_{i=1}^n \frac{16E(U_i-E)}{U_i^2} \right) e^{\sum_{i=1}^n -2\alpha_i \Delta x}
+    \end{align*}
+    As the limit approaches infinity, we get
+    \begin{align*}
+        &\hspace{0.37cm}\left(\prod_{i=1}^\infty \frac{16E(U_i-E)}{U_i^2} \right) \exp \left(\int_0^L -2\alpha_i \, dx \right) \\
+        &= \left(\prod_{i=1}^\infty \frac{16E(U_i-E)}{U_i^2} \right) \exp \left( \frac{-2}{\hbar}\sqrt{2m} \int_0^L \sqrt{U-E}_i \, dx \right) 
+    \end{align*}
+    We know \( \alpha_i \Delta x \gg 1 \), or \( \frac{\sqrt{2m(U_i-E)}}{\hbar}\Delta x \gg 1 \). This implies \( U_i - E \gg \frac{\hbar^2}{2m(\Delta x)^2}\), or \(U_i > E \). Apparently we know usually have \( E/U \approx 5-10 \)
+    \begin{align*}
+        &\left(\prod_{i=1}^\infty \frac{16E(U_i-E)}{U_i^2} \right) \exp \left( \frac{-2}{\hbar}\sqrt{2m} \int_0^L \sqrt{U-E}_i \, dx \right) \\
+        &\approx \left(\prod_{i=1}^\infty \frac{16E(U_i)}{U_i^2} \right) \exp \left( \frac{-2}{\hbar}\sqrt{2m} \int_0^L \sqrt{U-E}_i \, dx \right) \\
+        &= \left(\prod_{i=1}^\infty \frac{16E}{U_i} \right) \exp \left( \frac{-2}{\hbar}\sqrt{2m} \int_0^L \sqrt{U-E}_i \, dx \right)  \\
+        &\approx \left(\prod_{i=1}^\infty 1 \right) \exp \left( \frac{-2}{\hbar}\sqrt{2m} \int_0^L \sqrt{U-E}_i \, dx \right)  \\
+        &\approx \exp \left( \frac{-2}{\hbar}\sqrt{2m} \int_0^L \sqrt{U-E}_i \, dx \right)
+    \end{align*}
+    So we're done.
+\end{enumerate}
+
+\end{document}

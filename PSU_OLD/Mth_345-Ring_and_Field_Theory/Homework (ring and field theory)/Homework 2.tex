@@ -1,0 +1,220 @@
+\documentclass[12pt]{article}
+\usepackage{graphicx} % Required for inserting images
+\usepackage{amsfonts,amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage{enumerate}
+\usepackage{float}
+\usepackage{MnSymbol}
+\usepackage{xcolor}
+\usepackage[]{titlesec}
+\usepackage{mathrsfs}
+
+
+\pagecolor[rgb]{0.152941176470588,0.152941176470588,0.223529411764706} \color[rgb]{1,1,1}
+
+\setlength{\parindent}{0pt}
+
+
+\title{Week 2 Homework}
+\author{Lilly Yael More Imboden}
+\date{April 25, 2024}
+
+\newcommand{\gen}[1]{\langle #1 \rangle}
+\newcommand{\setbuilder}[2]{\left \{ \ #1 \ \mid \ #2 \ \right \}}
+\newcommand{\definefunc}[3]
+{
+     #1 \ : \ #2 \ \longrightarrow \ #3 
+}
+\newcommand{\definefuncspec}[5]
+{
+    \begin{align*}
+        #1 \ : \ &#2 \ \longrightarrow \ #3 \\
+        &#4 \longmapsto #5
+    \end{align*}
+}
+\newcommand{\set}[1]{\lbrace #1 \rbrace}
+\newcommand{\st}{\text{ s.t. }}
+\newcommand{\matrixtwo}[4]
+{
+    \left( 
+    \begin{matrix}
+        #1 & #2 \\
+        #3 & #4
+    \end{matrix}
+    \right)
+}
+\newtheorem*{lem}{Lemma}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+
+\begin{document}
+\maketitle
+\titleformat{\section}
+  {\centering\Large\bfseries} % format
+  {}% label
+  {0pt} % sep
+  {\Large}  
+  
+\section*{Chapter 18}
+    \subsubsection*{(G2)}
+        Let \( \mathscr{S}\) be the following subset of \( \mathscr{M}_2(\R)\):
+        \[ \mathscr{S} = \setbuilder{ \matrixtwo{a}{b}{-b}{a} }{ a,b \in \R }\]
+        Prove that the function
+        \[f(a+bi) = \matrixtwo{a}{b}{-b}{a} \]
+        is an isomorphism from \( \C \) to \( \mathscr{S} \).
+        \begin{proof}
+            First, the book gives us the reasoning to show that \(f\) is a well defined function. (``You must begin by checking that \(f\) is a well-defined function; that is, if \(a + bi = c + di\), then \(f(a + bi) = f(c + di)\). To do this, note that if \(a + bi = c + di\) then \(a - c = (d - b)i\); this last equation is impossible unless both sides are equal to zero, for otherwise it would assert that a given real number is equal to an imaginary number.") \\ Now, to show it is an isomorphism, note that:
+            \begin{enumerate}
+                \item 
+                \begin{align*}
+                     f(a+bi) + f(c+di) &= \matrixtwo{a}{b}{-b}{a} + \matrixtwo{c}{d}{-d}{c} \\
+                     &= \matrixtwo{a+c}{b+d}{-(b+d)}{a+c} \\
+                     &= f((a+c) + (b+d)i) \\
+                     &= f((a + bi) + (c + di))
+                \end{align*}
+                and
+                \begin{align*}
+                     f(a+bi) f(c+di) &=  \matrixtwo{a}{b}{-b}{a} \matrixtwo{c}{d}{-d}{c} \\
+                     &= \matrixtwo{ac - bd}{ad + bc}{- cd - ad}{ac - bd} \\
+                     &= f( (ac-bd) + (ad + bc)i) \\
+                     &= f( ac -1(bd) + ad(i) + bc(i)) \\
+                     &= f( ac + ad(i) + bc(i)+ i^2(bd)) \\
+                     %&= f( ac + ad(i) + cb(i)+ b(i)d(i))) \\
+                     &= f(a(c + d(i)) + b(i)(c + d(i))) \\
+                     &= f( (a + bi)(c+di)),
+                \end{align*}
+                so \(f\) is a ring homomorphism.
+                \item To show \(f\) is surjective, note that for some 
+                \(a,b \in R, \ \matrixtwo{a}{b}{-b}{a} \in \mathscr{S}\), 
+                \[f(a+bi) = \matrixtwo{a}{b}{-b}{a}.\]
+            \item Finally, to show \( f \) is injective, suppose \(a,b,c,d \in \R, \  \matrixtwo{a}{b}{-b}{a}, \matrixtwo{c}{d}{-d}{c} \in \mathscr{S},\) and \(f(a + bi) = f(c + di)\). Note that:
+            \begin{align*}
+                f(a + bi) &= f(c + di) \\ 
+                \implies \matrixtwo{a}{b}{-b}{a} &= \matrixtwo{c}{d}{-d}{c}. \\
+                \implies a &= c, b = d &&\text{ By properties of matrices} \\
+                \implies a + bi &= c + di. &&\text{ By substitution} 
+            \end{align*}
+            \end{enumerate}
+            So \(f\) is injective. Since we have shown that \(f\) is also surjective and a ring homomorphism, we can conclude that \(f\) is a ring isomorphism.
+        \end{proof}
+    \subsubsection*{(G5)}
+    Prove that \(\Z \ncong 2 \Z \) then prove that \( 2 \Z \ncong 3 \Z \) . Finally, explain why if \( k \neq l \), then \(k \Z \ncong l \Z \) . (REMEMBER: How do you show that two rings, or groups, are not isomorphic?)
+    
+    \begin{proof}
+        For some \(n \in \Z\), write \(n \bullet k = k + k + k .._{\text{n times}}.. + k\) \vspace{.5 cm } \\
+        Suppose \(\definefunc{\varphi}{\Z}{2\Z}\) is an isomorphism. Then for some \(a \in \Z\)
+        \begin{align*}
+            \varphi(a) &= \varphi(a\cdot1) \\
+            &= \varphi(a)\varphi(1) \\
+            &\implies \varphi(1) = 1 \notin 2\Z.           
+        \end{align*}
+        In other words, \(2\Z\) is not a ring with unity, but an isomorphism requires that it is, so no isomorphism between \(\Z\) and \(2\Z\) can exist. \\
+        Suppose \(\definefunc{\varphi}{2\Z}{2\Z}\) is an isomorphism.
+        Then 
+        \begin{align*} 
+            \varphi(2*2) &= \varphi(2)\varphi(2) \\
+            &= \varphi(4) \\
+            &= \varphi(2+2) \\
+            &= \varphi(2) + \varphi(2) \\
+            \implies \varphi(2)\varphi(2) &= \varphi(2) + \varphi(2)
+        \end{align*}
+        There is no such element in \( 3\Z\) that has the property \(n^2 = 2 \bullet n\) (the only integer with this property is 2, which is not in \(3\Z\)) \\
+        In general, for any \(k\Z \) and \(l\Z\) where \(k \neq l\). Suppose the isomorphism \( \definefunc{\varphi}{k\Z}{l\Z}\) exists and write \(\varphi(k) = j\). Then
+        \begin{align*}
+            \varphi(k^2) &= \varphi(k)\varphi(k) \\
+            &= j^2, \\
+            \varphi(k^2) &= \varphi(k + k + k .._{(k \text{ times })}.. + k) \\
+            &= \varphi(k) + \varphi(k) + \varphi(k) + .._{(k \text{ times })}.. + \varphi(k) \\
+            &= k \bullet \varphi(k) \\
+            &= k \bullet j \\
+            \implies j^2 &= \varphi(k^2) = k \bullet j \\
+            \implies j^2 &= k \bullet j \\
+            \implies j &= k \notin l\Z
+        \end{align*}
+        so we get a contradiction. \\
+        I admit this isn't a full proof, but this is how my intuition sees it. 
+    \end{proof}
+\section*{Chapter 19}
+    
+    \subsubsection*{(D3)}
+        If \(a\) is an idempotent element of \(A\) (that is, \(a^2 = a)\), prove that the function \( \pi_a(x) = ax \) is a homomorphism from \( A \) into \(A \). Show that the kernel of \( \pi_a \) is \(I_a\), the annihilator of \(a\) (defined in Exercise H4 of Chapter 18). Show that the range of \( \pi_a\) is \(\gen{a}\). Conclude by the FHT that \(A/I_a = \gen{a}\)
+        \begin{proof}
+            First, to show \(\pi_a\) is a homomorphism, note that
+            \begin{align*}
+                \pi_a(x) + \pi_a(y) &= ax + ay \\
+                &= a(x+y) \\
+                &= \pi_a(x+y),
+            \end{align*}
+            and
+            \begin{align*}
+                \pi_a(x) \pi_a(y) &= a(x) \cdot a(y) \\
+                &= (a \cdot a) (x \cdot y) &&\text{because } A \text{ is commutative} \\
+                &= a(x\cdot y) &&\text{because } a \text{ is idempotent} \\
+                &= \pi_a(x \cdot y)
+            \end{align*}
+            So \( \pi_a \) is a ring homomorphism. \\
+            Suppose \(x \in \ker (\pi_a)\), i.e. \( \pi_a(x) = 0\). Thus
+            \( \pi_a(x) = ax = 0 \), so the kernel consists of all elements \(ax\) where \(ax = 0\), so \(x \in I_a\). Suppose \(y \in I_a\). Then \(y = ay = 0\) and \(ay = \pi_a(y)\), so \(pi_a(y) = 0 \implies y \in \ker(\pi_a)\) \\
+            Consider the range of \( \pi_a\), and denote it \( \pi_a(A)\). Note \(\forall x \in A, \pi_a(x) = xa \in \pi_a(A)\). Further note that this set is \(\gen{a}\) (because that is its definition), so \(\gen{a} \subseteq A\). Suppose \(\exists y \in \pi_a(A) \st y \notin \gen{a}\). Thus \(y = \pi_a(y')\) for some \(y' \in A\). In other words, \(y = ay'\), but notice that this means \(y \in \gen{a}\), so no such element \(y\) can exist. Thus we can conclude \( \pi_a(A) = \gen{a}\). \\
+            Finally, since \(I_a\) is the kernel of \(\pi_a\), and \( \definefunc{\pi_a}{A}{A}\) is an homomorphism, and \(\gen{a}\) is the range of the homomorphism, by the FHT, 
+            \[A/I_a \cong \gen{a}\] (in other words \(A/I_a = \gen{a}\))
+        \end{proof}
+        
+\vspace{1cm}
+\textbf{Let \(A\) be a commutative ring with unity, and \(J\) an ideal of \(A\). Prove each of the following:}
+
+    \subsubsection*{(F2)}
+        \(J\) is a prime ideal \(\iff A/J\) is an integral domain.
+        \begin{proof}
+            (\( \implies \)) \\
+            Supposing \(J\) is a prime ideal, let us show that \(A/J\) must be an integral domain. Choose some \(J+a, J+b \in A/J\) such that
+            \[(J+a)(J+b) = J+0.\]
+            In other words, \((J+a)(J+b) = J+ab = J\). Thus by coset theorems in pinter, \(ab \in J\). Since \(J\) is a prime ideal, this implies \(a\) or \( b \in J\). By the same theorem, this means \(J+a = J\) or \(J+b = J\), so \[\Bar{a}\Bar{b} = \bar{0} \implies \Bar{a} = 0 \text{ or }\Bar{b} = \Bar{0}.\]
+            which means \(A/J\) is an integral domain. \\
+            (\( \impliedby \)) \\
+            Supposing \(A/J\) is an integral domain, let us show that \(J\) is a prime ideal. Suppose \(ab \in J\). Then
+            \begin{align*}
+                J &= J+ab \\
+                &= (J + a)(J+b)
+            \end{align*}
+            and since \(A/J\) is an integral domain, this implies \(\Bar{a} = 0\) or \(\Bar{b} = 0\), in other words \(a \in J\) or \(b \in J\), which is the definition of an integral domain. 
+        \end{proof}
+    \subsubsection*{(F3)}
+        Every maximal ideal of \(A\) is a prime ideal. (HINT: Use the fact, proved in this chapter, that if \(J\) is a maximal ideal then \(A/J\) is a field.)
+        \begin{proof}
+            Suppose \(J \subseteq A\) is a maximal ideal. It is proved at the end of chapter 19 in Pinter that \(A/J\) is a field. It is also known that every field is an integral domain. Thus by \textbf{(F2)}, we know \(J\) is a prime ideal. 
+        \end{proof}
+    \subsubsection*{(F4)}
+        If \(A/J \) is a field, then \(J\) is a maximal ideal. (HINT: See Exercise I2 of Chapter 18.)
+        \begin{proof}
+            suppose \( \definefunc{\varphi}{A}{A/J}\) is the natural homomorphism. Since we assume \(A/J\) is a field, we know the \(\ker(\varphi)\) is a maximal ideal of \(A\). Suppose \(a \in \ker(\varphi)\). Thus we can see that 
+            \[J+a = \varphi (a) = J+0 \implies a \in J. \]
+            So \(\ker(\varphi) \subseteq J\). Suppose \(j \in J\). Thus 
+            \[\varphi(j) = J + j = J \text{ since } j \in J. \]
+            So \(J \subseteq \ker{\varphi}\), and thus we can conclude \(J = \ker(\varphi)\) which implies \(J\) is a maximal ideal.
+        \end{proof}
+    \subsubsection*{(H1)}
+        Prove that the equation \(x^2 - 7y^2 - 24 = 0\) has no integer solutions. (HINT: If there are integers x and y satisfying this equation, what equation will \(\Bar{x} \) and \(\Bar{y} \) satisfy in \(\Z_7\)?)
+        \begin{proof}
+            By using the property that a if a polynomial doesn't have any solution in \(Z_n\), it will not have one in \(Z\), we will show that \(x^2 - 7y^2 - 24 = 0\) has no solutions in \(\Z_7\) and therefore will also have no solutions in \(Z\). 
+            Thus we can see that \(x^2 - 7y^2 - 24 = 0, \ x,y \in Z\) = 
+            \begin{align*}
+                \Bar{x}^2-\Bar{7}\Bar{y}^2 - \Bar{24} = \Bar{0} \ x,y \in \Z_7 &\implies \\
+                \Bar{x}^2-\Bar{0}\Bar{y}^2 - \Bar{3} = \bar{0} \ x,y \in \Z_7 &\implies \\
+                \Bar{x}^2 - \Bar{3} = \bar{0} \ x,y \in \Z_7
+            \end{align*}
+            We can now check every possible \(\Bar{x} \in \Z_7\) and see that none yield 0 for this equation. (all the following math is done in \(\Z_7\) and will not be written with bar notation for convince) 
+            \begin{align*}
+                &x = 0 \implies (0)^2 - 3 = 0 - 3 = -3 = 4\neq 0 \\
+                &x = 1 \implies (1)^2 - 3 = 1 - 3 = -2  = 5\neq 0 \\
+                &x = 2 \implies (2)^2 - 3 = 4 - 4 = 1 \neq 0 \\
+                &x = 3 \implies (3)^2 - 3 = 2 -3 = -1 = 6\neq 0 \\
+                &x = 4 \implies (4)^2 - 3 = 2 - 3 = -1 = 6\neq 0 \\
+                &x = 5 \implies (5)^2 -3 = 4 - 3 = 1 \neq 0 \\
+                &x = 6 \implies (6)^2 - 3 = 1 - 3 = -2 = 5\neq 0
+            \end{align*}
+            so in \(Z_7\),  \(x^2 - 7y^2 - 24 = 0 \) has no solutions which implies 
+             \(x^2 - 7y^2 - 24 = 0 \) has no solutions in \(\Z\)
+        \end{proof}
+\end{document}

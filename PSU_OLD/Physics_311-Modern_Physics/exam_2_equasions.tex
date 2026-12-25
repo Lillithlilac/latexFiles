@@ -1,0 +1,150 @@
+\documentclass[11pt]{article}
+
+%basic support packages
+\usepackage{tikz}
+\usepackage{graphicx}
+\usepackage[margin=1in]{geometry}
+
+%ams packages, required, obviously
+\usepackage{amsfonts,amsmath,amssymb,amsthm}
+
+%utility packages
+\usepackage{enumerate}
+\usepackage{float}
+\usepackage{titlesec}
+\usepackage{polynom}
+\usepackage{siunitx}
+
+%rendering and graphics options
+\usepackage[T1]{fontenc}
+\usepackage{MnSymbol}
+\usepackage{mathrsfs}
+\usepackage{xcolor}
+
+%fonts:     (indented to avoid confusion; often most will be commented out)
+    %\usepackage[nomath,]{kpfonts}
+
+
+%simple set symbol shortcuts
+    \newcommand{\N}{\mathbb{N}}
+    \newcommand{\Z}{\mathbb{Z}}
+    \newcommand{\Q}{\mathbb{Q}}
+    \newcommand{\R}{\mathbb{R}}
+    \newcommand{\C}{\mathbb{C}}
+
+%quick shortcuts for certain common but annoying to typeset things
+    \newcommand{\gen}[1]{\langle #1 \rangle}
+    \newcommand{\setbuilder}[2]{\lbrace \ #1 \ \mid \ #2 \ \rbrace}
+    \newcommand{\set}[1]{\lbrace #1 \rbrace}
+    \newcommand{\st}{\text{ s.t. }}
+
+%not so simple to typeset things
+    \newcommand{\polynomial}[4]
+    {
+        #1 + #2 x + #3 x^2 + ... + #4 x^n
+    }
+    \newcommand{\indexedpolynomial}[2]
+    {
+        #1_0 + #1_1 #2 + #1_2 #2^2 + ... + #1_n #2^n
+    }
+    \newcommand{\definefunc}[3]
+    {
+        #1 \ : \ #2 \ \longrightarrow \ #3 
+    }
+    \newcommand{\definefuncspec}[5]
+    {
+        \begin{align*}
+            #1 \ : \ &#2 \ \longrightarrow \ #3 \\
+            &#4 \longmapsto #5
+        \end{align*}
+    }
+    \newcommand{\matrixtwo}[4]
+    {
+        \begin{pmatrix}
+            #1 & #2 \\
+            #3 & #4
+        \end{pmatrix}
+    }
+% Notation tools
+    \newcommand{\note}[2]
+    {
+        \underset{\text{#2}}{\underbrace{#1}}
+    }
+    \newcommand{\overnote}[2]
+    {
+        \overset{\text{#2}}{\overbrace{#1}}
+    }
+    \newcommand{\gap}{\vspace{.5cm} \\}
+
+
+%set color for use in VScode. Comment out for export
+\definecolor{bg}{RGB}{39,39,57}
+\definecolor{txt}{RGB}{251,246,254}
+
+%       ╔═════════════════════╗
+%       ║                     ║
+%       ║ Comment out for B&W ║
+%       ║          |          ║
+%       ║          V          ║
+%       ╚═════════════════════╝
+
+%  \pagecolor{bg} \color{txt}
+
+
+
+
+%    ╔════════════════════════════╗
+%    ║                            ║
+%    ║ REMEMBER TO CHANGE THESE!! ║
+%    ║             |              ║
+%    ║             V              ║
+%    ╚════════════════════════════╝
+
+\title{Modern Physics exam 2 notes}  
+
+%    ╔════════════════════════════╗
+%    ║             Ʌ              ║
+%    ║             |              ║
+%    ║ REMEMBER TO CHANGE THESE!! ║
+%    ║                            ║
+%    ╚════════════════════════════╝
+
+
+\begin{document}
+
+\subsubsection*{Modern Physics exam 2 notes (equasions)}
+\begin{align*}
+    &m = \frac{(q)(\text{molar mass})}{(96,\!500\unit{C})(\text{valence})} &&\text{Faraday's Law of electrolysis} \\
+    &\tan \theta = \frac{V \ell}{v^2_x d}\left(\frac{e}{m_e}\right) &&\begin{matrix}
+    \text{Thomson experiment, where }V \text{ is voltage} \\ \text{ and } d \ \& \ \ell  \text{ are the spacing and the length} \end{matrix} \\
+    &v_x = \frac{E}{B} = \frac{V}{Bd} &&\text{velocity of particle for Thompson experiment}\\
+    &\frac{e}{m_e} = \frac{V \theta}{B^2 \ell d} &&\text{charge to mass ratio for Thompson experiment}\\
+    &a = \sqrt{ \frac{9 \eta v}{2 \rho g}} &&\begin{matrix}
+    \text{Millikan oil drop, where } \rho \text{ is the mass density,} \\ g \text{ is the free-fall acceleration, } \eta \text{ is the viscocity of air, and } \\  v \text{ is the terminal speed of the droplet}\end{matrix} \\ 
+    &ne = q_n = \frac{mg}{E}\left(\frac{v + v'_n}{v}\right) &&\text{Millikan oil drop}\\
+    &\frac{q_1}{q_2} = \frac{v + v_1'}{v + v_2'} \\
+    &\Delta n = \frac{k^2Z^2e^4NnA}{4R^2(\frac{1}{2}m_\alpha v^2_\alpha )^2\sin^4(\phi/2)} &&\begin{matrix}
+    n\text{ is the number of particles detected, } \\\phi \text{ is the angle of the detector, }\\ N\text{ is the nmbr of nuclei per area,} \\ n \text{ total nmbr of alpha particles, and} \\ A\text{ is the detector area}  \end{matrix}\\
+    &\frac{1}{\lambda} = R\left(\frac{1}{n_f^2} - \frac{1}{n_i^2}\right) \\
+    &m_evr = n\hbar &&\text{electron orbital momentum}\\
+    &hf = E_i - E_f &&\text{Spectral line at wavelength} \lambda \\
+    &r_n = \frac{n^2\hbar^2}{m_eke^2} &&\text{Bohr radius for hydrogen} \\
+    &E_n = -\frac{ke^2}{2a_0}\left(\frac{1}{n^2}\right) = \frac{-13.6 \unit{eV}}{n^2} &&\text{Hydrogen energy levels} \\
+    &\lambda = \frac{h}{mv} = \frac{h}{\sqrt{2Vem_e}}&&\text{de Broglie wavelength} \\
+   &d\sin \phi = n \lambda &&\text{atomic spacing} \\
+   &\omega = 2\pi f \text{ and } k = \frac{2\pi}{\lambda} \\
+   &v_p = \frac{\omega}{k} &&\text{phase velocity} \\
+   &v_g = \frac{d\omega}{dk} \bigg\lvert_{k_0} = v_p \bigg\lvert_{k_0} + k \frac{dv_p}{dk}\bigg\lvert_{k_0} &&\text{group velocity} \\
+   &\Delta p \Delta x \geq \frac{\hbar}{2}, \ \Delta E \Delta t \geq \frac{\hbar}{2} &&\text{uncertainty laws}\\
+   &D \sin \theta = \lambda/2 &&\text{Double split experiment where } D \text{ is the spacing}
+\end{align*} 
+
+\subsubsection*{Bohr model}
+when the lght from low pressure gas is put through a spectroscope, sharp lines are found. This is emission spectroscopy. Absorption spectroscopy is shining pure white light through a gas of the substance being measured and seeing which wavelengths are absorbed
+
+Bohrs postulates: electrons move in orbits determined by coulumb and newtons laws, only certain orbits are stable, spectral lines are emitted when electrons move to a lower energy state, and the size of the orbits are determined by the angular momentum being a multiple of \( \hbar \)
+
+The correspondance principle states that the predictions of quantum physics must correspond with the predictions of classical physics at the sizes where classical theory is shown to work.
+\subsubsection*{Davisson Germer}
+They scattered an electron beam off of a \emph{single crystal} and measured the amount of particles scattered at different angles.
+\end{document}

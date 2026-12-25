@@ -1,0 +1,193 @@
+\documentclass[12pt]{article}
+\usepackage{graphicx} % Required for inserting images
+\usepackage{amsfonts,amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage{enumerate}
+\usepackage{float}
+\usepackage{MnSymbol}
+\usepackage{xcolor}
+\usepackage{multicol}
+
+\pagecolor[rgb]{0.152941176470588,0.152941176470588,0.223529411764706} \color[rgb]{1,1,1}
+
+\title{Lecture \#}
+\author{Julie Bracken}
+\date{Month day, 2024}
+
+\newcommand{\gen}[1]{\langle #1 \rangle}
+\newcommand{\setbuilder}[2]{\lbrace \ #1 \ \mid \ #2 \ \rbrace}
+\newcommand{\definefunc}[3]
+{
+     #1 \ : \ #2 \ \longrightarrow \ #3 
+}
+\newcommand{\definefuncspec}[5]
+{
+    \begin{align*}
+        #1 \ : \ &#2 \ \longrightarrow \ #3 \\
+        &#4 \longmapsto #5
+    \end{align*}
+}
+\newcommand{\set}[1]{\lbrace #1 \rbrace}
+\newcommand{\st}{\text{ s.t. }}
+\newcommand{\matrixtwo}[4]
+{
+    \left( 
+    \begin{matrix}
+        #1 & #2 \\
+        #3 & #4
+    \end{matrix}
+    \right)
+}
+
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\R}{\mathbb{R}}
+
+\newtheorem{thm}{Theorem}
+
+\begin{document}
+\maketitle
+
+
+\section*{Lecture Notes}
+    \subsection*{General Chapter Notes}
+    \textbf{Quotient rings}
+
+    Recall that if \(J \subseteq A\) is an ideal, then 
+    \[(J+a) + (J + b) = J(a+b)\]
+    \[(j+a) + (J + b) = J(ab)\]
+
+    \begin{thm}
+        Let \(J \subseteq A\) be an ideal. If \(J+a = J + c\) and \(J + b = J + d\), then
+        \begin{enumerate}[i.]
+            \item \( (J+a) + (J + b) = (J + c) + (J + d)\)
+            \item \( (J+a)(J + b) = (J + c)(J + d)\)
+        \end{enumerate}
+    \end{thm}
+    
+    \begin{proof}
+        ii. Since \( J+a = J + c \), \(a - c \in J\), similarly \( b-d \in J\). \\
+        \( ab - cd = ab - ad + ad - cd = a(b-d) + (a-c)d \in J\) 
+        This follows because \(J\) absorbs products and is closed under subtraction.
+        Since \(ab - cd \in J, \ (J + ab) = (J + cd)\), i.e. 
+        \[(J+a)(J + b) = (J + c)(J + d)\]
+    \end{proof}
+    
+    So when \(J \subseteq A\) is an ideal, coset addition and multiplication are well-defined operations on the set \( \setbuilder{J + a}{a \in A}\).
+    
+    \begin{thm}
+        If \(J \subseteq A\) is an ideal, \(A/J\) is a ring.
+    \end{thm}
+
+    \begin{proof}
+        \begin{enumerate}
+            \item Additive identity is in \(A/J\) is \(J = J+0\)
+            \item Additive inverse of \(J+a\) is \(J + (-a)\)
+                \[(J+a) + (J+(-a)) = J+(a + (-a)) = J + 0 = J\]
+            \item coset addition is commutative 
+                \[ (J+a) + (J + b) = J + (a + b) = J + (b + a) = (J + b) + (J + a)\]
+            \item Associativity of coset addition and multiplication as well as the distributive laws are inherited from A. 
+        \end{enumerate}
+    \end{proof}
+
+    \begin{thm}
+        Let \(J \subseteq A\) be an ideal. The function \definefuncspec{f}{A}{A/J}{f(a)}{\bar{a}}
+        is an onto homomorphism of rings. This is called the natural homomorphism.
+    \end{thm}
+
+    \begin{proof}
+        For \(a,b \in A\), 
+        \[f(a+b) = \overline{a+b} = \overline{a} + \overline{b} = f(a) + f(b)\]
+        \[ f(ab) = \overline{ab} = \overline{a} \cdot \overline{b} = f(a) \cdot f(b) \]
+        So \(f\) is a homomorphism. To show \(f\) is onto, take any \(\bar{y} \in A/J\). Then
+        \[f(y) = \bar{y}\]
+        so \(f\) is onto. This homomorphism is used in homework problem 19F4. Consider the kernal of the natural homomorphism! 
+    \end{proof}
+
+    We'll use the natural homomorphism \( \definefunc{f}{\Z}{\Z_n} \) \\
+    let \(p(x) = a_0 + a_1x +a_2x^2 +...+a_mx^m \in \Z [ x ].\) Suppose \(c \in \Z \) is a root of \( p(x) \). Then \(f(p(c)) = f(0) = \bar{0}\). let's rewrite \(f(p(c))\). 
+    \begin{align*}
+        f(a_0 + a_1c +a_2c^2 +...+a_mc^m) &= f(a_0) + f(a_1c) + f(a_2c^2) + ... + f(a_mc^m) \\
+        &= f(a_0) + f(a_1)f(c) + f(a_2)f(c)^2 + ... + f(a_m)f(c)^m \\
+        &= \bar{a_0} + \bar{a_1} \bar{c} + \bar{a_2} \bar{c}^2 + ... + \bar{a_m}\bar{c}^m \\
+        &= \bar{0}
+    \end{align*}
+    That is, \(\bar{c} \in \Z_m\) is a root of the polynomial 
+    \[\bar{p}(x) = \bar{a_0} +\bar{a_1}\bar{x} + \bar{a_2} \bar{x}^2 + ... + \bar{a_m} \bar{x}^m\]
+    Key idea: if \(c \in Z\) is a root of \(p(x) \in \Z [x]\), then \(\bar{c} \in \Z_n\) is a root of \(\bar{p} (x) \in \Z_n[x]\).
+
+    \textbf{Contrapositive:} Let \(p(x) \in \Z[x]\). If there is an \(n \geq 2\) such that \(\bar{p}(x) \in \Z_n [x] \) has NO roots in \( \Z_n \), then \(p(x) \in \Z[x]\) has no roots in \( \Z \).
+
+    \begin{thm}
+        Fundamental homomorphism theorem (FMT) for rings. \\
+        Let \(A,B\) be rings and \( \definefunc{f}{A}{B} \) an onto ring homomorphism with \(\ker(f) = K\) Then:
+        \[ A/K \cong B\]
+        The idea is that every element of the cosets of the kernal get sent to the same element. In other words, \(\forall k \in (\ker(f) + a), f(k) = f(a)\)
+    \end{thm}
+
+    \begin{proof}
+        Define \definefuncspec{\varphi}{A/K}{B}{K+x}{f(x)}
+        By Theorem 2 from CH 16, \( \varphi \) is a bijective group homomorphism. \\
+        To show \( \varphi \) is a ring homomorphism, take any \(K + a, K + b \in A/K\). then
+        \begin{align*}
+            \varphi((K+a)(K+b)) &= \varphi(K + ab) = f(ab) \\
+            &= f(a)f(b) \\
+            &= \varphi(K+a)\varphi(K+b)
+        \end{align*}
+        So \(\varphi\) is a ring isomorphism.
+        
+    \end{proof}
+
+    Below are three facts you can use on homework two. (in 19F2) \\
+    Let \(J \subseteq A\) be an ideal. 
+    \begin{enumerate}
+        \item \( J \subsetneq A \iff A/J\) is nontrivial (contains more than one element)
+        \item If \(A\) is commutative, then so is \(A/J\).
+        \item if \(A\) has unity, so does \(A/J\)
+    \end{enumerate}
+
+    \begin{thm}
+        Let \(A\) be a commutative ring with unity and \(J \subseteq A\) an ideal. Then
+        \begin{enumerate}
+            \item (19F2) \(J\) is a prime ideal if and only if \(A/J\) is an integral domain. 
+            \item \(J\) is a maximal ideal if and only if \(A/J\) is a field.
+        \end{enumerate}
+    \end{thm}
+    \begin{proof}
+        1. \(\implies\) Since \(A\) is a commutative ring with unity, so is \(A/J\). Lets show \(A/J\) has no zero divisors. \\
+        2. \(\impliedby\) 19F4 on HW2 \\
+        \( \implies \) on Thursday.
+    \end{proof}
+    \subsection*{Definitions}
+        
+    \subsection*{Examples}
+        Ex. List elements of \( (\Z_4 \times \Z_2)/J \) where \(J = \gen{ (0,1) } \). \\
+        Note that the cosets are
+        \begin{enumerate}
+            \item \( J = J + 0 = \set{(0,0),(0,1)} \)
+            \item \(J + (1,0) = \set{(1,0),(1,1)}\)
+            \item \(J + (2,0) = \set{(2,0),(2,1)}\)
+            \item \(J + (3,0) = \set{(3,0),(3,1)}\)
+        \end{enumerate}
+        We'll see that \( \Z_4 \times \Z_2)/J \cong \Z_4\)
+        \vspace{.5 cm} \\
+        Let \(p(x) = 4x^2 -23x -35 \in \Z [x]. \) You can check that \(p(7) = 0\). Consider
+        \[\bar{p}(x) = \bar{4} \bar{x^2} - \bar{23}\bar{x} - \bar{35} \in \Z_3 [x] = \]
+         \[\bar{1} \bar{x^2} - \bar{2}\bar{x} - \bar{2} \in \Z_3 [x] \]
+         Let's check that \(\bar{7} = \bar{1}\) is a root of \(\bar{p}(x)\)
+         
+         \[ \bar{1}^2 - \bar{2} \bar{1} = \bar{2} = \overline{1^2 - 2 -2 } = \bar{-3} = \bar {0}\]
+         \vspace{.5 cm } \\
+         Show that \(p(x) = x^4 + 10x^3 + 7 \) has no roots in \( \Z \). Consider \( \bar{p} (x) \in \Z_5 [x] \ : \ \bar{p}(x) = \bar{x}^4 + \bar{2} \)
+         We can just check every element in \( \Z_5 \) and show none are roots. \\
+        0: \(\bar{0}^4 + \bar{2} = \bar{2}\) \\
+        1: \(\bar{1}^4 + \bar{2} = \bar{3}\) \\
+        2: \(\bar{2}^4 + \bar{2} = \bar{3}\) \\
+        3: \(\bar{-2}^4 + \bar{2} = \bar{3}\) \\
+        4:  \(\bar{-1}^4 + \bar{2} = \bar{3}\)
+        Since \(\bar{p}(x)\) has no roots in  \( \Z_5\), \(p(x) = x^4 + 10x^3 + 7\) has no roots in \( \Z\)
+        \vspace{.5 cm} \\
+        \( \Z_4 \times \Z_2 / \gen{(0,1)} \cong \Z_4\). \\
+        Find an onto ring homomorphism \( \definefunc{f}{\Z_4 \times \Z_2}{\Z_4} \) with kernal \( \gen{(0,1)} = \set{(0,0),(0,1)} \).
+        Choose \(f(x,y) = x\)
+\section*{Homework Questions}
+\end{document}

@@ -1,0 +1,186 @@
+\documentclass[12pt]{article}
+
+%basic support packages
+\usepackage{tikz}
+\usepackage{graphicx}
+\usepackage[margin=1in]{geometry}
+
+%ams packages, required, obviously
+\usepackage{amsfonts,amsmath,amssymb,amsthm}
+
+%utility packages
+\usepackage{enumerate}
+\usepackage{float}
+\usepackage{titlesec}
+\usepackage{polynom}
+
+%rendering and graphics options
+\usepackage[T1]{fontenc}
+%\usepackage{MnSymbol}
+\usepackage{mathrsfs}
+\usepackage{xcolor}
+
+%       ╔═══════╗
+%       ║ fonts ║
+%       ╚═══════╝
+%       \usepackage[nomath,]{kpfonts}
+
+%set color for use in VScode. Comment out for export
+\definecolor{bg}{RGB}{39,39,57}
+\definecolor{txt}{RGB}{251,246,254}
+
+%set color for use in Sublime. Comment out for export
+%\definecolor{bg}{RGB}{39,39,57}
+%\definecolor{txt}{RGB}{251,246,254}
+
+%       ╔═════════════════════╗
+%       ║                     ║
+%       ║ Comment out for B&W ║
+%       ║          |          ║
+%       ║          V          ║
+%       ╚═════════════════════╝
+
+        \pagecolor{bg} \color{txt}
+
+
+%                        ██▓▓                    ███▓▓░         
+%                     █████▓▓▓                  █████▓▓▓▓       
+%                   ░██████▓▓▒                 ███████▓▓▓▓      
+%                  ████████▓▓                  ████████▓▓▓      
+%                  ██████████                 █████████▓▓▓▒     
+%                 ██████████  ▒▓████████▓▒▒   ████████▓▓▓█      
+%                 █████████████████████████████████████▓▓█      
+%                 ████▓   ███████████████████████████████       
+%                 ██░      █████████        ▓████████████       
+%                 █        ████████          ▒██████████        
+%                █▒       ████████           ░███▓▓▓▓██         
+%              ▒██        ███████            ░█▓▓▓▓▓▓██         
+%             ███▒       ████████            ▒▓▓▓▓▓▓▓▓█         
+%            ███░     ██████████           ▓▓▓▓▓▓▓▓▓▓▓█        
+%             ██████████▒   ▒▓███▓        ░▓▓▓▓▓▓▓▓▓▓▒▒█        
+%             █████▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▒▒▒▒▒▓       
+%              ███▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▒▒▒▒▒█       
+%                ██▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▒▒▒▒▒▒▒▒▓       
+%                 ███▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▒▒▒▒▒▒▒▒▒▒▒▒▒▒▓       
+%                  ████▓▓▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▓       
+%                 ████▓▓▓▓▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▓       
+%               ██████▓▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒       
+%               ▓███████▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒       
+%              ▒██████▓▓▓▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒       
+%             ▒▓▓▓▓▓▓▓▓▓▓▓▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒░░░░░░▒        
+%            ▒▓▓▓▓▓▓▓▓▓▓▓▓▓▒▒▒▒▒▒▒▒▒▒▒▒▒▒░░░░░░░░░░░░▒▒        
+%           ▒▓▓▓▓▓▓▓▓▓▓▓▓▒▒▒▒▒▒▒▒▒▒▒▒░░░░░░░░░░░░░░░░▒▒         
+%         ░▓▓▓▓▓▓▓▓▓▓▓▒▒▒▒▒▒▒▒▒▒▒░░░░░░░░░░░░░░░░░░░▒▒         
+%	┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+%	┃  ███████╗██╗     ██╗   ██╗ ██████╗  ██████╗ █████╗ ████████╗ ┃
+%	┃  ██╔════╝██║     ██║   ██║██╔════╝ ██╔════╝██╔══██╗╚══██╔══╝ ┃
+%	┃  ███████╗██║     ██║   ██║██║  ███╗██║     ███████║   ██║    ┃
+%	┃  ╚════██║██║     ██║   ██║██║   ██║██║     ██╔══██║   ██║    ┃
+%	┃  ███████║███████╗╚██████╔╝╚██████╔╝╚██████╗██║  ██║   ██║    ┃
+%	┃  ╚══════╝╚══════╝ ╚═════╝  ╚═════╝  ╚═════╝╚═╝  ╚═╝   ╚═╝    ┃
+%	┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛
+%               .  . .-. .-. . .   .-. .-. .  . .-.
+%               |\/| |-|  |  |-|    |   |  |\/| |- 
+%               '  ` ` '  '  ' `    '  `-' '  ` `-' 
+
+
+%simple set symbol shortcuts
+    \newcommand{\N}{\mathbb{N}}
+    \newcommand{\Z}{\mathbb{Z}}
+    \newcommand{\Q}{\mathbb{Q}}
+    \newcommand{\R}{\mathbb{R}}
+    \newcommand{\C}{\mathbb{C}}
+    \newcommand{\T}{\mathcal{T}}
+
+%quick shortcuts for certain common but annoying to typeset things
+    \newcommand{\gen}[1]{\langle #1 \rangle}
+    \newcommand{\setbuilder}[2]{\lbrace \ #1 \ \mid \ #2 \ \rbrace}
+    \newcommand{\set}[1]{\lbrace #1 \rbrace}
+    \newcommand{\st}{\text{ s.t. }}
+
+%not so simple to typeset things
+    \newcommand{\polynomial}[4]
+    {
+        #1 + #2 x + #3 x^2 + ... + #4 x^n
+    }
+    \newcommand{\indexedpolynomial}[2]
+    {
+        #1_0 + #1_1 #2 + #1_2 #2^2 + ... + #1_n #2^n
+    }
+    \newcommand{\definefunc}[3]
+    {
+        #1 \ : \ #2 \ \longrightarrow \ #3 
+    }
+    \newcommand{\definefuncspec}[5]
+    {
+        \begin{align*}
+            #1 \ : \ &#2 \ \longrightarrow \ #3 \\
+            &#4 \longmapsto #5
+        \end{align*}
+    }
+    \newcommand{\matrixtwo}[4]
+    {
+        \begin{pmatrix}
+            #1 & #2 \\
+            #3 & #4
+        \end{pmatrix}
+    }
+
+
+%    ╔════════════════════════════╗
+%    ║                            ║
+%    ║ REMEMBER TO CHANGE THESE!! ║
+%    ║             |              ║
+%    ║             V              ║
+%    ╚════════════════════════════╝
+
+\title{Munkre's topology Chapter }    
+\author{Lilly}
+\date{Month Day, Year}      
+
+%    ╔════════════════════════════╗
+%    ║             Ʌ              ║
+%    ║             |              ║
+%    ║ REMEMBER TO CHANGE THESE!! ║
+%    ║                            ║
+%    ╚════════════════════════════╝
+
+
+\begin{document} 
+
+\maketitle
+
+%Homework numbering formatting
+\titleformat{\section}
+  {\centering\Large\bfseries} % format
+  {}% label
+  {0pt} % sep
+  {\Large}  
+
+\section*{Chapter 2.13}
+
+Problems 1, 2 and 3 were done elsewhere.
+\subsection*{4}
+\begin{enumerate}[a)]
+    \item If \( \set{ \mathcal{T}_{\alpha} } \) is a family of topologies on \( X \), show that \( \bigcap \mathcal{T}_{\alpha} \) is a topology on \( X \). Is the same true for \( \bigcup \mathcal{T}_{\alpha} \)?
+    \begin{proof}
+        Since \( \varnothing, \ X \) are in every topology, they will be in the intersection as well. If \( \mathcal{U} \) is a collection of open sets in \( \bigcap \mathcal{T}_{\alpha} \), then it is in each individual topology as well. Since topologies are closed under unions, \( \bigcup \mathcal{U} \) is in each topology, and thus is in \( \bigcap \mathcal{T}_{\alpha} \). The same is true for intersections as well. \\
+        It is not true in general that \( \bigcup \mathcal{T}_{\alpha} \) is a topology on \( X \). 
+    \end{proof}
+
+    \item Let \( \set{ \mathcal{T}_{\alpha} } \) be a family of topologies on \( X \). Show that there is a unique smallest topology on \( X \) containing all the collections of \( \mathcal{T}_{\alpha} \), and a unique largest topology contained in all \( \mathcal{T}_{\alpha } \).
+    \begin{proof}
+        Let \( \mathcal{B} \) be the union of all elements of all \( \mathcal{T}_{\alpha} \). Let \( \mathcal{B} \) be a subbasis for the the topology \( \mathcal{T} \). Then \( \mathcal{T} \) is the smallest topology containing the collections of \( \mathcal{T}_{\alpha } \). To see why, first to see that it is a topology that contains every \( \mathcal{T}_{\alpha} \), suppose \( U \in \mathcal{T}_{\alpha } \). then clearly \( U \cap X = U \in \mathcal{T} \), so \( \mathcal{T}_{\alpha} \subset \mathcal{T} \). To see that it is the smallest topology containing the others, suppose \( \mathcal{T}_C \) is a strictly coarser topology that contains all \( \mathcal{T}_{\alpha} \). Thus there exists some element \( V \in \mathcal{T} \) that is not in \( \mathcal{T}_C \). However, we can express \( V \) as some union of elements \( V_1,V_2 \) from some topologies in the family \( \mathcal{T}_{\alpha} \), because it comes from the subbasis. Since \( V_1,V_2 \) are in \( \mathcal{T}_{\alpha} \), they must be in \( \mathcal{T}_C \), and since topologies are closed under union, \( V \) must be in \( \mathcal{T}_C \), which is a contradiction and completes the proof of the first half. 
+        \vspace{.5cm} \\
+        The largest topology is simply \( \bigcap \mathcal{T}_{\alpha} \). Suppose there exists a topology strictly finer that is contained in every \( \mathcal{T_\alpha} \). Thus it part of the intersection, and thus must be equal to \( \bigcap \mathcal{T}_{\alpha} \), which is a contradiction. Thus no topology can exist.
+    \end{proof}
+
+    \item this isn't actually interesting; it's just tedious, and not a proof, so I will skip it.
+\end{enumerate}
+
+\subsection*{5}
+Show that if \( \mathcal{A} \) is a basis for a topology on \( X \), then the topology generated by \( \mathcal{A} \) equals the intersection of all topologies on \( X \) that contain \( A \). Do the same if \( \mathcal{A} \) is a subbasis. 
+\begin{proof}
+    Suppose \( \set{ \T_{\mathcal{A}} } \) is the collection of all topologies on \( X \) containing \( \mathcal{A} \). Since topologies are closed under union, the union of all elements of \( \mathcal{A} \) are in each \( \T_{\mathcal{A}} \). Thus the topology generated by \( \mathcal{A} \) (which I will just be calling \( \T \)) is a subset of \( \bigcap \T_{\mathcal{A}} \). Further, clearly \( \T \) is a topology containing \( \mathcal{A} \), and it also contains nothing except \( \T \), so the intersection cannot contain anything not in \( \T \), i.e. \( \bigcap\T_{\mathcal{A}} \subset \T \), and thus we can conclude that \( \bigcap\T_{\mathcal{A}} = \T \). If \( \mathcal{A} \) is a subbasis, the proof is basically the same. Let  \( \set{ \T_{\mathcal{A}} } \) be the set of all topologies on \( X \) containing \( \mathcal{A} \). Since topologies are closed under finite intersection, the collection of all (finite) intersections of elements of \( \mathcal{A} \) are in each topology, and since topologies are closed under unions, the union of all intersections of elements of \( \mathcal{A} \) are in each topology. Thus the topology (\( \T \)) generated by the subbasis \( \mathcal{A} \) is a subset of \( \bigcap \T_{\mathcal{A}} \). Further, since \( \T \) is a topology containing \( \mathcal{A} \), and it contains no element not in itself, the intersection of all topologies \( \T_{\mathcal{A}} \) cannot contain anything not in \( \T \), so they it is a subset of \( \T \), and thus they are equal.
+\end{proof}
+\end{document}

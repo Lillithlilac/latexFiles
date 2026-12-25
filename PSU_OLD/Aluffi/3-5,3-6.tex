@@ -1,0 +1,288 @@
+\documentclass[12pt]{article}
+
+%basic support packages
+\usepackage{tikz}
+\usepackage{quiver}
+\usepackage{graphicx}
+\usepackage[margin=1in]{geometry}
+\usepackage{adjustbox}
+
+%ams packages, required, obviously
+\usepackage{amsfonts,amsmath,amssymb,amsthm}
+
+%utility packages
+\usepackage{enumerate}
+\usepackage{float}
+\usepackage{titlesec}
+\usepackage{polynom}
+\usepackage{siunitx}
+\usepackage{tikz-cd}
+%rendering and graphics options
+\usepackage[T1]{fontenc}
+\usepackage{tcolorbox}
+% \usepackage{MnSymbol}
+\usepackage{mathrsfs}
+\usepackage{xcolor}
+
+%fonts:     (indented to avoid confusion; often most will be commented out)
+    %\usepackage[nomath,]{kpfonts}
+
+
+%simple set symbol shortcuts
+    \newcommand{\N}{\mathbb{N}}
+    \newcommand{\Z}{\mathbb{Z}}
+    \newcommand{\Q}{\mathbb{Q}}
+    \newcommand{\R}{\mathbb{R}}
+    \newcommand{\C}{\mathbb{C}}
+
+%quick shortcuts for certain common but annoying to typeset things
+    \newcommand{\gen}[1]{\langle #1 \rangle}
+    \newcommand{\id}{\mathrm{id}}
+    \newcommand{\setbuilder}[2]{\lbrace \ #1 \ \mid \ #2 \ \rbrace}
+    \newcommand{\set}[1]{\lbrace #1 \rbrace}
+    \newcommand{\st}{\text{ s.t. }}
+
+%not so simple to typeset things
+    \newcommand{\polynomial}[4]
+    {
+        #1 + #2 x + #3 x^2 + ... + #4 x^n
+    }
+    \newcommand{\indexedpolynomial}[2]
+    {
+        #1_0 + #1_1 #2 + #1_2 #2^2 + ... + #1_n #2^n
+    }
+    \newcommand{\definefunc}[3]
+    {
+        #1  :  #2  \longrightarrow  #3 
+    }
+    \newcommand{\definefuncspec}[5]
+    {
+        \begin{align*}
+            #1 \ : \ &#2 \ \longrightarrow \ #3 \\
+            &#4 \longmapsto #5
+        \end{align*}
+    }
+    \newcommand{\matrixtwo}[4]
+    {
+        \begin{pmatrix}
+            #1 & #2 \\
+            #3 & #4
+        \end{pmatrix}
+    }
+% Notation tools
+    \newcommand{\note}[2]
+    {
+        \underset{\text{#2}}{\underbrace{#1}}
+    }
+    \newcommand{\overnote}[2]
+    {
+        \overset{\text{#2}}{\overbrace{#1}}
+    }
+    \newcommand{\gap}{\vspace{.5cm} \\}
+    \newcommand{\im}{\mathrm{im \, }}
+    \newcommand{\End}{\mathrm{End \,}}
+
+%set color for use in VScode. Comment out for export
+\definecolor{bg}{RGB}{39,39,57}
+\definecolor{txt}{RGB}{251,246,254}
+
+%       ╔═════════════════════╗
+%       ║                     ║
+%       ║ Comment out for B&W ║
+%       ║          |          ║
+%       ║          V          ║
+%       ╚═════════════════════╝
+
+%   \pagecolor{bg} \color{txt}
+
+
+
+
+%    ╔════════════════════════════╗
+%    ║                            ║
+%    ║ REMEMBER TO CHANGE THESE!! ║
+%    ║             |              ║
+%    ║             V              ║
+%    ╚════════════════════════════╝
+
+\title{Algebra: Chapter 0, Aluffi}    
+\author{Lilly More Imboden}
+\date{}      
+
+%    ╔════════════════════════════╗
+%    ║             Ʌ              ║
+%    ║             |              ║
+%    ║ REMEMBER TO CHANGE THESE!! ║
+%    ║                            ║
+%    ╚════════════════════════════╝
+
+\newtcolorbox{boxthm}{colback=green!5!bg, coltext = white,
+colframe=green!75!black,fonttitle=\bfseries,
+title={Theorem},attach title to upper={: \ },coltitle=white}
+\newtcolorbox{boxdef}{colback=blue!5!bg,
+colframe=blue!75!black, coltext=white, fonttitle=\bfseries,
+title={Definition},attach title to upper={: \ },coltitle=white}
+\newtcolorbox{boxlem}{colback=violet!10!bg,
+colframe=violet!80!white, coltext=white, fonttitle=\bfseries,
+title={Lemma},attach title to upper={: \ },coltitle=white}
+\newtcolorbox{boxexample}{colback=orange!5!bg,
+colframe=orange!75!black, coltext=white, fonttitle=\bfseries,
+title={Example},attach title to upper={: \ },coltitle=white}
+
+\begin{document}
+%Homework numbering formatting
+\titleformat{\section}
+  {\centering\Large\bfseries} % format
+  {}% label
+  {0pt} % sep
+  {\Large}  
+
+\section{3.5}
+\subsection*{5.4} Let \( R \) be a ring. A nonzero \( R \)-module \( M \) is simple (or irreducible) if its only submodules are \( \set{0} \) or \( M \). Let \( M,N \) be simple modules, and let \( \definefunc{\varphi}{M}{n} \) be a homomorphism of \( R \)-modules. Prove that either \( \varphi = 0 \) or or \( \varphi \) is an isomorphism. 
+
+\begin{proof}
+    Since \( M,N \) are simple and \( \ker{\varphi}, \im{\varphi} \) are submodules in any module, We have the possibilites. \( \ker(\varphi) = 0, M, \im(\varphi) = 0, N\). If \( \ker(\varphi) = M \), then \( \varphi(m) = 0 \) for all \( m \) so \( \im(\varphi) = 0 \), and thus. If \( \im(\varphi) = 0 \), then \( \ker(\varphi) = M \). Thus we only have two cases: one where \( \im(\varphi) = 0 \) and one where \( \im(\varphi) = N \) and \( \ker(\varphi) = 0 \). We then can use the first isomorphism theorem to get
+    \( M \cong M/\ker{\varphi} \cong \im(\varphi) = N  \), so \( \varphi \) is an isomorphism since \( \varphi \) can be decomposed into those maps.
+\end{proof}
+\subsection*{5.5}
+Let \( R \) be a ring viewed as an \( R \)-module over itself, and let \( M \) be an \( R \)-module. Prove that \( \hom_{ R-{\rm Mod}}(R,M) \cong M \) as \( R \)-modules
+
+
+\begin{proof}
+    Given any \( \varphi \in \hom(R,M), \varphi(r) = r\varphi(1)\), so every homomorphism is entirely defined by where it maps \( 1 \). Given \( m \in M \), define \definefuncspec{f}{M}{\hom(R,M)}{m}{\varphi_m,} where \( \varphi_m(1) = m \). Note that \( f \) is surjective, since as previously noted, any \( \varphi \) is uniquely determined by where it sends 1, so \( \varphi = \varphi_{\varphi(1)} = f(\varphi(1)). \). Suppose \( f(m) = 0_{\hom(R,M)} \). Since \( 0_{\hom(R,M)}(1) = 0 \), \( m = 0 \), so \( \ker(f) = \set{0} \). Thus \( M \cong M/\set{0} \cong \im(f) = \hom_{ R-{\rm Mod}}(R,M)\)
+\end{proof}
+\subsection*{5.9}
+Let \( R \) be a commutative ring, and let \( M \) be an \( R \)-module. Prove that the operation of composition on the \( R \)-module \( \End(M) \) Makes it an \( R \)-algebra in a natural way
+\begin{proof}
+    We know \( \End(M) \) has a ring structure, that is \( f \circ (g + h) = f \circ g + f \circ h \), and likewise for the other ring properties. We must simply show that it respects the module structure of \( \End(M) \), that is, the scalar multiplication. Given \( r, a \in R \), \( \varphi \in \End(M) \), and \( m \in M \). We have: \\
+    \( r(f\circ g)(m) = r(f(g(m))) = f(rg(m)) \) (since \( f \) is a module homomorphism) \( = (f \circ rg)(m) \), so \( r(f \circ g) = f \circ rg \). Thus \( \End(M) \) is an \( R \)-algebra.
+\end{proof}
+\subsection*{5.10}
+Let \( R \) be a commutative ring, and let \( M \) be a simple \( R \)-module. Prove that \( \End_{R-{\rm Mod}}(M) \) is a division \( R \)-algebra
+\begin{proof}
+    By \( 5.9 \), \( \End(M) \) is an \( R \)-algebra. Given any \( \varphi \in \End_{R-{\rm Mod}}(M) \), By 5.4, either \( \varphi \) is the zero map or \( \varphi \) is an isomorphism, so it has an inverse. Thus \( \End_{R-{\rm Mod}}(M) \) is a division \( R \)-algebra
+\end{proof}
+\subsection*{5.11}
+Let \( R \) be a commutative ring, and let \( M \) be an \( R \)-module. Prove that there
+is a bijection between the set of \( R[x] \)-module structures on \( M \) and \( \End_{R-{\rm Mod}}(M) \). 
+\gap
+    The set of \( R[x] \)-module structures on \( M \) is simply the set of ring homomorphisms \( \definefunc{\sigma}{R[x]}{\End_{\rm Ab}(M)} \). Our goal then is to produce a bijection between \\ \( \hom\left(R[x],\End_{\rm Ab}(M)\right) \) and \( \End_{R-{\rm Mod}}(M) \) \\ 
+    I'm having a lot of trouble figuring out where to start on this. I thought perhaps we would start by noticing that for any map \( f \in R\), and any \( R[x] \) module structure \\ \( \definefunc{\sigma}{R}{\End(M)} \), \( \sigma(f) \) can be written \( \sigma(f(x)) = \sigma(a_0 + a_1x + \ldots + a_nx^n) = \sigma(a_0) + \sigma(a_1)\sigma(x) + \ldots + \sigma(a_n)\sigma(x)^n\), and maybe we could try to identify the map \( f \) with whatever \( \sigma(x) \) is or something like that, but I feel like I'm hitting a wall. 
+    \gap
+    if \( \sigma(x)\) is a ring homomorphism between, then for it to be a module homomorphism, we would need \( f \in R[x] \), \( \sigma(x)(fm) = \sigma(x)(\sigma(f)(m)) = f\sigma(x)(m) = \sigma(f)(\sigma(x)(m))\), that is \( \sigma(x) \circ \sigma(f)(m) = \sigma(f)\circ \sigma(x)(m) \), which is not true in general, so I don't think this works. Please let me know if I have made some critical mistake; I think I am getting lost in the symbols and meaning a bit so I very easily might have. 
+\subsection*{5.16}
+Let \( R \) be a commutative ring, \( M \) an \( R \)-module, and let \( a \in R \) be a nilpotent element, determining a submodule \( aM \) of \( M \). Prove that \( M = 0 \iff aM = M \).
+\begin{proof}
+    Suppose \( M = 0 \). Let \( a \in R \). Then \( r(0) = r(0-0) = r0 - r0 = 0 \), so \( rM = M \). \\
+    Suppose \( aM = M \). Since \( a \) is nilpotent, \( a^n = 0 \) for some \( n \). Note that \( a(aM) = a(M) = M \), and this clearly extends for any finite \( a^n \). Thus \( 0M = M \), and \( 0M = 0 \), so \( M = 0 \)
+\end{proof}
+\section{3.6}
+\subsection*{6.6}
+Let \( R \) be a ring, and let \( F = R^{\oplus n} \) be a finitely generated free \( R \)-module. Prove that \( \hom_{R-{\rm Mod}}(F,R) \cong F \). On the other hand, find an example of a ring \( R \) and a nonzero \( R \)-module \( M \) such that \( \hom_{R-{\rm Mod}}(M,R) = 0 \)
+
+\begin{proof}
+    Define the map \( \definefunc{j}{\set{1,\ldots,n}}{R^{\oplus n}} \) by 
+    \[ j(i) = (0,\ldots,\note{1}{i-th place},\ldots,0) \]
+    Note that any \( x \in F \) can be written as \( \sum_{i=1}^n r_ij(i) \).
+    Given any map \( \varphi \in \hom_{R-{\rm Mod}}(F,R)  \), \( \varphi \) takes \( \sum_{i=1}^n r_ij(i) \) to \( \sum_{i=1}^n r_i\varphi(j(i))  \) Because it is an \( R \)-module homomorphism. Thus \( \varphi \) is entirely defined by how it maps each \( j(i) \). Define the map \( \definefunc{f}{\hom(F,R)}{F} \) Taking \( \varphi \) and mapping it to \( (\varphi(j(1)), \ldots , \varphi(j(n))) \). Clearly this is injective, for if \( f(\varphi) = (a_1,\ldots,a_n) = (b_1,\ldots,b_n) = f(\psi)\), then \( \varphi((j(i))) = \psi(j(i)), \) and since each function is determined by how it maps \( j(i) \), \( \varphi = \psi \). We then only have to show \( f \) is surjective, since by a previous exercise, 5.12 (that I didn't do, sorry) if a function is surjective and injective in \( R \)-mod, then it is an isomorphism. 
+    \gap 
+    Let \((b_1,\ldots, b_n) \in F \), and let \( \definefunc{\pi_k}{F}{R} \) be the map taking the k-th component \( b_k \) of \( (b_1,\ldots, b_n) \) to \( b_k \). Note then that \( \pi_k(j(k)) = 1\), and so \( a_k\pi_k(j(k)) = a_k \), and for any \( i \neq k \), \(  a_i\pi_i(j(i)) = 0 \). We can take \(\varphi= \sum_{k=1}^n a_k\pi_k \). Clearly \( f(\varphi) = (a_1,\ldots, a_n) \), so \( f \) is surjective and is thus an isomorphism.
+\end{proof}
+\subsection*{5.9}
+Let \( R \) be a ring, and \( F \) a nonzero free \( R \)-module, and let \( \definefunc{\varphi}{M}{N} \) be a homomorphism of \( R \)-modules. Prove that \( \varphi \) is surjective if an only if for all \( R \)-module homomorphisms \( \definefunc{\alpha}{F}{N} \), there exists an \( R \)-module homomorphism \( \definefunc{\beta}{F}{M} \) such that \( \alpha = \beta \circ \varphi \)
+\[ \begin{tikzcd}[column sep=large, row sep = large]
+    M \arrow[r," \varphi "]& N \\
+    F \arrow[u, "\beta"] \arrow[ur,"\alpha"]
+\end{tikzcd} \]
+I think they mean \( \alpha = \varphi \circ \beta \). 
+\begin{proof}
+    Assume \( \varphi \) is surjective. Let \( F = R^{\oplus A} \) for some set \( A \). 
+Let \( n \in N, \ a \in F, \ n = \alpha(a) \). Since \( \varphi \) is surjective,  let \( n = \varphi(m) \) for some \( m \in M \). We want to then define \( \beta(a) = m \). We must verify this is a homomorphism. Given \( a_1, a_2 \in F \), suppose \( n_1 = \alpha(a_1), \ n_2 = \alpha(a_2) \), and then that \( \varphi(m_1) = n_1, \ \varphi(m_2) = n_2 \) for some \( m_1, m_2 \in M \). We then have \( \alpha (a_1 + a_2) = n_1 + n_2 = \varphi(m_1 + m_2) = \varphi(m_1) + \varphi(m+2) = \), so thus \( \beta(a_1 + a_2) = m_1 + m_2 = \beta(a_1) + \beta(a_2) \). Let \( r \in R \). then \( \alpha(ra_1) = r\alpha(a_1) = r(\varphi(m_1))\) so \( \beta(ra_1) = r\beta(a_1) \), so \( \beta \) is a \( R \)-module homomorphism and \( \alpha = \varphi \circ \beta \) 
+\gap
+Suppose there is a \( R \)-module homomorphism \( \definefunc{\beta}{F}{M} \) such that \( \alpha = \varphi \circ \beta \). Let \( n \in N \). Let \( k \in A \) be arbitrary. Define \( \definefunc{\alpha}{F}{N} \) to send \( j(k) \) to \( n \) and \( j(i) \) to 0 for all \( i \neq k \). The rest of the function is forced by the need for it to be a homomorphism. \( \alpha(j(i) + j(k)) = \alpha(j(i)) + \alpha(j(k)) = 0 + n = n \), \( \alpha(rj(k)) = r\alpha(j(k))  = rn\). Thus for any element \( a = \sum_{i \in A} r_ij(i) \), \( \alpha(a) = 0\) if \( r_k = 0 \) and \( \alpha(a) = r_kn \) if \( r_k \) is nonzero. We then have \( n = \alpha(j(k)) = \varphi(\beta(j(k))) \) so \( \varphi \) is surjective.
+\end{proof}
+I would love to know if there's a more categorical proof for this
+\subsection*{6.10}
+Let\(  M \), \( N \), and \( Z \) be \( R \)-modules, and let \( \definefunc{\mu}{M}{Z} \), \( \definefunc{\nu}{N}{Z} \) be homomorphisms of \( R \)-modules.
+
+Prove that \( R \)-Mod has 'fibered products': there exists an \( R \)-module \( M \times_Z N \) with \( R \)-module homomorhisms \( \definefunc{\pi_M}{M \times_Z N}{M} \), \( \definefunc{\pi_N}{M \times_Z N}{N} \), such that \( \mu \circ \pi_M = \nu \circ \pi_N \), and which is universal with respect to this requirement. That is, for
+every \( R \)-module \( P \) and \( R \)-module homomorphisms \( \definefunc{\varphi_M}{P}{M} \), \( \definefunc{\varphi_N}{P}{N} \) such that \( \mu \circ \varphi_M = \nu \circ \varphi_N \), there exists a unique R-module homomorphism \( P \rightarrow M \times_Z N \)
+making the diagram
+\gap
+\adjustbox{scale=1.2 ,center}{\begin{tikzcd}
+    P \arrow[ddr, "\varphi_M" left, bend right=20] \arrow[rrd, "\varphi_N", bend left=20] \arrow[dr, "\exists !" description, dashed] & & \\
+    & M \times_Z N \arrow[r, "\pi_N"] \arrow[d, "\pi_M"] & N \arrow[d, "\nu"] \\
+    & M \arrow[r, "\mu"] & Z
+\end{tikzcd} }
+\gap
+commute. The module \( M \times_Z N \) may be called the pull-back of \( M \) along \( \nu \) (or of \( N \) along \( \mu \), since the construction is symmetric).
+\begin{proof}
+    We have the sort of obvious requirement that for any \( (m,n) \in M \times_Z N \), there must be some \( z \in Z \) such that \( m \in \mu^{-1}(z) \) and \( n \in \nu^{-1}(z) \). We could then define \[ M \times_Z N = \setbuilder{(m,n)}{z\in Z\left(m \in \mu^{-1}(Z), \ n \in \nu^{-1}(Z) \, \right)} \]
+    alternatively
+    \[ M \times_Z N = \setbuilder{(m,n)}{\mu(m) = \nu(n)} \]
+Clearly then \( M \times_Z N \) satisfies the commutivity of the diagram, but we must show it is universal. Let \( P \) be an \( R \)-module as in the diagram. We will define a map \( \definefunc{\psi}{P}{M \times_Z N}\) that takes \( p \) to \( (\varphi_N(p), \varphi_N(p)) \). This is forced by the commutivity of the diagram, since
+\( \mu(\varphi_M(p)) = \nu(\varphi_N(p)) \) and so \( \psi\circ \pi_M = \phi_M \). \( M \times_Z N \) is also clearly a module, since for any \( (m_1,n_1), (m_2,n_2) \in  M \times_Z N, r \in R \), we have \( \mu(m_1) = \nu(n_1) \) and \( \mu(m_2) = \nu(n_2) \), so 
+\begin{align*}
+    \mu(m_1) + \mu(m_2) &= \nu(n_2) + \nu(n_1) \\
+    \mu(m_1 + m_2) &= \nu(n_1 + n_2)
+\end{align*}
+so \( (m_1,n_1) + (m_2,n_2) = (m_1+m_2,n_1+n_2) \in M \times_Z N \)
+and also if \( \mu(m_1) = \nu(n_1)  \), then \( r\mu(m_1) = r\nu(n_1) \), so \( \mu(rm_1) = \nu(rn_1) \) means \( r(m_1,n_1) = (rm_1,rm_2) \in M \times_Z N  \). Finally \( \psi \) is a homomorphism since \( \psi(p_1 + p_2) = (\varphi_M(p_1 + p_2),\varphi_N(p_1 + p_2)) = (\varphi_M(p_1) + \varphi_M(p_2),\varphi_N(p_1) + \varphi_N(p_2)) = \psi(p_1) + \psi(p_2) \) and \( \psi(rp) = (\varphi_M(rp),\varphi_N(rp)) = (r\varphi_M(p),r\varphi_N(p)) = \\ r(\varphi_M(p),\varphi_N(p)) = r\psi(p)\)
+\end{proof}
+\subsection*{6.11}
+Define a notion of fibered coproduct of two \( R \)-modules \( M \), \( N \), along an
+\( R \)-module \( A \), in the style of Exercise 6.10 
+\gap
+    \adjustbox{scale=1.2,center}{\begin{tikzcd}
+        A \arrow[r, "\nu"] \arrow[d, "\mu"] & N \arrow[d, "i_N"] \arrow[ddr, "\varphi_N", bend left = 20] \\
+        M \arrow[r, "i_M"] \arrow[drr, "\varphi_M" below, bend right = 20] & M \oplus_A N \arrow[dr, "\exists!" description, dashed]\\
+        & & P
+    \end{tikzcd} }
+\begin{proof}
+    We would require that \( i_N(\nu(a)) = (0,\nu(a)) = (\mu(a),0) = i_M(\mu(a))\). We could quotient out by a submodule to get this, but we must figure out what this submodule is. For \( (x_1,y_1),(x_2,y_2) \in M \oplus_A N \), We want: \[ (x_1,y_1) \sim (x_2,y_2) \iff a,b \in A(x_1 = \mu(a), \ y_2 = \nu(a), \ x_2 = \mu(b), \ y_1 = \nu(b)) \]
+    I think I can construct a submodule and quotient by it from here, but I did not have the energy to think it out this week. I might try next week.
+\end{proof}
+\subsection*{6.13} Prove that every homomorphic image of a finitely generated module is finitely generated.
+\begin{proof}
+    Let \( M,N \) be modules and let \( M \) be finitely generated. Let \( A \)  be the finite set generating \( M \) We have 
+    \gap
+    \adjustbox{scale=1.2, center}{\begin{tikzcd}[column sep=large, row sep = large]
+    M \arrow[r," \varphi ", two heads] & \im(\varphi) \\
+    R^{\oplus A} \arrow[u, "\alpha", two heads] 
+\end{tikzcd}}
+We simply take the composition \( \varphi \circ \alpha \), which is surjective since the composition of two surjective functions is surjective, \( (a \in \im(\varphi), a=\varphi(b), b = \alpha(c)), a = \varphi(\alpha(c)) \), meaning \( \im(\varphi)\) is finitely generated
+\gap
+    \adjustbox{scale=1.2, center}{\begin{tikzcd}[column sep=large, row sep = large]
+    M \arrow[r," \varphi ", two heads] & \im(\varphi) \\
+    R^{\oplus A} \arrow[u, "\alpha", two heads] \arrow[ur, "\varphi \circ \alpha" below right, two heads]
+\end{tikzcd}}
+\end{proof}
+\subsection*{6.16}
+Let \( R \) be a ring. A \( R \)-module \( M \) is cyclic if \( M = \gen{m} \) for some \( m \in M \). Prove that simple modules are cyclic. Prove that an \( R \)-module \( M \) is cyclic if and only if \( M \cong R/I \) for some ideal \( I \). Prove that every quotient of a cyclic module is cyclic
+\begin{proof}
+    Clearly if \( M \) is simple, it is cyclic. If \( M \) is zero, then \( M = \gen{0} \). If \( M \) is nonzero, then for any \( m \in M \), \( \gen{m} \) is a submodule and cannot be zero, thus \( M = \gen{m} \) since it is simple.
+    \gap
+    (\( \implies \)) Let \( M \)  be cyclic. If we can find a surjective homomorphism \( \varphi : R \twoheadrightarrow M \), then \( R\,  /\ker{\varphi} \cong M \). Since \( M \) is finitely generated (by a single element), there must be some surjective map from \( R^{oplus 1} \cong R \) to \( M \). Thus we can just let \( \varphi \) equal that and we have that \( M \cong R\, / \ker(\varphi) \). \\
+    (\( \impliedby \)) Let \( M \cong R/I \). We can chain maps to find \\
+    \adjustbox{scale=1.3,center}{
+        \begin{tikzcd}
+            R/I \arrow[r, "\varphi", leftrightarrow] & M \\
+            R \cong R^{\oplus 1} \arrow[u, "i", two heads] \arrow[ur, "\varphi\circ i" below right, two heads] 
+        \end{tikzcd}
+    }
+    So \( M \) is finitely generated by 1 element, thus is cyclic.
+    \gap
+    Let \( M \) be cyclic and \( N \) be a submodule of \( N \). Then we have maps \( R \twoheadrightarrow M \twoheadrightarrow M/N \) so \( M/N \) is finitely generated by one element, i.e. cyclic.
+\end{proof}
+\( \sigma \) vs \( \varsigma \)
+\[ \begin{tikzcd}
+    & X \arrow[ddr, bend left = 20, "\varphi_B"] \arrow[ddl, bend right = 20, "\varphi_A"] \arrow[d, dashed, "\exists !"] & \\
+    & L \arrow[dr, "\psi_B" below left] \arrow[dl, "\psi_A"] & \\
+    A & & B
+\end{tikzcd} \]
+\[ \begin{tikzcd}
+    K \arrow[r, "\alpha"] \arrow[rr, "0", bend left = 30] \arrow[dr, "\exists !", dashed]& C \arrow[r, "\varphi"] & D \\
+    & \ker(\varphi) \arrow[u, hook]& 
+\end{tikzcd} \]
+\[ \lim \limits_{x \rightarrow 0} f(x) \]
+\end{document}
